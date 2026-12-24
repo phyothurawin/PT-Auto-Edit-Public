@@ -1,0 +1,25 @@
+{
+  "note": "Icons are the images in the Footages folder. For each file the tool listens for its name (FireCrawl.png -> 'firecrawl', 'fire crawl'). 'aliases' replaces that with the spellings you list (use what Whisper writes). 'ignore' = images that are not tool icons (or tools said so often that an icon would go on every Short). 'known' = tools to flag when speaker says them but no icon file exists (write \"label|spoken form|another spoken form\" when Whisper spells the name differently). Change this file, then click Reload icons.",
+  "aliases": {
+    "claude-ai-icon": ["claude", "claude code"],
+    "CMUX": ["cmux", "c mux", "see mux"],
+    "FireCrawl": ["firecrawl", "fire crawl"],
+    "ChatGPT": ["chatgpt", "chat gpt"],
+    "OpenCode": ["opencode", "open code"],
+    "OpenRouter": ["openrouter", "open router"],
+    "WisprFlow": ["wispr flow", "wisprflow", "whisper flow"],
+    "HeyGan": ["heygen", "hey gen", "heygan"],
+    "SeeDance": ["seedance", "see dance"],
+    "VidIQ": ["vidiq", "vid iq"],
+    "Kimi-logo-2025": ["kimi"],
+    "fal-ai": ["fal ai", "fal"],
+    "grockbot": ["grockbot", "grok bot", "grok"],
+    "ElevenLabs": ["elevenlabs", "eleven labs"],
+    "CodeRabbit": ["coderabbit", "code rabbit"],
+    "spark mail": ["spark mail", "spark"],
+    "hermes": ["hermes", "hermes agent"]
+  },
+  "ignore": ["livestream headshot", "ChatGPT Image Sep 28, 2026, 07_04_45 PM", "10KCRMBook", "CAM", "DoctorAILogo", "unnamed", "tiktik", "Kit", "Terminalicon2", "TikTok", "Instagram", "Youtube_logo"],
+  "known": ["n8n|n8n|nan|n eight n", "zapier", "make com", "cursor", "windsurf", "perplexity", "midjourney", "runway", "lovable", "bolt", "supabase", "vercel", "github", "slack", "airtable", "stripe", "openai", "anthropic",
+            "deepseek", "llama", "mistral", "langchain", "manus", "suno", "canva", "capcut", "descript", "zoom", "loom", "figma", "openclaw", "open claw", "kling", "veo", "sora", "higgsfield", "codex", "copilot"]
+}

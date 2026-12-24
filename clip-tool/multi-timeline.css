@@ -1,0 +1,24 @@
+.multi #showExport,.multi #importOption,.multi #batchNav,.multi nav,.multi #sequence[hidden]{display:none!important}
+.multi #editor{height:100%;width:100%;border:none}
+.multi header{padding:7px 14px}
+.multi header h1{font-size:16px}
+.multi #sequence{background:#191b1f;border-top:1px solid #44494d;padding:8px 14px 11px;color:#ebf0f4}
+.multi #sequence .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.multi #sequence button{padding:5px 10px;font-size:13px}
+.multi #sequence output{font:13px monospace;min-width:124px}
+.multi #sequence select{color:inherit;background:#23262b;padding:5px;border-radius:6px}
+.multi #sequence .push{margin-left:auto}
+.multi #rail{display:flex;gap:3px;overflow:auto;padding:3px 2px 6px}
+.multi #rail article{position:relative;flex:none;display:flex;align-items:stretch;height:66px;overflow:hidden;border-radius:6px;background:#233438;border:1px solid #49626a;cursor:grab}
+.multi #rail article:focus-visible,.multi #rail article.active{outline:2px solid var(--accent)}
+.multi #rail article.over{outline:2px dashed #fff}
+.multi #rail .slice{display:block;min-width:0;overflow:hidden;padding:4px 9px;font-size:12px;white-space:nowrap;text-overflow:ellipsis;border-right:1px dashed #779496}
+.multi #rail canvas{display:block;height:23px;width:100%}
+.multi #rail small{display:block;color:#c0d8de;font-variant-numeric:tabular-nums}
+.multi #rail i{position:absolute;top:0;bottom:0;width:8px;background:#a2ced657;cursor:ew-resize;touch-action:none}
+.multi #rail i:first-of-type{left:0}
+.multi #rail i:last-of-type{right:0}
+.multi #rail .needle{position:absolute;top:0;bottom:0;width:2px;background:#f7e57b;pointer-events:none}
+.multi #sequence [role=status]{font-size:12px;color:#bed2da;overflow-wrap:anywhere}
+.multi.drag #rail{outline:2px dashed var(--accent)}
+.multi #sequence button:hover:enabled{border-color:var(--accent)}

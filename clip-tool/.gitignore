@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.cache/
+.pylib/
+.venv/
+.env
+.env.*
+
+# Local footage, render output, and per-livestream project files.
+/B-Roll/*
+!/B-Roll/aliases.json
+/Background/
+/Footages/
+*.mp4
+!/explainers/*.mp4
+*.mov
+*.mkv
+*.webm
+*.srt
+*.vtt
+project.json
+
+# Generated analysis, local editorial activity, and update backups.
+/graphify-out/
+/editorial/decisions.jsonl
+/editorial/history/
+/editorial/proposals/
+/backup-broll-*/
+/*.bak*
+/Install B-Roll Update.*

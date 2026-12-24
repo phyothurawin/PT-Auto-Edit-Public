@@ -1,0 +1,128 @@
+{
+  "_about": "Example editing configuration. Supply your own licensed media and template paths.",
+  "template_sequence": "AutoEdit Template 9x16",
+  "adj_stretch": [
+    56.25,
+    177.78
+  ],
+  "zoom": {
+    "intro": {
+      "from": 193,
+      "to": 100,
+      "dur": 3.32,
+      "out": 0.02,
+      "in": 1.0
+    },
+    "section": {
+      "from": 170,
+      "to": 100,
+      "dur": 0.72,
+      "out": 0.094,
+      "in": 1.0
+    },
+    "punch": {
+      "from": 100,
+      "to": 125,
+      "dur": 0.73,
+      "out": 0.8,
+      "in": 0.8
+    }
+  },
+  "titles": {
+    "hook": "",
+    "card": ""
+  },
+  "sfx": {
+    "hit": {
+      "path": "",
+      "in": 0.0,
+      "dur": 0.3,
+      "lead": 0.0,
+      "db": 0
+    },
+    "shutter": {
+      "path": "",
+      "in": 0.6,
+      "dur": 0.2,
+      "lead": 0.07,
+      "db": 0
+    },
+    "whoosh": {
+      "path": "",
+      "in": 0.0,
+      "dur": 1.2,
+      "lead": 0.13,
+      "db": -5
+    },
+    "mouse": {
+      "path": "",
+      "in": 0.1,
+      "dur": 0.33,
+      "lead": 0.13,
+      "db": 0
+    },
+    "pop": {
+      "path": "",
+      "in": 0.0,
+      "dur": 0.07,
+      "lead": 0.0,
+      "db": 0
+    },
+    "typing": {
+      "path": "",
+      "in": 2.77,
+      "dur": 0.73,
+      "lead": 0.0,
+      "db": -5
+    },
+    "paper": {
+      "path": "",
+      "in": 0.0,
+      "dur": 0.53,
+      "lead": 0.1,
+      "db": 0
+    },
+    "riser": {
+      "path": "",
+      "in": 0.0,
+      "dur": 2.13,
+      "lead": 2.1,
+      "db": 0
+    },
+    "word": {
+      "path": "",
+      "in": 0.0,
+      "dur": 0.53,
+      "lead": 0.0,
+      "db": 0
+    },
+    "tick": {
+      "path": "",
+      "in": 4.6,
+      "dur": 0.92,
+      "lead": 0.0,
+      "db": -15
+    }
+  },
+  "music": {
+    "founder": {
+      "path": "",
+      "in": 0.0,
+      "db": -5
+    },
+    "tech": {
+      "path": "",
+      "in": 2.5,
+      "db": -5
+    }
+  },
+  "broll_library": "",
+  "voice_db": 4,
+  "footage_scale": 104,
+  "fonts": {
+    "kinetic_words": "Milker",
+    "hook": "Poppins SemiBold",
+    "list": "Poppins ExtraBoldItalic",
+    "tech": "Geologica"
+  }
+}

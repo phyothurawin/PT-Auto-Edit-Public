@@ -1,0 +1,330 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batch Edit · PT Auto Edit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161718;color:#f3f3f5;font:14px system-ui,sans-serif;--accent:#b8f24a}header,nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:12px 18px;border-bottom:1px solid #393a3b}h1{font-size:21px;margin:0 14px 0 0}button{background:#2c2d30;border:1px solid #494a4c;color:inherit;border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:#1a240b;font-weight:650}main{display:grid;grid-template-columns:minmax(192px,19vw) minmax(0,1fr);height:calc(100dvh - 62px)}aside{padding:14px;overflow:auto;border-right:1px solid #393a3b}#queue{padding:0;list-style:none}#queue li{display:flex;align-items:center;gap:6px;margin:5px 0}#queue button{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;background:transparent;border-color:transparent}#queue [aria-current=true]{background:#293322;border-color:#749c42}small{display:block;color:#b6bab4;margin-top:3px}section{min-width:0;display:flex;flex-direction:column}nav{padding:8px 12px}iframe{border:0;width:100%;flex:1;min-height:0}#drop{padding:44px 18px;text-align:center;border:1px dashed #77796d;margin:auto;width:min(90%,550px);border-radius:12px}#drop p{color:#c7c7c5}label{display:block;margin:10px 0}progress{accent-color:var(--accent);width:100%}#note,#dest{overflow-wrap:anywhere;color:#cececa}#recent{max-width:100%;padding:5px}body.drag{outline:3px dashed var(--accent);outline-offset:-4px}[hidden]{display:none!important}@media(max-width:700px){main{grid-template-columns:150px 1fr}aside{padding:8px}}
+.library{border-bottom:1px solid #393a3b;padding-bottom:14px;margin-bottom:16px}.library label{font-weight:650}.library select,dialog input[type=text]{width:100%;padding:7px;color:inherit;background:#242626;border:1px solid #555;border-radius:6px}.library button{font-size:12px;margin-top:6px}dialog{color:#f3f3f5;background:#212322;border:1px solid #545850;border-radius:12px;width:min(92vw,360px)}dialog::backdrop{background:#0009}dialog h2{margin:0 0 12px}dialog .actions{justify-content:flex-end}[data-pane]{flex:none;touch-action:none;background:transparent;z-index:2}[data-pane]:is(:hover,:focus-visible){background:var(--ac,#b8f24a)}[data-pane][aria-orientation=vertical]{width:6px;cursor:col-resize}[data-pane][aria-orientation=horizontal]{height:6px;cursor:row-resize}.resizing iframe{pointer-events:none}main{grid-template-columns:clamp(140px,var(--size-batchQueue,19vw),48vw) 6px minmax(0,1fr)}#styleSections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0 16px;border:0}#styleSections legend{padding:0 0 5px}#styleSections input{accent-color:var(--accent)}#applyFrom{overflow-wrap:anywhere}#sourceInfo{margin-top:12px}#sourceInfo small{font-size:11px}#sourceFolder{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}#sourceFolder:focus-visible{outline:2px solid var(--accent)}#linkedCard{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid #393a3b}#linkStyle{width:100%;text-align:left;font-weight:650;line-height:1.35}#linkStyle[aria-pressed=true]{background:var(--accent);color:#19220e;border-color:var(--accent)}#linkState{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}#linkHint{line-height:1.45}#applyCovers{margin-top:8px;font-size:12px}button[data-bulk],button.pt-apply-all{box-shadow:inset 0 0 0 1px rgba(185,232,91,.54);background:rgba(178,220,78,.045);color:var(--tx,inherit)}
+button[data-bulk]:enabled:hover,button.pt-apply-all:enabled:hover{box-shadow:inset 0 0 0 1px var(--ac,#bcf055);background:rgba(176,220,80,.13)}
+body:not(.exporting) :is(#batchQueue,#render,#back),body.exporting :is(main>section,#showExport,#importOption),body.landing :is(#new,#pick),main>[data-pane]{display:none!important}
+body main{display:block;height:calc(100dvh - 66px);overflow:auto}
+main>section{height:100%;overflow:auto}
+#batchQueue{max-width:780px;margin:auto;border:0;padding:24px;height:100%}
+#drop{width:min(92%,720px);text-align:left;border:0;padding:32px 12px}
+#drop h2{font-size:28px;margin:0 0 22px}
+#homePick{width:100%;background:#212420;border:2px dashed #70865b;padding:54px 10px;border-radius:16px}
+#homePick strong{display:block;color:var(--accent);font-size:24px;margin-bottom:8px}
+#homePick:hover,body.drag #homePick{border-color:var(--accent);background:#293322}
+#homeRecent{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#homeRecent button{text-align:left;padding:15px;overflow-wrap:anywhere}
+#note{font-size:12px;max-width:280px;overflow-wrap:anywhere}
+#showExport,#back{margin-left:auto}
+body{display:flex;flex-direction:column;height:100dvh}body main{flex:1;min-height:0}
+</style><script defer src="/panes.js"></script><script defer src="/pt-help.js"></script><script defer src="/popup-size.js"></script><link rel="stylesheet" href="/export-settings.css"><script src="/export-settings.js"></script></head><body>
+<header><button data-pt-open="home" hidden>Home</button><button data-pt-open="clip" hidden>Clip Tool</button><button data-pt-open="edit" hidden>Edit Tool</button><h1>Batch Tool</h1><button type="button" hidden data-pt-settings title="Open application settings">Settings</button><button id="pick" class="primary">Choose videos…</button><button id="new">Batch home</button><select id="recent" aria-label="Recent batches" hidden></select><label id="importOption"><input type="checkbox" id="auto"> Transcribe on import</label><button id="showExport" class="primary" hidden>Export…</button><button id="back">Back to editor</button><button id="render" class="primary" style="margin-left:auto" hidden>Export selected</button><span id="note" role="status"></span></header>
+<main><aside id="batchQueue"><div id="linkedCard" hidden><button id="linkStyle" type="button" aria-pressed="false" aria-describedby="linkHint"><span id="linkState" aria-hidden="true">Off</span>Batch Edit to all like the current video</button><small id="linkHint"></small><button id="applyCovers" type="button" data-bulk title="Add covers to every Short">Apply to all</button></div><div class="library"><div id="sourceInfo" hidden><small>Original folder</small><strong id="sourceFolder" tabindex="0"></strong><button id="locateOriginal" hidden>Locate original folder…</button></div></div><b>Videos</b><ol id="queue"></ol><progress id="work" hidden></progress><div id="batch-routing"></div><small id="batch-route-source"></small><p id="dest"></p><button id="openDest" hidden>Open exported folder</button><details><summary>Export options</summary><div class="actions"><button type="button" id="srtOnly" title="Save subtitles for checked videos without rendering video">Export SRT only</button><button type="button" id="previewCovers">Preview Covers</button></div><label><input type="checkbox" id="titleCard"> Title card PNG</label><label><input type="checkbox" id="poster"> Shorts cover PNG</label><label><input type="checkbox" id="srt"> Subtitle SRT</label></details></aside><div data-pane data-sign="1" role="separator" aria-label="Resize video list" aria-orientation="vertical" aria-controls="batchQueue" title="Resize video list · Double-click to reset" tabindex="0"></div>
+<section><nav hidden><button id="apply" data-bulk title="Choose settings to copy">Apply to all</button><button id="sendEdit" hidden data-desktop-only>Send to Edit Tool</button></nav>
+<div id="drop"><h2>Batch Tool</h2><button id="homePick"><strong>Drop videos</strong><span>Drop finished clips here or click to choose videos.</span></button><h3 id="recentLabel" hidden>Recent batches</h3><div id="homeRecent"></div></div>
+<iframe id="editor" allow="autoplay" title="Video editor" hidden></iframe></section></main>
+<dialog id="applyDialog" aria-labelledby="applyHeading"><form><h2 id="applyHeading">Apply style to all videos</h2>
+<p id="applyFrom"></p><fieldset id="styleSections"><legend>Settings to copy</legend>
+<label><input type="checkbox" value="captions"> Captions</label>
+<label><input type="checkbox" value="cover"> Shorts cover</label>
+<label><input type="checkbox" value="title"> Title &amp; icon</label>
+<label><input type="checkbox" value="look"> Color &amp; LUT</label>
+<label><input type="checkbox" value="picture"> Picture &amp; desktop</label>
+<label><input type="checkbox" value="audio"> Audio &amp; music</label></fieldset>
+<div class="actions"><button type="button" id="cancelApply">Cancel</button><button class="primary" id="confirmApply">Apply</button></div></form></dialog>
+<link rel="stylesheet" href="/multi-timeline.css">
+<script>
+const multiMode=location.pathname==="/multi";
+const recentKey=multiMode?"ptRecentTimelines":"ptRecentBatches";
+const $=s=>document.querySelector(s), msg=t=>{$("#note").textContent=t};
+
+let batch=null,index=0,busy=false,polling=false,loadedOut="",readyWords=false;
+let excluded=new Set(),recent=JSON.parse(localStorage.getItem(recentKey)||"[]");
+const send=async(action,body={})=>read(await fetch("/api/batch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:batch?.id,action,...body})}));
+async function read(r){const data=await r.json();if(!r.ok||data.error)throw Error(data.error||"Request failed");return data;}
+function remember(){
+  if(batch.items.length)recent=[{id:batch.id,name:batch.items[0]?.name||"Empty batch"},...recent.filter(x=>x.id!==batch.id)].slice(0,30);
+  history.replaceState(null,"",(multiMode?"/multi":"/batch")+(batch.items.length?"?id="+batch.id:""));
+  const rows=recent.filter(x=>x.name!=="Empty batch");
+  $("#homeRecent").replaceChildren(...rows.slice(0,6).map(x=>{
+    const button=document.createElement("button");button.textContent=x.name;
+    button.onclick=()=>guard(()=>openBatch(x.id));return button;
+  }));
+  $("#recentLabel").hidden=!rows.length;
+  localStorage.setItem(recentKey,JSON.stringify(recent));$("#recent").replaceChildren(...recent.map(x=>new Option(x.name,x.id)));$("#recent").value=batch.id||"";$("#recent").hidden=!batch.items.length||recent.length<2;
+}
+async function state(id=batch.id){return read(await fetch("/api/batch-state?"+new URLSearchParams({id})));}
+function view(){
+  const items=batch.items,row=items[index],running=batch.busy?.includes("export");
+  const linked=batch.linked_from!=null;
+  $("#sourceInfo").hidden=!row;
+  $("#sourceFolder").textContent=row?.folder_name||"Location unavailable";
+  $("#sourceFolder").title=row?.folder_path||"Your browser did not include the original folder.";
+  $("#sourceFolder").setAttribute("aria-label","Original folder: "+($("#sourceFolder").title));
+  $("#locateOriginal").hidden=!row||!!row.folder_path;$("#locateOriginal").disabled=busy;
+  $("#linkedCard").hidden=!row;$("#linkStyle").disabled=busy||running||!row;
+  $("#linkStyle").setAttribute("aria-pressed",String(linked));$("#linkState").textContent=linked?"On":"Off";
+  $("#linkHint").textContent=linked?"Style edits apply to every video, including new imports.":"Style this video on its own. Turn on to copy its style to the whole batch.";
+  $("#applyCovers").disabled=busy||running||!row;
+
+  $("#sendEdit").disabled=busy||running||!row;
+  $("#showExport").hidden=!row;$("#showExport").disabled=busy;
+  $("#homePick").disabled=busy;
+  document.body.classList.toggle("landing",!row);
+  if(!row)document.body.classList.remove("exporting");
+  $("#drop").hidden=!!row;$("#editor").hidden=!row;$("nav").hidden=!row;
+  $("#render").hidden=!row;syncBatchNav();
+  for(const id of ["previewCovers"])document.getElementById(id).disabled=!row||busy||running;
+  $("#apply").disabled=busy||running||items.length<2;$("#render").disabled=busy||running||items.length===excluded.size;
+  $("#srtOnly").disabled=$("#render").disabled;
+  $("#new").disabled=busy;$("#recent").disabled=busy;$("#pick").disabled=busy||running;
+  $("#editor").inert=busy||running;
+  $("#openDest").hidden=!batch.dest;const routeIndex=batch.items.findIndex((_,i)=>!excluded.has(i)),ctx={batch:batch.id,index:routeIndex};
+  const routing=$("#batch-routing");
+  if(batch.id&&routing.dataset.key!==JSON.stringify(ctx)){routing.dataset.key=JSON.stringify(ctx);ExportSettings.mount(routing,()=>ctx);}
+  $("#batch-route-source").textContent=routeIndex<0?"":("Batch folder rules use the first checked video · "+items[routeIndex].name);
+  const list=$("#queue");
+  list.replaceChildren(...items.map((r,i)=>{
+    const li=document.createElement("li"),check=document.createElement("input"),btn=document.createElement("button"),status=document.createElement("small");
+    check.type="checkbox";check.checked=!excluded.has(i);check.setAttribute("aria-label","Export "+r.name);check.disabled=busy||running;
+    check.onchange=()=>{check.checked?excluded.delete(i):excluded.add(i);view()};
+    btn.textContent=r.name;btn.setAttribute("aria-current",String(i===index));btn.disabled=busy;btn.onclick=()=>guard(()=>go(i));
+    const caption=r.words?"Transcript ready":r.words_job==="Done"?"":r.words_job||"";
+    status.textContent=[caption,r.export&&"Export · "+r.export].filter(Boolean).join(" · ");btn.append(status);li.append(check,btn);return li;
+  }));
+  const jobs=batch.busy||[];$("#work").hidden=!jobs.length&&!busy;
+  if(jobs.includes("export")){const rows=items.filter(r=>r.export);$("#work").max=rows.length;$("#work").value=rows.filter(r=>r.export==="Done"||r.export?.startsWith("Failed")).length;}
+  else $("#work").removeAttribute("value");
+  $("#dest").textContent=batch.dest?"Output folder · "+batch.dest:"";
+  const editor=$("#editor");
+  if(row && loadedOut!==row.out){
+    if(loopDestination!==row.out)loopDestination=null;
+    if(stepRequest?.out!==row.out)stepRequest=null;
+    loadedOut=row.out;readyWords=row.words;
+    editor.src="/?"+new URLSearchParams({out:row.out,batchItem:"1"});
+  }else if(row?.words&&!readyWords&&editor.contentWindow?.batchEditorReady){
+    readyWords=true;editor.contentWindow.refreshBatchWords().catch(e=>msg(e.message));
+  }
+  if(multiMode)MultiTimeline.draw();
+  if(!row&&loadedOut){loadedOut="";editor.src="about:blank";}
+}
+async function flush(){
+  if(!loadedOut)return;
+  if(multiMode){
+    const until=performance.now()+10000;
+    while(!MultiTimeline.ready() && performance.now()<until){
+      await new Promise(resolve=>setTimeout(resolve,40));
+    }
+    if(!MultiTimeline.ready())throw Error("Video is still loading. Try again.");
+  }
+  const w=$("#editor").contentWindow;
+  if(!w?.flushBatchEdits)throw Error("Wait for the editor to finish loading.");
+  await w.flushBatchEdits();
+}
+window.batchSelectedItems=()=>batch.items.filter((_,i)=>!excluded.has(i)).map(row=>row.out);
+window.batchCoverRows=()=>send("cover-list",{keys:window.batchSelectedItems()});
+window.applyCoverStyle=()=>guard(async()=>{
+  const result=await send("batch-covers",{index});batch=await state();
+  await $("#editor").contentWindow.refreshBatchWords();
+  msg("Applied the cover style to "+result.count+" Shorts.");
+});
+for(const [id,open] of [
+  ["previewCovers",w=>w.batchCoverGallery()]
+]){
+  const btn=document.getElementById(id);
+  btn.onclick=async()=>{try{await flush();await open($("#editor").contentWindow,btn);}catch(e){msg(e.message);}};
+}
+window.prepareToolSwitch=async()=>{await flush();return true;};
+async function guard(fn){
+  if(busy)return;
+  busy=true;
+  try{await flush();view();await fn();}
+  catch(e){msg(e.message);}
+  finally{busy=false;if(batch)view();}
+}
+async function go(i){
+  if(multiMode)return MultiTimeline.selectSource(i);
+  index=i;batch=await state();view();
+}
+async function openBatch(id){stepRequest=null;loopDestination=null;batch=id?await state(id):{id:null,items:[]};index=0;excluded.clear();$("#auto").checked=false;
+  for(const [key,option] of [["titleCard","title_card"],["poster","cover"],["srt","srt"]])$("#"+key).checked=!!batch.export_options?.[option];
+  document.body.classList.remove("exporting");
+  msg("");remember();view();}
+async function imported(before,errors){
+  batch=await state();
+  if(multiMode && !before)index=0;
+  const added=batch.items.map((_,i)=>i).slice(before);
+  remember();msg(errors.length?errors.join(" · "):added.length?added.length+" videos added.":"");
+}
+window.batchAppearanceCount=()=>Math.max(0,batch.items.length-1);
+window.applyBatchAppearance=async(include_layout,crop_draft)=>{
+  if(busy)throw Error("Wait for the batch to finish updating.");
+  const result=await send("apply-appearance",{index,include_layout,crop_draft});
+  batch=await state();view();return result;
+};
+$("#homePick").onclick=()=>$("#pick").click();
+$("#showExport").onclick=()=>guard(async()=>{document.body.classList.add("exporting");});
+$("#back").onclick=()=>document.body.classList.remove("exporting");
+async function ensureBatch(){
+  if(!batch.id)batch=await send("create",{multi:multiMode});
+}
+$("#pick").onclick=()=>guard(async()=>{await ensureBatch();const before=batch.items.length;const r=await send("pick",{captions:$("#auto").checked});await imported(before,r.errors);});
+$("#new").onclick=()=>guard(()=>openBatch());$("#recent").onchange=e=>guard(()=>openBatch(e.target.value));
+let loopDestination=null;
+window.batchLoopTarget=out=>{
+  if(busy || batch?.busy?.includes("export") || batch?.items[index]?.out!==out)return null;
+  for(let n=1;n<=batch.items.length;n++){
+    const i=(index+n)%batch.items.length;
+    if(!excluded.has(i))return batch.items[i].out;
+  }
+  return null;
+};
+window.batchLoopTo=(out,target)=>{
+  if(window.batchLoopTarget(out)!==target)return;
+  guard(async()=>{
+    const i=batch.items.findIndex(row=>row.out===target);
+    if(i<0 || excluded.has(i) || batch.items[index]?.out!==out)return;
+    loopDestination=target;
+    try{await go(i);}catch(e){loopDestination=null;throw e;}
+  });
+};
+window.takeBatchLoop=out=>{
+  if(loopDestination!==out || loadedOut!==out || batch?.items[index]?.out!==out)return false;
+  loopDestination=null;return !excluded.has(index);
+};
+let stepRequest=null;
+window.takeBatchStep=out=>{
+  if(stepRequest?.out!==out || loadedOut!==out || batch?.items[index]?.out!==out)return null;
+  const mode=stepRequest.mode;stepRequest=null;return mode;
+};
+window.batchStep=(step,mode)=>{
+  const i=index+step;
+  if(i<0 || i>=batch.items.length)return;
+  guard(async()=>{
+    stepRequest=mode?{out:batch.items[i].out,mode}:null;
+    try{await go(i);}catch(e){stepRequest=null;throw e;}
+  });
+};
+window.populateBatchClips=list=>{
+  if(!list)return;
+  const doc=list.ownerDocument;
+  list.replaceChildren(...batch.items.map((row,i)=>{
+    const button=doc.createElement("button"),number=doc.createElement("span");
+    number.className="clip-number";number.textContent=i+1;
+    button.className="clip"+(i===index?" sel":"");
+    button.setAttribute("aria-current",String(i===index));
+    button.append(number,row.name);
+    button.onclick=()=>guard(()=>go(i));return button;
+  }));
+};
+function syncBatchNav(){
+  const d=$("#editor").contentDocument;
+  if(!d?.getElementById("batchPrevious"))return;
+  const list=d.querySelector("#L .clips");
+  if(list && list.childElementCount!==batch.items.length)window.populateBatchClips(list);
+  d.getElementById("batchPrevious").disabled=busy||index===0;
+  d.getElementById("batchNext").disabled=busy||index>=batch.items.length-1;
+  d.getElementById("batchCount").textContent=(index+1)+" / "+batch.items.length;
+}
+
+$("#openDest").onclick=()=>send("open-destination").catch(e=>msg(e.message));
+
+$("#locateOriginal").onclick=()=>guard(async()=>{
+  const r=await send("locate-original",{index});batch=await state();
+  if(r.count)msg("Found the original folder for "+r.count+(r.count===1?" video.":" videos."));
+});
+$("#linkStyle").onclick=()=>guard(async()=>{
+  const enabled=batch.linked_from==null;
+  await send("link-style",{index,enabled});batch=await state();
+  msg(enabled?"Batch editing is on. Style edits sync to all videos.":"Batch editing is off. You can edit this video independently.");
+});
+$("#applyCovers").onclick=window.applyCoverStyle;
+const pickedSections=()=>Array.from($("#styleSections").querySelectorAll("input:checked"),input=>input.value);
+$("#apply").onclick=()=>guard(async()=>{
+  const count=batch.items.length-1;
+  $("#applyFrom").textContent="Copy from "+batch.items[index].name+" to "+count+" other "+(count===1?"video.":"videos.");
+  $("#confirmApply").disabled=!pickedSections().length;$("#applyDialog").showModal();
+});
+$("#styleSections").onchange=()=>{$("#confirmApply").disabled=!pickedSections().length;};
+$("#cancelApply").onclick=()=>$("#applyDialog").close();
+$("#applyDialog form").onsubmit=e=>{
+  e.preventDefault();const sections=pickedSections();if(!sections.length)return;
+  $("#applyDialog").close();guard(async()=>{
+    const r=await send("apply",{index,sections});batch=await state();
+    msg("Applied the selected settings to "+r.count+" other "+(r.count===1?"video.":"videos."));
+  });
+};
+window.batchCaptions=mode=>guard(async()=>{
+  const count=batch.items.length;
+  if(mode==="remove" && !confirm("Remove caption overlays from all "+count+" videos? You can add them again using each video’s saved transcript."))return;
+  const r=await send("batch-captions",{index,mode});batch=await state();
+  await $("#editor").contentWindow.refreshBatchWords();
+  msg((mode==="remove"?"Removed captions from ":"Applied caption style to ")+r.count+(r.count===1?" video.":" videos."));
+});
+$("#sendEdit").onclick=()=>guard(async()=>{
+  if(!(await send("finished",{index})).ready){
+    const dest=await ExportSettings.destination({batch:batch.id,index});if(!dest)return;
+    await send("export",{indices:[index],dest,srt:$("#srt").checked,cover:$("#poster").checked,title_card:$("#titleCard").checked});window.ptExportProgress?.("batch",batch.id);
+    msg("Rendering this video with its edits for Edit Tool…");
+    do{await new Promise(r=>setTimeout(r,650));batch=await state();view();}while(batch.busy.includes("export"));
+    if(batch.items[index].export!=="Done")throw Error(batch.items[index].export||"Export interrupted.");
+  }
+  await ptTransfer("edit",{batch:batch.id,index});
+});
+async function saveSubtitlesOnly(context,status){
+  const dest=await ExportSettings.destination();
+  if(!dest)return;
+  status.replaceChildren("Preparing subtitles…");
+  const r=await fetch("/api/srt-only",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...context,dest})});
+  const data=await r.json();
+  if(!r.ok||data.error)throw Error(data.error||"Subtitle export failed.");
+  status.replaceChildren();
+  if(data.files.length){
+    const show=document.createElement("button");
+    show.type="button";show.textContent="Open SRT folder";show.title=data.folder;
+    show.onclick=async()=>{
+      try{
+        const result=await fetch("/api/opendest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:data.folder})});
+        const reply=await result.json();
+        if(!result.ok||reply.error)throw Error(reply.error||"Could not open the folder.");
+      }catch(e){show.title=e.message;show.textContent=data.folder;}
+    };
+    status.append(data.files.length+" SRT file"+(data.files.length===1?"":"s")+" ready. ",show);
+  }
+  if(data.missing.length){
+    const note=document.createElement("div");
+    note.textContent="No timed captions for "+data.missing.join(", ")+". Prepare the transcript or check the kept sections, then retry.";
+    status.append(note);
+  }
+}
+
+$("#srtOnly").onclick=()=>guard(async()=>{
+  await saveSubtitlesOnly({batch:batch.id,keys:window.batchSelectedItems()},$("#note"));
+});
+$("#render").onclick=()=>guard(async()=>{
+  const dest=await ExportSettings.destination();if(!dest)return;
+  await send("export",{indices:batch.items.map((_,i)=>i).filter(i=>!excluded.has(i)),dest,srt:$("#srt").checked,cover:$("#poster").checked,title_card:$("#titleCard").checked});window.ptExportProgress?.("batch",batch.id);batch=await state();msg("Export started.");
+});
+window.batchCaptionRequest=async()=>{await send("captions",{indices:[index]});batch=await state();view();};
+for(const evt of ["dragover","drop"])document.addEventListener(evt,e=>{e.preventDefault();document.body.classList.toggle("drag",evt==="dragover");});
+document.addEventListener("dragleave",()=>document.body.classList.remove("drag"));
+document.addEventListener("drop",e=>{const files=[...e.dataTransfer.files];if(!files.length)return;guard(async()=>{
+  await ensureBatch();const before=batch.items.length,errors=[];
+  for(const file of files){
+    msg("Importing "+file.name+"…");
+    try{const r=await read(await fetch("/api/batch-upload?"+new URLSearchParams({id:batch.id,name:file.name,captions:$("#auto").checked?"1":"0"}),{method:"POST",body:file}));errors.push(...r.errors);}
+    catch(err){errors.push(file.name+" · "+err.message);}
+  }
+  await imported(before,errors);
+});});
+setInterval(async()=>{if(!batch?.id||busy||polling)return;polling=true;const id=batch.id;
+  try{const updated=await state(id);if(!busy&&batch.id===id&&JSON.stringify(batch)!==JSON.stringify(updated)){batch=updated;view();}else if(!busy && batch.id===id && updated.items[index]?.words && !readyWords)view();}
+  catch(e){msg(e.message);}finally{polling=false;}
+},1400);
+</script><script src="/multi-timeline.js"></script><script>
+openBatch(new URLSearchParams(location.search).get("id")).catch(async e=>{await openBatch();msg(e.message);});
+</script></body></html>
+
+
+<!-- PT_SUBTITLE_TOOLS_V1 -->

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare sync · PT Auto Edit</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#191a1d;color:#f3f4f6}
+body{margin:0;display:grid;min-height:100svh;place-items:center}
+main{width:min(760px,94vw);padding:12px 0}h1{font-size:1.35rem;margin:0 0 12px}
+video{display:block;width:100%;height:min(68svh,600px);background:#101113;border-radius:8px}
+nav{display:flex;align-items:center;gap:8px;margin:12px 0}button{font:inherit;border:1px solid #62666b;background:#282a2d;color:inherit;border-radius:7px;padding:7px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#b8ed59;color:#17200d;border-color:transparent}
+</style><main><h1>Compare audio sync</h1><video id="viewer" controls loop playsinline src="original.mp4"></video>
+<nav aria-label="Audio version"><button aria-pressed="true" data-src="original.mp4">Original</button>
+<button aria-pressed="false" data-src="adjusted.mp4">Adjusted</button></nav></main>
+<script>
+const viewer=document.getElementById('viewer'), buttons=[...document.querySelectorAll('button')];
+let waiting=null, request=0;
+for(const b of buttons)b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  const n=++request, t=waiting?.time??viewer.currentTime, play=waiting?.play??!viewer.paused;
+  waiting={time:t,play};
+  buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+  viewer.onloadedmetadata=()=>{if(n!==request)return;viewer.currentTime=Math.min(t,viewer.duration);waiting=null;if(play)viewer.play().catch(()=>{});};
+  viewer.src=b.dataset.src;
+};
+</script></html>

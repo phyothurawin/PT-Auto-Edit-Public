@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Edit · PT Auto Edit</title><script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("clipTheme")||"dark"}catch{}</script>
+<style>
+:root{color-scheme:dark;--bg:#141718;--panel:#1c2022;--line:#353c3d;--text:#f2f4ed;--sub:#a1ada7;--mint:#b6e2bb;--ink:#17241a;--inset:#15191a}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f5f1;--panel:#fff;--line:#cdd4ce;--text:#202820;--sub:#56645a;--inset:#f1f4f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",sans-serif}
+header{height:59px;display:flex;align-items:center;gap:8px;padding:0 4vw;border-bottom:1px solid var(--line)}header strong{letter-spacing:-.04em;margin-right:auto}button,input,select{font:inherit;color:inherit}
+button,.button,select,input[type=text],input[type=url],input[type=password]{border:1px solid var(--line);background:var(--panel);padding:8px 13px;border-radius:7px}button,.button{cursor:pointer}button:disabled{opacity:.52;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+main{max-width:990px;padding:42px 24px 72px;margin:auto}.heading{display:flex;align-items:center;gap:16px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.06em;line-height:1.1;margin:0 0 13px}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 14px}p{color:var(--sub);margin:4px 0 14px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.modes{display:flex;gap:8px;margin-bottom:24px}.modes b,.modes span{border-radius:20px;padding:4px 13px;background:var(--panel);border:1px solid var(--line)}.modes b{color:var(--mint)}:root[data-theme=light] .modes b{color:#355e41}.modes span{color:var(--sub)}
+.panel{padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:14px 0}.drop{display:grid;justify-items:center;text-align:center;padding:32px 20px;border:1px dashed #758b79;border-radius:12px;background:var(--inset)}.drop.over{outline:2px solid var(--mint)}.drop svg{width:36px;height:36px;stroke:#83b398;fill:none;stroke-width:1.6;margin-bottom:9px}
+.primary,.button.primary{background:var(--mint);color:var(--ink);font-weight:650;border-color:transparent;text-decoration:none}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.hook{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:13px;text-align:left;padding:18px;background:var(--inset);border:1px solid var(--line)}.hook[aria-pressed=true]{border-color:#88bc91;box-shadow:inset 0 0 0 1px #88bc91}.hook strong{display:block;font-size:17px}.hook small{display:block;color:var(--sub);margin-top:3px}.glyph{display:grid;width:46px;height:65px;border-radius:6px;overflow:hidden;background:#26352e;align-content:center;justify-items:center;color:#cce6c9;gap:4px}.glyph i{display:block;width:20px;height:4px;border-radius:2px;background:currentColor}.glyph.split{background:linear-gradient(#dcd0b9 58%,#3d5654 58%);align-content:end;padding-bottom:8px}.glyph.split i:first-child{width:23px;height:16px;background:#f6efe4;margin-bottom:10px}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}summary{cursor:pointer;font-weight:600}details>.row,.controls{margin-top:13px}.controls{display:flex;gap:15px;align-items:center;flex-wrap:wrap}progress{width:100%;height:9px;accent-color:#91bc9b}small,.muted{color:var(--sub)}#message{white-space:pre-line;color:var(--text)}.issue{padding:8px 0;border-bottom:1px solid var(--line)}a{color:inherit}input[type=checkbox]{accent-color:#9ac7a2}.action{margin-top:20px}.file{overflow-wrap:anywhere;font-weight:650}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:25px 13px}.cards{grid-template-columns:1fr}.panel{padding:16px}header{padding:0 10px;gap:4px}header button{font-size:12px;padding:6px}.heading{display:block}}
+</style><link rel="stylesheet" href="/api/ed/ai-broll.css"><script src="/api/ed/ai-broll.js"></script><link rel="stylesheet" href="/api/ed/auto/timeline.css"><script defer src="/pt-help.js"></script><script defer src="/popup-size.js"></script><link rel="stylesheet" href="/export-settings.css"><script src="/export-settings.js"></script><link rel="stylesheet" href="/api/ed/auto/stitch.css"></head><body data-ai-host="edit"><header><strong>PT Auto Edit</strong><button data-pt-open="home">Home</button><button data-pt-open="clip">Clip Tool</button><button data-pt-open="edit">Edit Tool</button><button data-pt-open="batch">Batch Tool</button><button type="button" hidden data-pt-settings title="Open application settings">Settings</button><button id="studioSettings" aria-label="Auto Edit settings" title="Auto Edit settings">⚙</button></header>
+<main><div class="heading"><h1>Auto Edit</h1></div><div class="modes" id="auto-modes" aria-label="Auto Edit mode">
+<button id="show-head" aria-pressed="true">Talking head</button>
+<button id="show-stitch" aria-pressed="false"><svg width="18" height="16" aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="7" height="10" rx="1.5"/><rect x="12" y="3" width="7" height="10" rx="1.5"/><path d="M5 8h10"/></svg> Stitch Videos</button>
+<span>Faceless · coming later</span></div>
+<section id="stitch" hidden aria-label="Stitch Videos">
+<div class="panel">
+<div class="row st-head"><h2>Playback order</h2><small id="st-count"></small><button id="st-clear" hidden>Clear list</button></div>
+<div class="drop" id="st-drop">
+<div><b>Drop videos here</b><small>Drop to copy locally, or add originals directly to keep folder rules.</small></div>
+<button class="primary" id="st-add">＋ Add videos</button>
+<input type="file" multiple hidden id="st-files" accept=".mp4,.mov,.m4v,.mkv,.webm,.avi">
+<button id="st-browse" hidden>Browse to copy</button>
+</div>
+<ol id="st-list" aria-label="Videos in playback order"></ol>
+<div id="st-scan" role="status"></div>
+</div>
+<div class="panel">
+<h2>Export as one MP4</h2>
+<fieldset id="st-options" aria-label="Export mode">
+<label><input type="radio" name="st-mode" value="lossless" checked> Lossless Stitch<small>Copy original video and audio. No re-encoding.</small></label>
+<label><input type="radio" name="st-mode" value="smart"> Smart Stitch<small>Convert only the stream types that don’t match.</small></label>
+<label><input type="radio" name="st-mode" value="standard"> Standard<small>Render all clips at the first video’s size and frame rate.</small></label>
+</fieldset>
+<div id="st-report" role="status"></div>
+<div class="row st-target"><label for="st-name">File name</label><input id="st-name" type="text" value="Stitched video" maxlength="155"><small>.mp4</small></div>
+<div class="row"><button id="st-folder">Export folder location</button><button id="st-settings">Export Settings</button></div>
+<small id="st-route"></small>
+<div class="row st-run"><button class="primary" id="st-go" disabled>Stitch &amp; Export</button><button hidden id="st-stop">Cancel export</button><button id="st-open" hidden>Open folder</button><small id="st-summary"></small></div>
+<progress id="st-bar" max="100" value="0" hidden aria-label="Stitch progress"></progress>
+<div id="st-status" role="status" aria-live="polite"></div>
+</div></section>
+<div id="head-mode">
+
+<section class="panel"><h2>Source recording</h2><div class="drop" id="drop"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="m13 11 8 5-8 5z"/></svg><b>Drop your video here</b><p>Use the recording with the original narration.</p><button id="pick" class="primary">Choose video</button><input id="video" hidden type="file" accept="video/*,.mkv"><button id="browse" hidden>Browse files</button></div><div id="selected" hidden><span id="source" class="file"></span> <button id="change">Change video</button></div>
+<div id="working" hidden><p role="status" id="step"></p><progress id="progress" max="100"></progress></div>
+<div id="recovery" hidden><button id="retry">Retry local analysis</button> <button id="importWords">Use word-timed transcript</button><input type="file" accept=".json" id="words" hidden></div></section>
+<section id="styles" class="panel" hidden><h2>Choose the opening hook</h2><p id="recommend"></p><div class="cards"><button class="hook" data-hook="story"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Story hook</strong><small>Open on the speaker. Illustrate the action when the narration calls for it.</small></span></button><button class="hook" data-hook="split"><span class="glyph split" aria-hidden="true"><i></i><i></i></span><span><strong>Split-screen explainer</strong><small>Introduce tools and steps with cards, then return to the speaker.</small></span></button></div>
+<details><summary>Recipe and assets</summary><button onclick="AIStudio.instructions('broll')">B-Roll instructions</button><div class="controls"><label><input type="checkbox" id="opening" checked> Story opening animation</label><label>Hook animation <select id="animation"><option value="auto">Choose from narration</option><option>Elegant Text</option><option>Thinking Text</option><option>King with crown</option></select></label><label><input type="checkbox" id="inserts" checked> Add anchored illustrations or cards</label><label>Max insert (s) <input id="hold" type="number" min=".65" max="20" step=".05" value="3.6" style="width:68px"></label><label><input type="checkbox" id="trim" checked> Trim verified silence</label><label><input type="checkbox" id="grade"> Balance exposure</label><label><input type="checkbox" id="level"> Level speech</label></div><div class="row"><button id="folder">Choose B-roll folder</button><small id="folderValue"></small></div><div class="row"><select aria-label="Saved recipes" id="recipes"></select><input id="recipeName" type="text" placeholder="Recipe name" aria-label="Recipe name" maxlength="70"><button id="saveRecipe">Save recipe</button></div></details>
+<details><summary>AI director</summary><label class="controls"><input type="checkbox" id="direct" checked> Direct asset choices when building the timeline</label><div class="row"><select id="director" aria-label="AI director"><option value="glm">GLM Flash</option><option value="codex">Codex CLI</option><option value="agent">Configured API model</option></select><button id="suggest">Suggest a hook</button></div>
+<div class="row"><button id="aiFallback">Main API and fallback models</button></div>
+<details><summary>AI connection</summary><div class="row"><input id="base" type="url" aria-label="Base URL" placeholder="Base URL"><select id="protocol" aria-label="Protocol"><option value="openai">Chat Completions</option><option value="responses">Responses</option><option value="anthropic">Messages</option></select><input type="password" id="key" autocomplete="off" placeholder="API key" aria-label="API key"></div><div class="row"><input id="model" type="text" placeholder="Model" aria-label="Model"><select id="modelList" hidden aria-label="Available models"></select><button id="models">Load models</button><button id="connect">Test connection</button><button id="saveKey">Save connection</button></div></details></details>
+<details><summary>Graphic Design</summary><div class="row"><button id="designCard">Design card</button><button id="cardKey">Design AI settings</button><button onclick="AIStudio.writerSettings()">Prompt writer settings</button><button onclick="AIStudio.instructions('graphic')">Graphic Design instructions</button></div><div id="sessionCards"></div>
+<label><input type="checkbox" id="autoCards"> Let the director place up to three illustrated cards</label></details>
+<button class="primary action" id="build">Create editable timeline</button><progress id="buildProgress" aria-label="Building editable timeline" hidden></progress></section>
+<section id="result" hidden>
+<div class="workspace-head"><div><button id="backSetup" class="quiet">‹ Recording and recipe</button><h1>Timeline</h1><p id="summary"></p></div><div id="auto-routing"></div><button class="primary" id="exportEdit">Export video</button></div>
+<div class="studio-grid"><section class="monitor-panel"><div class="monitor-stage"><video id="studioVideo" playsinline preload="metadata"></video></div>
+<div class="transport"><button id="playEdit" title="Play edited timeline">▶ Play edit</button><output id="clock">0:00.00</output><span id="monitorStatus" role="status"></span></div><progress id="monitorProgress" max="100" hidden></progress></section>
+<aside class="inspector"><h2>Adjustment</h2><p id="selectionName">Select a block on the timeline.</p><div id="adjustments"></div><div class="row"><button id="saveBlock" class="primary" hidden>Save changes</button><button id="editBlock" hidden>Edit Graphic Design</button></div></aside></div>
+<section class="sequence"><div class="sequence-head"><h2>Sequence</h2><div class="row"><button id="addCardTimeline">+ Graphic Design</button><details id="addMenu"><summary>Add layer</summary><div><button data-add="image">Picture</button><button data-add="broll">B-roll video</button><button data-add="text">Spoken text</button><select id="addTemplate" aria-label="Motion template"></select><button data-add="template">Motion template</button></div></details><button id="zoomLess" aria-label="Zoom timeline out">−</button><button id="zoomMore" aria-label="Zoom timeline in">+</button></div></div>
+<div id="trackScroll" aria-label="Source timeline"><div id="tracks"></div></div></section><div id="exportInfo" role="status"></div><button id="openOutput" hidden>Open export folder</button><div id="review"></div></section>
+<button id="resumeTimeline" hidden>Return to timeline</button>
+<dialog id="rulesDialog" aria-labelledby="rulesHeading"><div class="rules-heading"><h2 id="rulesHeading">Director settings</h2><button id="closeRules" aria-label="Close settings">×</button></div>
+<label for="ruleText"><b>Editorial rulebook</b></label><p>Used for future director requests across recordings and models.</p><textarea id="ruleText" rows="14" maxlength="20000" spellcheck="true"></textarea>
+<details><summary>Output requirements</summary><p id="contract"></p></details><details id="sentRules"><summary>Requests from this timeline</summary><pre id="sentPrompt"></pre></details>
+<div class="row rules-actions"><button id="saveRules" class="primary">Save rules</button><button id="resetRules">Load original rules</button><button id="ruleKeys">API connections</button></div><p id="ruleStatus" role="status"></p></dialog><p role="status" aria-live="polite" id="message"></p></div><p id="pt-status" role="status"></p></main>
+<script src="/desktop/switch.js"></script><script src="/api/ed/auto/timeline.js"></script><script src="/api/ed/auto/app.js"></script><script src="/api/ed/auto/stitch.js"></script></body></html>
+
+
+<!-- PT_STITCH_V1 -->

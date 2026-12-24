@@ -1,0 +1,20 @@
+dialog.mcp-control{box-sizing:border-box;width:min(520px,95vw);max-height:90vh;overflow:auto;background:#1b1e23;color:#eef1f6;border:1px solid #474e58;border-radius:16px;padding:20px;font:14px/1.5 system-ui}
+.mcp-control::backdrop{background:#0009}
+.mcp-control header,.mcp-control .agent{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.mcp-control header strong{flex:1;font-size:18px}
+.mcp-control section{padding:14px;background:#252930;border-radius:10px;margin:14px 0}
+.mcp-control small{display:block;color:#bdc5d2;margin:6px 0}
+.mcp-control textarea{width:100%;box-sizing:border-box}
+.mcp-control button,.mcp-control select{padding:6px 9px;border-radius:7px}
+.mcp-control .go{background:#b8ef9c;color:#13220d;font-weight:700;padding:10px}
+.mcp-control summary{cursor:pointer;color:#b8ef9c}
+.mcp-control section div{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.mcp-control [data-server]{color:#f6c675;overflow-wrap:anywhere;text-align:right}
+.mcp-control [data-state=online]{color:#b8ef9c}
+.mcp-control [data-state=offline]{color:#ffafa8}
+.mcp-control details{margin:14px 0}
+.mcp-control footer{border-top:1px solid #474e58;padding-top:12px;display:flex;gap:8px}
+.mcp-control [role=status]:empty{display:none}
+#ai-connection::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f6c675;margin-right:5px}
+#ai-connection[data-state=online]::before{background:#a3ed83}
+#ai-connection[data-state=offline]::before{background:#ff9288}

@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Clip review</title>
+<style>
+:root{--bg:#151517;--panel:#212123;--sf:#2b2b2e;--rs:#323235;--well:#19191b;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--dim:#6e6e73;--ac:#b8f24a;--acx:#14200a;--ok:#30d158;--warn:#f0b84a;--bad:#ff5a52;--wave:#8ccf7e;--sh:0 8px 24px rgba(0,0,0,.4)}
+html[data-theme=light]{--bg:#e6e7eb;--panel:#f6f6f8;--sf:#ffffff;--rs:#eceef2;--well:#e1e3e8;--ln:rgba(0,0,0,.09);--tx:#1c1c1e;--mu:#6b6b70;--dim:#9a9aa0;--ac:#4d9a10;--acx:#ffffff;--ok:#1f9d55;--warn:#b7791f;--bad:#d64540;--wave:#4a9a5c;--sh:0 8px 24px rgba(20,30,50,.14)}
+*{box-sizing:border-box}html{color-scheme:dark}html[data-theme=light]{color-scheme:light}
+body{margin:0;height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr) 300px;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,"Segoe UI",sans-serif}
+section{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+#L{background:var(--sf);display:flex;flex-direction:column;padding:0;border-right:1px solid var(--ln)}#C{padding:14px 22px 0}#C:not(.setup){display:flex;flex-direction:column;overflow:hidden}#C:not(.setup)>*{flex:none}#C:not(.setup)>#tbl{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 4px 24px 0;margin-right:-8px;scrollbar-width:thin}#R{background:var(--sf);border-left:1px solid var(--ln);padding:16px 18px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:transparent;border:0;border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--mu);transition:background .12s,color .12s}
+button:hover{background:var(--rs);color:var(--tx)}button.on{background:var(--rs);color:var(--ac)}button.go{background:var(--ac);color:var(--acx);font-weight:600}button.go:hover{filter:brightness(1.08)}button:disabled{opacity:.35;cursor:default}button.x{color:var(--bad)}button.x:hover{background:rgba(240,113,120,.12)}
+select,input[type=time],input[type=text]{background:var(--rs);border:1px solid transparent;border-radius:6px;padding:4px 8px}select:hover,input:hover{border-color:var(--ln)}input:focus,select:focus,textarea:focus{outline:1px solid var(--ac);border-color:transparent}
+textarea{width:100%;background:var(--rs);border:1px solid transparent;border-radius:8px;padding:8px 10px;resize:vertical}
+input[type=checkbox],input[type=range]{accent-color:var(--ac)}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.bad{color:var(--bad)}.fl{color:var(--warn)}.sp{flex:1}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+h2{font-size:18px;margin:0 0 6px;font-weight:600}h4{margin:18px 0 6px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mu);text-transform:uppercase}
+.k,.pill{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--rs);color:var(--mu)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+/* left rail */
+.top{padding:14px 12px 8px}.top .row{margin:0 0 8px}.top select{flex:1;min-width:0}.src{color:var(--mu);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{padding:0 8px;display:flex;flex-wrap:wrap;gap:2px}nav button{padding:3px 8px;font-size:12px}
+.lh{display:flex;gap:8px;align-items:center;padding:12px 12px 4px}.lh select{font-size:12px;padding:2px 6px}#msg{color:var(--ok);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clips{flex:1;overflow:auto;padding:4px 8px;scrollbar-width:thin}
+.clip{display:grid;grid-template-columns:16px 1fr auto;gap:0 8px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer}.clip:hover{background:var(--rs)}.clip.sel{background:var(--rs);box-shadow:inset 2px 0 0 var(--ac)}
+.clip input[type=text]{background:none;border:0;padding:0;width:100%;text-overflow:ellipsis;font-weight:500}.clip input[type=text]:hover{border:0}
+.clip small{grid-column:2/4;color:var(--mu);font-size:11px;display:flex;gap:8px;align-items:center;margin-top:1px}.clip .len{color:var(--mu);font-size:11px}
+.foot{padding:10px 12px;border-top:1px solid var(--ln);display:flex;gap:6px;align-items:center}.foot .go{flex:1;padding:7px}
+/* center */
+.h1{font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.sub{display:flex;gap:10px;align-items:center;color:var(--mu);font-size:12px;font-weight:400}.why{color:var(--mu);max-width:70ch;margin-bottom:12px}
+video{width:100%;max-height:var(--vid-h,34vh);background:#000;border-radius:10px;display:block}.meta{color:var(--mu);font-size:11px;margin:6px 2px 10px}
+.tl{background:var(--sf);border-radius:10px;padding:6px 10px 4px;margin:10px 0}.tlbar{display:flex;align-items:center;gap:2px;margin-bottom:6px;font-size:11px;color:var(--mu)}.tlbar button{padding:1px 7px;font-size:11px}
+#strip{position:relative;height:20px;background:var(--rs);border-radius:5px;cursor:pointer;overflow:hidden}
+#strip i{position:absolute;top:4px;bottom:4px;border-radius:2px;opacity:.75}#strip i.sel{top:0;bottom:0;opacity:1}#strip b{position:absolute;top:0;bottom:0;width:2px;background:var(--warn);z-index:1}#ph{position:absolute;top:0;bottom:0;width:2px;background:var(--tx)}
+#ticks{display:flex;justify-content:space-between;color:var(--mu);font-size:10px;margin:2px 0 6px}
+#wavebox{position:relative;height:var(--wave-h,40px);border-radius:5px;cursor:pointer;overflow:hidden}#wavebox canvas{position:absolute;inset:0;width:100%;height:100%}
+#wov i{position:absolute;top:0;bottom:0;background:rgba(95,211,160,.14);border-left:1px solid var(--ok);border-right:1px solid var(--ok);pointer-events:none}#wph{position:absolute;top:0;bottom:0;width:2px;background:var(--tx)}
+#wov u{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize;background:rgba(255,255,255,.4);z-index:3;pointer-events:auto}#wov u.l{left:0}#wov u.r{right:0}
+.bar{display:flex;align-items:center;gap:4px;margin:2px 0 10px}.ctl{display:flex;background:var(--sf);border-radius:8px;padding:2px}.ctl button{padding:4px 12px}
+details.more{margin:0 0 12px}details.more>summary{cursor:pointer;color:var(--mu);font-size:12px;padding:4px 0;list-style:none}details.more>summary::before{content:"▸ "}details.more[open]>summary::before{content:"▾ "}
+details.more .box{background:var(--sf);border-radius:10px;padding:10px 12px;margin-top:4px}.chip{border-radius:99px;padding:2px 10px;background:var(--rs)}
+.cardbar{display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:10px;padding:4px 8px;margin:0;position:relative}.cardbar .ico{width:34px;height:34px;border-radius:8px;flex:none;background:var(--rs);object-fit:cover}.cardbar .noico{width:34px;height:34px;border-radius:8px;flex:none;border:1px dashed var(--ln);display:grid;place-items:center;color:var(--mu);font-size:10px}.cardbar input[type=text]{flex:1;min-width:0;font-weight:600}.sl{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:end;margin-top:8px}.sl label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mu)}.pgrid{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:start}.pop{overflow:auto;position:absolute;left:0;top:calc(100% + 6px);width:min(560px,92vw);z-index:6;background:var(--sf);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh);padding:12px}.sg.now{box-shadow:inset 3px 0 0 var(--ac);background:var(--rs)}.sg{background:var(--sf);border-radius:10px;padding:10px 12px;margin-bottom:6px}.sg.rm{opacity:.5}.sgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.n{width:20px;height:20px;border-radius:99px;background:var(--rs);color:var(--mu);font-size:11px;display:grid;place-items:center}.t{font:600 14px ui-monospace,Consolas,monospace}.ar{color:var(--mu)}.ln{color:var(--mu);font-size:12px}
+.sgw{display:flex;gap:6px;color:var(--mu);font-size:12px;margin:6px 0 2px 28px}.sgw span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.sgw .dots{flex:none}
+.fine{margin:8px 0 0 28px;padding-top:8px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}.grp{display:flex;gap:2px;align-items:center;flex-wrap:wrap}.grp .lbl{width:44px;color:var(--mu);font-size:11px}
+.join{color:var(--warn);font-size:11px;margin:0 0 6px 14px}.banner{background:var(--rs);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+/* right */
+.cue{padding:1px 0;line-height:1.7}.cue .out{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--ln)}.cue .in{color:var(--tx)}.cut{color:var(--ac);font-size:11px;margin-top:14px}
+.word{cursor:pointer;padding:0 1px;border-radius:3px}.word.out{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--ln)}.word.in{color:var(--tx)}.word.sel{background:var(--ac);color:var(--acx)}.word:hover{background:var(--rs)}
+#selbar{position:sticky;top:-16px;background:var(--sf);padding:6px 0;z-index:2;border-bottom:1px solid var(--ln)}
+/* panels and toast */
+#C.setup>:not(#setup):not(#back){display:none}#C:not(.setup)>#setup,#C:not(.setup)>#back,#C.nr>#back{display:none}#back{margin:-6px 0 10px}#back button{background:var(--sf);color:var(--tx);padding:5px 12px}.word{user-select:none}.qm{width:26px;height:26px;border-radius:99px;background:var(--rs);padding:0;font-weight:600}.prog{height:6px;background:var(--rs);border-radius:99px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .4s}#exmini{padding:8px 12px 0;font-size:11px;color:var(--mu)}#helpbtn{position:fixed;right:14px;bottom:14px;width:30px;height:30px;border-radius:99px;background:var(--sf);color:var(--mu);box-shadow:var(--sh);font-weight:600;z-index:8;padding:0}#helpbtn:hover{color:var(--tx)}#help{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20;place-items:center}#help .card{background:var(--sf);border-radius:14px;max-width:680px;max-height:84vh;overflow:auto;padding:22px 26px;box-shadow:var(--sh)}#help h3{margin:16px 0 4px;font-size:13px}#help ol,#help ul{margin:4px 0;padding-left:20px}#help li{margin:3px 0}kbd{background:var(--rs);border-radius:4px;padding:0 5px;font:11px ui-monospace,Consolas,monospace}#setup{max-width:620px}#setup li{margin:10px 0}#setup pre{background:var(--sf);padding:8px 10px;border-radius:8px;white-space:pre-wrap;color:var(--mu)}
+#setup table{width:100%;border-collapse:collapse}#setup td,#setup th{padding:6px 4px;border-bottom:1px solid var(--ln);text-align:left}#C.setup label{display:block;margin:8px 0}.keybtn{min-width:90px;background:var(--rs)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:7px 14px;border-radius:99px;display:none;z-index:9;box-shadow:var(--sh);font-weight:500}
+
+/* ---- v2 layout: floating panels on a darker page (neutral greys, one lime accent) ---- */
+body{grid-template-columns:292px minmax(0,1fr) 392px;grid-template-rows:46px minmax(0,1fr) var(--tl-h,224px);grid-template-areas:"top top top" "L C D" "T T T";gap:8px;padding:0 8px 8px;overflow:hidden}
+#top{grid-area:top;display:flex;align-items:center;gap:2px;padding:0 4px;min-width:0}#L{grid-area:L}#C{grid-area:C}#D{grid-area:D}#TLP{grid-area:T}
+#L,#C,#D,#TLP{background:var(--panel);border:0;border-radius:12px;min-width:0;min-height:0}#L,#D,#TLP{overflow:hidden}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;padding:0 10px 0 6px;white-space:nowrap}.logo{width:22px;height:22px;border-radius:7px;background:var(--ac);color:var(--acx);display:grid;place-items:center;font-size:13px}
+#tnav{display:flex;gap:1px;padding:0;flex-wrap:nowrap;overflow:hidden}#tnav button{padding:5px 10px;border-radius:7px;color:var(--mu);white-space:nowrap}#tnav button:hover{background:var(--panel);color:var(--tx)}#tnav button.on{background:var(--panel);color:var(--tx)}
+#tmid{flex:1;min-width:0;text-align:center;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}#tmid b{color:var(--tx);font-weight:600;margin-right:6px}#msg{color:var(--ac)}
+#tright{display:flex;align-items:center;gap:2px}#tright button{padding:5px 9px}#tright button.go{padding:6px 14px;border-radius:9px;margin-left:6px}
+button{border-radius:8px}button.go{background:var(--ac);color:var(--acx)}button.on{background:var(--sf);color:var(--ac)}
+select,input[type=time],input[type=text]{background:var(--rs);border-radius:8px}textarea{background:var(--rs)}
+/* left: clips */
+#L{display:flex;flex-direction:column}.top{padding:12px 12px 6px}.top .row{margin:0 0 6px}.src{color:var(--dim)}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 14px 4px;font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--mu)}.ph .k{letter-spacing:0;font-weight:500}.ph button{letter-spacing:0;font-weight:500;font-size:12px;padding:3px 9px;background:var(--rs);color:var(--tx)}.ph button:hover{background:var(--sf)}
+.clips{padding:4px 8px 8px}.clip{border-radius:9px;padding:8px 10px;box-shadow:inset 3px 0 0 var(--c,transparent);margin-bottom:2px}.clip:hover{background:var(--sf)}.clip.sel{background:var(--rs);box-shadow:inset 3px 0 0 var(--c,var(--ac))}
+#exmini{padding:8px 14px}
+/* centre: preview */
+#C:not(.setup){padding:0}#C:not(.setup)>#head{padding:14px 18px 10px}#head .h1{margin:0}
+#fsbtn{position:absolute;top:8px;right:8px;z-index:6;width:30px;height:30px;padding:0;border-radius:8px;border:0;background:#0009;color:#fff;font-size:17px;line-height:30px;opacity:.55}#fsbtn:hover{opacity:1}
+/* full screen: the preview with its buttons, and a slim timeline under it (clips as outlines, the audio lane unchanged) */
+:root:fullscreen body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;grid-template-areas:"C" "T"!important;gap:6px;padding:0 0 6px}
+:root:fullscreen #top,:root:fullscreen #L,:root:fullscreen #D{display:none!important}
+:root:fullscreen #C,:root:fullscreen #TLP{border-radius:0}
+:root:fullscreen #C:not(.setup)>#head{padding:8px 18px 6px}
+:root:fullscreen .tlh{padding:3px 14px 0}:root:fullscreen .lanes{padding:0 14px 4px 8px;gap:3px 0}:root:fullscreen #ticks{height:14px}:root:fullscreen #tlscroll{margin-top:0}
+:root:fullscreen #strip{height:22px;background:transparent}:root:fullscreen #strip i{top:2px;bottom:2px;background:transparent!important;border:2px solid var(--c);border-radius:4px;box-sizing:border-box}:root:fullscreen #strip i.sel{top:1px;bottom:1px;border-width:3px;background:color-mix(in srgb,var(--c) 22%,transparent)!important}
+:root:fullscreen #tstrip{height:18px}
+#C:not(.setup)>.stage{flex:1 1 0;min-height:0;margin:0 14px;background:#000;border-radius:10px;position:relative;overflow:hidden}.stage video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0;background:#000}
+body.portrait{grid-template-columns:292px minmax(380px,31vw) minmax(0,1fr)}body.portrait .tcbox{min-width:0;font-size:12px;padding:6px 9px}.tcbox{white-space:nowrap}body.portrait .xport button{padding:6px 8px}
+.xport{display:flex;align-items:center;gap:4px;padding:10px 14px 4px}.tcbox{background:var(--well);border-radius:9px;padding:6px 12px;font:600 14px ui-monospace,Consolas,monospace;min-width:210px}.tcbox span{color:var(--mu);font-weight:400}
+.xport button{padding:6px 11px;font-size:15px;line-height:1}.xport .pp{background:var(--sf);color:var(--ac);min-width:42px}
+#C:not(.setup)>#ctrl{padding:2px 14px 10px}#ctrl .bar{margin:4px 0}#ctrl .ctl{background:var(--well)}
+/* right: details */
+#D{display:flex;flex-direction:column}.dh{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}.dt{font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--mu);flex:1}
+.dtabs{display:flex;gap:2px;background:var(--well);border-radius:9px;padding:2px}.dtabs button{padding:4px 12px;font-size:12px}.dtabs button.on{background:var(--rs);color:var(--tx)}
+#D>#tbl,#D>#R,#D>#ttab{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 14px 14px;scrollbar-width:thin;scrollbar-color:var(--rs) transparent}
+#D[data-tab=seg]>#R,#D[data-tab=seg]>#ttab,#D[data-tab=txt]>#tbl,#D[data-tab=txt]>#ttab,#D[data-tab=title]>#tbl,#D[data-tab=title]>#R{display:none}
+#D>#btab{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 14px 14px;scrollbar-width:thin;scrollbar-color:var(--rs) transparent}#D:not([data-tab=blur])>#btab,#D[data-tab=blur]>#tbl,#D[data-tab=blur]>#R,#D[data-tab=blur]>#ttab{display:none}
+#btab .tsec{background:var(--sf);border-radius:10px;padding:12px;margin-bottom:10px}#btab h4{margin:0 0 8px}#btab .sl{display:grid;gap:4px;margin-top:8px}#btab .sl label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+#blurlay{position:absolute;overflow:hidden;pointer-events:none;display:none}.blurmode #blurlay{z-index:4}.bbox{position:absolute;box-sizing:border-box;pointer-events:none}
+.blurmode .bbox{pointer-events:auto;cursor:move;outline:1px dashed rgba(255,255,255,.7)}.blurmode .bbox.sel{outline:2px solid var(--ac)}.bbox .bf{position:absolute;inset:0;pointer-events:none}.bbox .bh{display:none;position:absolute;right:0;bottom:0;width:16px;height:16px;background:var(--ac);cursor:nwse-resize;border-radius:4px 0 0 0}.blurmode .bbox.sel .bh{display:block}.blurmode #cardov{pointer-events:none}
+body:not(.portrait) #dt-title{display:none}#ttab .tsec{background:var(--sf);border-radius:10px;padding:12px;margin-bottom:10px}#ttab h4{margin:0 0 8px}#ttab #ctitle{width:100%;padding:7px 10px}#ttab label{display:flex;align-items:center;gap:8px;margin:6px 0}#ttab .pgrid{display:grid;gap:10px}#ttab .sl{display:grid;gap:4px;margin-top:8px}#ttab .sl label{justify-content:space-between}#selbar{top:0;background:var(--panel)}
+/* bottom: timeline lanes (darker than the panel, like a well) */
+#TLP{display:flex;flex-direction:column}.tlh{display:flex;align-items:center;gap:2px;padding:8px 14px 4px}.tlt{font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--mu);margin-right:10px}.tlh button{padding:3px 10px;font-size:12px}.tlh button:hover{background:var(--sf)}
+.lanes{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 0;padding:2px 14px 12px 8px;align-items:stretch;overflow:hidden}
+.lh2{display:flex;align-items:center;padding-left:8px;font-size:11px;color:var(--mu)}
+#ticks{margin:0;height:18px;align-items:center;font-size:10px;color:var(--dim)}
+#strip{height:44px;background:var(--well);border-radius:7px;overflow:hidden}#strip i{top:7px;bottom:7px;border-radius:4px;opacity:.9}#strip i.sel{top:3px;bottom:3px;border-radius:5px;opacity:1}#strip b{background:var(--warn)}
+#ph{background:var(--ac);width:2px}#wph{background:var(--ac);width:2px}
+#wavebox{height:var(--wave-h,62px);background:var(--well);border-radius:7px}
+.tl{display:none}
+/* setup-style screens (tracker, plan, export, history...) use the whole middle; the details panel and the timeline step aside */
+body:has(#C.setup){grid-template-areas:"top top top" "L C C" "L C C"}body:has(#C.setup) #D,body:has(#C.setup) #TLP{display:none}
+#C.setup{padding:18px 26px}#setup{max-width:1180px}
+
+/* timeline: trim handles on the selected clip, scroll bar */
+#strip{cursor:pointer}#strip i{cursor:pointer;min-width:3px}#strip i.sel{cursor:grab}#strip u{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize;background:rgba(255,255,255,.78);z-index:3}#strip u.l{left:0;border-radius:5px 0 0 5px}#strip u.r{right:0;border-radius:0 5px 5px 0}#strip u:hover{background:#fff}
+#ticks{cursor:grab}
+#tlscroll{position:relative;height:8px;background:var(--well);border-radius:99px;margin-top:2px}#tlscroll i{position:absolute;top:0;bottom:0;background:var(--rs);border-radius:99px;cursor:grab;min-width:18px}#tlscroll i:hover{background:var(--dim)}
+.tonly{display:none}body.portrait .tonly{display:flex}body.portrait{grid-template-rows:46px minmax(0,1fr) var(--tl-h2,262px)}
+#tstrip{position:relative;height:30px;background:var(--well);border-radius:7px;overflow:hidden}body.portrait #tstrip{display:block}#tstrip i{position:absolute;top:4px;bottom:4px;border-radius:5px;opacity:.9;cursor:pointer;color:#111;font-size:11px;font-weight:600;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tstrip i.sel{top:2px;bottom:2px;line-height:26px;opacity:1}
+#cardlay{position:absolute;overflow:hidden;pointer-events:none;display:none}#cardov{transform-origin:50% 0;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:auto;cursor:move;user-select:none;-webkit-user-drag:none;outline:1px dashed transparent}#cardov:hover{outline-color:rgba(255,255,255,.5)}
+.ib{font-size:15px;padding:3px 6px;border-radius:7px;line-height:1.2}.sgh{flex-wrap:nowrap!important;gap:3px}.sgh .ib{width:24px;height:24px;padding:0;display:grid;place-items:center;flex:none;border-radius:6px}.ib svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sgh{gap:2px!important}.sgh .ln{font-size:11px}.sgh .n{flex:none}.sgh .t{font-size:13px}.sgh .ln{white-space:nowrap}.sgh .ib:first-of-type{margin-left:2px}.ib.on{background:var(--rs);color:var(--ac)}.ib.off{opacity:.25;pointer-events:none}
+.cb{margin-left:auto;font-size:12px;padding:2px 9px;border:1px solid var(--ln);border-radius:7px;color:var(--ac);background:transparent}.cb:hover{background:var(--rs)}
+</style><script defer src="/pt-help.js"></script><script defer src="/popup-size.js"></script></head><body>
+<header id="top"><div class="brand"><span class="logo">✂</span>Clip tool</div><nav id="tnav"></nav><div id="tmid"></div><div id="tright"></div></header>
+<section id="L"></section>
+<section id="C"><div id="back"><button title="Back to the review screen" onclick="goReview()">← Back to review</button></div><div id="setup"></div><div id="head"></div>
+  <div class="stage"><video preload="metadata" onclick="togglePlay()"></video><button id="fsbtn" title="Full screen (Esc to leave). The title card shows too; Space plays and pauses." onclick="toggleFS()">⛶</button><div id="blurlay"></div><div id="cardlay"><img id="cardov" alt="" draggable="false" title="Drag the title to move it. It is burned into the video when you export."></div></div>
+  <div class="xport"><div class="tcbox"><b id="tc">00:00:00:00</b> <span id="tcd">/ 00:00:00:00</span></div><span class="sp"></span>
+    <button title="Go to the start of this clip" onclick="jumpClip(0)">⏮</button><button title="Back one frame (or hold the left arrow)" onclick="stepFrame(-1)">◁</button><button class="pp" id="pp" title="Play or pause (Space)" onclick="togglePlay()">▶</button><button title="Forward one frame" onclick="stepFrame(1)">▷</button><button title="Go to the end of this clip" onclick="jumpClip(1)">⏭</button>
+    <span class="sp"></span><button id="mute" title="Sound on or off (only for listening here)" onclick="V().muted=!V().muted;this.textContent=V().muted?'🔇':'🔊'">🔊</button><input type="range" id="vol" min="0" max="200" value="100" style="width:90px" title="Volume of this clip: you hear it here and the export uses it. 100% = as recorded." oninput="volLive(this.value)" onchange="decide('vol',{value:this.value/100})"><span id="volv" class="mu" style="width:40px;font-size:11px">100%</span></div>
+  <div id="ctrl"></div></section>
+<aside id="D" data-tab="seg"><div class="dh"><span class="dt">DETAILS</span><div class="dtabs"><button id="dt-seg" onclick="dTab('seg')">Segments</button><button id="dt-title" onclick="dTab('title')">Title</button><button id="dt-blur" onclick="dTab('blur')">Blur</button><button id="dt-txt" onclick="dTab('txt')">Transcript</button></div></div><div id="tbl"></div><div id="ttab"></div><div id="btab"></div><section id="R"></section></aside>
+<section id="TLP"><div class="tlh"><span class="tlt">TIMELINE</span><span class="sp"></span>
+  <button title="Zoom the timeline to this clip" onclick="zoomTo('clip')">Clip</button><button title="Zoom in" onclick="zoomTo('in')">+</button><button title="Zoom out" onclick="zoomTo('out')">−</button>
+  <button title="Show the whole stream" onclick="zoomTo('all')">Whole</button><button title="Zoom to 20 s around the playhead, for exact cuts" onclick="zoomTo('head')">Playhead</button></div>
+  <div class="lanes"><div class="lh2"></div><div id="ticks"></div>
+    <div class="lh2">Clips</div><div id="strip" title="Click to jump there. Click another clip to select it. Drag the white edges of the selected clip to trim it. Mouse wheel scrolls, Ctrl + wheel zooms." onclick="seekFrac(event)" onmousedown="dragEdge(event)"></div>
+    <div class="lh2 tonly">Titles</div><div id="tstrip" class="tonly" title="Where each title card sits, matched to its clip. Click one to select that clip."></div>
+    <div class="lh2">Audio</div><div id="wavebox" title="Audio waveform of the visible range (green = kept by this clip). Click to jump. Drag the white edges to trim." onclick="seekFrac(event)"><canvas></canvas><div id="wov" onmousedown="dragEdge(event)"></div><div id="wph"></div></div>
+    <div class="lh2"></div><div id="tlscroll" title="Drag to scroll the timeline"><i onmousedown="tlPan(event)"></i></div>
+  </div></section><div id="toast"></div><button id="helpbtn" title="How to use this tool (press ?)" onclick="toggleHelp()">?</button><div id="help" onclick="if(event.target==this)toggleHelp()"><div class="card" id="helpcard"></div></div>
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("clipTheme") || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }
+let OPEN = new Set(), MOREOPEN = false, SRCSET, D, OUT, CUR, KIND = "all", SRC = "orig", CHIP = {reason: null, scope: null}, PLAY = null, MSG = "", VIEW = null, SETSRC = "", SUMMARY = false, TT, MARK = null, HIST = false, PLANV = false, PANEL = null, FIND = "", FILL = [], CAPT = null, EXP = {}, DRAGGED = false, KEYS = (() => { try { return JSON.parse(localStorage.getItem("clipKeys") || "{}"); } catch (e) { return {}; } })(), PROJ = [], MODE = "sel", SEL = null, WAVE = {}, CB = [];
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const mt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+const REASONS = ["needs context", "explanation incomplete", "same tool, combine", "not useful", "stutter or repeat", "filler word (arr, umm)", "starts too late", "starts too early"], SCOPES = ["always", "this stream only", "exception"];
+const NOTIFIED = new Set();
+function beep() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 660; g.gain.value = .06; o.start(); o.stop(c.currentTime + .25); } catch (e) {} }
+function askNotify() { try { if (window.Notification && Notification.permission == "default") Notification.requestPermission(); } catch (e) {} }
+// a Windows notification (if allowed), a beep, the toast and the window title: you hear about it even with another window in front
+function notify(key, title, body, bad) {
+  if (NOTIFIED.has(key)) return; NOTIFIED.add(key);
+  try { if (window.Notification && Notification.permission == "granted") new Notification(title, {body}); } catch (e) {}
+  beep(); say(title + (body ? ": " + body : "")); document.title = (bad ? "⚠ " : "● ") + title;
+}
+window.addEventListener("focus", () => document.title = "Clip review");
+function say(m) { MSG = m; const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(TT); TT = setTimeout(() => t.style.display = "none", 2500); const g = $("#msg"); if (g) g.textContent = m; }
+const api = async (path, body) => {
+  const r = await fetch(path, body ? {method: "POST", body: JSON.stringify({out: OUT, ...body})} : {});
+  const j = await r.json(); if (j.error) { say(j.error == "not found" ? "The server is older than this page. Close the run.bat window and start run.bat again." : "Error: " + j.error); throw new Error(j.error); } return j;
+};
+const cv = (c, k, t) => dec(c)[k] ?? (D.p.card_default || {})[k] ?? t;  // a title card setting: the clip's own, else the stream's default, else the template value
+const rawTitle = c => (D.p.mode == "vertical" && (dec(c).title || D.p.resolved[c].title)) || dec(c).name || c, nm = c => rawTitle(c).replace(/\s*\n+\s*/g, " ");  // a Short is called by its title (a line break in it shows as a space)
+const names = () => Object.keys(D.p.resolved), dec = c => D.p.decisions[c] || {};
+const inc = c => dec(c).include !== false, q = c => c.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+// every segment of a clip with its nudge applied; removed ones are flagged (same maths as clip.eff_segs)
+const segs = c => D.p.resolved[c].segments.map((x, i) => {
+  const n = (dec(c).nudge || {})[i] || {}; return {...x, i, s: x.s + (n.ds || 0), e: x.e + (n.de || 0), nudged: !!n.ds || !!n.de, sEd: !!n.ds || x.i0 == null, eEd: !!n.de || x.i1 == null, rm: (dec(c).removed || []).includes(i)};
+});
+const kept = c => segs(c).filter(x => !x.rm);
+const flow = c => { const o = []; let ps; for (const x of kept(c)) { const p = o[o.length - 1]; if (p && ps <= x.s && x.s < p.e) { if (x.e <= p.e) continue; ps = x.s; o.push({...x, s: p.e}); } else { ps = x.s; o.push(x); } } return o; };  // as clip.flow: overlapping pieces join on, the shared stretch is not played twice
+const len = c => flow(c).reduce((a, x) => a + x.e - x.s, 0);
+const color = c => `hsl(${names().indexOf(c) * 47 % 360} 48% 60%)`, V = () => $("video");
+const dur = t => { t = Math.round(t); return t < 60 ? t + " s" : Math.floor(t / 60) + " min" + (t % 60 ? " " + (t % 60) + " s" : ""); };  // 205 s -> "3 min 25 s"
+const lenFlags = c => { const t = len(c); return [D.p.mode == "landscape" && t < 180 && `under 3 min (${t.toFixed(0)}s)`, D.p.mode == "vertical" && t > 63 && `over 60 s (${t.toFixed(0)}s)`].filter(Boolean); };
+// SRT words whose estimated time falls inside an edited segment (exact word positions only exist for the plan's own cuts)
+const words = x => D.words.length ? D.words.filter(w => w[1] + w[2] >= 2 * x.s && w[1] + w[2] <= 2 * x.e).map(w => w[0]) : D.cues.flatMap(c => { const w = c[2].split(/\s+/).filter(Boolean); return c[1] > x.s && c[0] < x.e ? w.map((t, k) => [t, c[0] + (c[1] - c[0]) * (k + .5) / w.length]) : []; }).filter(([, m]) => m >= x.s && m <= x.e).map(w => w[0]);
+// drawn icons for the segment rows: square, same stroke everywhere, not dependent on what the font does to arrows and emoji
+const svg = p => `<svg viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`;
+const IC = {up: svg('<path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/>'), down: svg('<path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/>'),
+  start: svg('<path d="M2.5 3v10M6 8h7.5M10 4.5 13.5 8 10 11.5"/>'), end: svg('<path d="M13.5 3v10M10 8H2.5M6 4.5 2.5 8 6 11.5"/>'),
+  cut: svg('<circle cx="4" cy="4.5" r="1.8"/><circle cx="4" cy="11.5" r="1.8"/><path d="M5.5 5.6 13.5 12M5.5 10.4 13.5 4"/>'),
+  send: svg('<path d="M2.5 8h9M8 4.5 11.5 8 8 11.5M13.5 3v10"/>'),
+  film: svg('<rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M5.5 3v10M10.5 3v10M2.5 6.5h3M2.5 9.5h3M10.5 6.5h3M10.5 9.5h3"/>'),
+  bin: svg('<path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v3.5M9 7v3.5"/>'), back: svg('<path d="M3.5 8a4.5 4.5 0 1 0 1.6-3.4M3 2.8v3.2h3.2"/>')};
+const tip = (t, label, js, cls = "") => `<button class="${cls}" title="${esc(t)}" onclick="${js}">${label}</button>`;
+const status = c => (dec(c).approved === true ? `<span class="ok">✓ approved</span>` : dec(c).approved === false ? `<span class="bad">✗ rejected</span>` : "")
+  + (dec(c).in_fc ? ` <span class="fl" style="cursor:pointer" title="${esc("Sent to FilmCraft for editing: export it from FilmCraft, not from here. Click to remove this mark.")}" onclick="event.stopPropagation();markFc('${q(c)}',false)">✎ in FilmCraft</span>` : "");
+async function markFc(c, v) { load(await api("/api/fcmark", {clip: c, value: v})); }
+
+async function init() {
+  const L = PROJ = await fetch("/api/projects").then(r => r.json());
+  if (new URLSearchParams(location.search).get("tracker")) { OUT = ""; return trackerScreen(); }
+  OUT = new URLSearchParams(location.search).get("out") || ([...L].reverse().find(x => !x.missing) || L[L.length - 1] || {}).out;  // newest project whose folder still exists (moved folders are skipped)
+  if (!OUT) { $("#L").innerHTML = projBar(); $("#head").innerHTML = "<h2>No project yet</h2>In a terminal in the clip-tool folder run:<br><code>python clip.py new \"&lt;livestream folder&gt;\"</code><br>then <code>prepare</code>, put <code>plan.json</code> in its Clips folder, run <code>resolve</code>, and reload this page."; $("#C").classList.remove("setup"); $("#head").innerHTML = "<h2>No project yet</h2>Click <b>＋ New project</b> and paste the livestream folder."; return; }
+  try { if (OUT) localStorage.setItem("clipLastOut", OUT); } catch (e) {}
+  const cur = L.find(x => x.out == OUT); if (cur && cur.missing) return relinkScreen(cur);
+  try { load(await api("/api/project?out=" + encodeURIComponent(OUT))); pollExport(); }
+  catch (e) { $("#head").innerHTML = "<h2>Could not open the project</h2>" + esc(e.message) + "<br>Has <code>resolve</code> been run?"; }
+}
+const projBar = () => `<div class="row"><select title="Switch project: ✓ uploaded, ● exported, ◐ partly exported, ○ not exported yet" onchange="location.href='/?out='+encodeURIComponent(this.value)">${OUT ? "" : '<option value="" selected disabled>Choose a project…</option>'}${PROJ.map(x => `<option value="${esc(x.out)}" ${x.out == OUT ? "selected" : ""}>${x.mark || ""} ${esc(x.where || x.name)}${x.missing ? " (folder moved)" : ""}</option>`).join("")}</select>
+  ${tip("Create a project from a livestream folder (the folder with the video and the .srt)", "＋ New project", "newProj()")}
+  ${tip("Every livestream folder and whether its clips are made and uploaded", "Videos", "location.href='/?tracker=1'")}
+  ${tip("Start from one livestream video: its audio is saved next to it so you can transcribe it and ask ChatGPT for the clips", "＋ From a video file", "audioFromVideo()")}</div>`;
+async function audioFromVideo() {
+  say("Choose the livestream video in the window that opens (it may be behind this one)…");
+  const f = (await api("/api/pick", {kind: "video"})).folder; if (!f) return say("No file chosen.");
+  const h = $("#head"); h.innerHTML = `<h2>Extracting the audio…</h2>${esc(f)}<br>This takes a minute or two for a long stream. Keep this page open.`; $("#C").classList.remove("setup");
+  try {
+    const r = await api("/api/extractaudio", {video: f});
+    h.innerHTML = `<h2>${r.existed ? "The audio was already there" : "Audio ready"}</h2><code>${esc(r.audio)}</code>${r.mb ? ` (${r.mb} MB)` : ""}<br>
+    <div class="row">${tip("Open the folder with the audio selected", "Open the folder", "revealAudio(" + JSON.stringify(r.audio).replace(/"/g, "&quot;") + ")", "go")}</div>
+    Next: transcribe it, give the transcript to ChatGPT, then come back with ChatGPT's timestamp file. Put the video, the .srt and the .mp3 in one folder and use <b>＋ New project</b>, then <b>Replan from a timestamp file…</b>.`;
+  } catch (e) { h.innerHTML = `<h2>Could not extract the audio</h2>${esc(e.message)}`; }
+}
+const revealAudio = p => api("/api/revealaudio", {path: p});
+// Videos: upper part = livestream folders, lower part = Clips and Shorts (the output folders). Tracked by folder location, never by name.
+let TR = {streams: [], clips: []};
+async function trackerScreen() {
+  $("#L").innerHTML = projBar(); $("#C").classList.add("setup", "nr");
+  $("#setup").innerHTML = "<h2>Videos</h2>Looking at the folders…"; await trLoad();
+}
+function backFromTracker() { let o = ""; try { o = localStorage.getItem("clipLastOut") || ""; } catch (e) {} location.href = o ? "/?out=" + encodeURIComponent(o) : "/"; }
+async function trLoad() { try { TR = await api("/api/tracker"); drawTracker(); } catch (e) { $("#setup").innerHTML = `<h2>Videos</h2><div class="bad">${esc(e.message)}</div>`; } }
+async function trRefresh() { say("Refreshing the folder list…"); await trLoad(); say("Folder list refreshed."); }
+function drawTracker() {
+  const S = TR.streams, C = TR.clips, todo = S.filter(r => r.state != "done"), done = S.filter(r => r.state == "done"), up = C.filter(r => r.uploaded), notUp = C.filter(r => !r.uploaded);
+  const srow = r => { const i = S.indexOf(r), made = ["exported", "partial"].includes(r.state);
+    const act = (r.state == "none" ? tip("Create the project from this folder", "Start project", `trStart(${i})`, "go")
+      : r.missing ? tip("The folder was moved: choose where it is now", "Choose new location", `trRelink(${i})`, "go")
+      : (r.out ? tip("Open this project", "Open", `location.href='/?out='+encodeURIComponent(TR.streams[${i}].out)`) : "") + (made ? tip("Open the folder with the exported videos", "Output folder", `trOpen(TR.streams[${i}].dest)`) : ""))
+        + (r.can_done ? tip("Finished with this stream: move its video and subtitle files into a Done folder inside this folder", "Done", `trDone(${i})`, "go") : "");
+    return `<tr><td class="${r.state == "done" || r.state == "exported" ? "ok" : r.state == "partial" || r.state == "cut" ? "fl" : r.missing ? "bad" : "mu"}">${r.mark} ${esc(r.label)}
+      <td title="${esc(r.folder)}">${esc(r.where)}<td>${made ? `<code>${esc(r.dest)}</code>` : ""}<td><div class="row">${act}</div></tr>`; };
+  const stbl = L => L.length ? `<table><tr class="mu"><td>Status<td>Livestream folder<td>Exported to<td></tr>${L.map(srow).join("")}</table>` : `<div class="mu">Nothing here.</div>`;
+  const crow = r => { const i = C.indexOf(r);
+    return `<tr><td class="${r.uploaded ? "ok" : "fl"}">${r.uploaded ? "✓ Uploaded" : "○ Not uploaded"}${r.uploaded && r.uploaded != "yes" ? `<div class="mu">${esc(r.uploaded)}</div>` : ""}
+      <td>${esc(r.kind)}<td title="${esc(r.path)}">${esc(r.name)}<td>${r.videos} video${r.videos == 1 ? "" : "s"}
+      <td><div class="row">${tip("Open this folder in Windows", "Open folder", `trOpen(TR.clips[${i}].path)`)}${r.uploaded ? tip("It was marked uploaded by mistake", "Not uploaded", `trUp(${i},false)`) : tip("You uploaded everything in this folder", "Mark uploaded", `trUp(${i},true)`, "go")}</div></tr>`; };
+  const ctbl = L => L.length ? `<table><tr class="mu"><td>Status<td>Kind<td>Folder<td>Videos<td></tr>${L.map(crow).join("")}</table>` : `<div class="mu">Nothing here.</div>`;
+  $("#setup").innerHTML = `<div class="row">${tip("Back to the project you were working on", "← Back", "backFromTracker()", "go")}<h2 style="margin:0 0 0 8px">Videos</h2><span class="sp"></span>${tip("Look at the folders again (after you added, moved or exported something)", "↻ Refresh", "trRefresh()", "go")}</div>
+    <div class="mu">Each folder is tracked by its location, so streams with the same name stay separate. Exports go to <b>Youtube Clips</b> (YouTube streams) or <b>TikTok Shorts</b> (TikTok streams), in a folder named by date.</div>
+    <h2 style="margin-top:22px">Livestreams</h2><div class="mu">${todo.length} to do · ${done.length} done</div>
+    <h3>To do</h3>${stbl(todo)}<h3>Done</h3>${stbl(done)}
+    <hr style="border:0;border-top:1px solid var(--ln);margin:26px 0 8px">
+    <h2>Clips and Shorts</h2><div class="mu">${notUp.length} to upload · ${up.length} uploaded</div>
+    <h3>To upload</h3>${ctbl(notUp)}<h3>Uploaded</h3>${ctbl(up)}`;
+}
+const trStart = async i => { say("Creating the project…"); try { const r = await api("/api/new", {folder: TR.streams[i].folder}); try { if (r.plan) sessionStorage.setItem("clipAutoCut|" + r.out, r.plan.warnings.length ? "" : "1"); } catch (e) {} location.href = "/?out=" + encodeURIComponent(r.out); } catch (e) { say(e.message); } };
+const trRelink = i => relinkProj(TR.streams[i].out);
+const trOpen = p => api("/api/openfolder", {path: p}).catch(e => say(e.message));
+async function trDone(i) {
+  const r = TR.streams[i];
+  if (!confirm(`Done with this stream?\n\n${r.where}\n\nIts video and subtitle files will be moved into a "Done" folder inside that folder. The clips you made are not touched.`)) return;
+  try { const m = await api("/api/donestream", {folder: r.folder}); say(`Moved ${m.moved.length} file${m.moved.length == 1 ? "" : "s"} to Done.`); await trLoad(); }
+  catch (e) { say(e.message); alert(e.message); }
+}
+async function trUp(i, v) { try { await api("/api/uploaded", {path: TR.clips[i].path, value: v}); await trLoad(); } catch (e) { say(e.message); } }
+function relinkScreen(x) {
+  $("#L").innerHTML = projBar(); $("#C").classList.add("setup", "nr");
+  $("#setup").innerHTML = `<h2>${esc(x.where || x.name)}: the files were moved</h2>The project was saved for <code>${esc(x.folder)}</code>, but the video is not there any more.<br>
+  <div class="row">${tip("Choose the folder where the livestream is now. If it still has its Clips folder the project is reconnected with all its clips and edits; if not, a new project is started there.", "Choose the new location", "relinkProj(" + JSON.stringify(x.out).replace(/"/g, "&quot;") + ")", "go")}</div>
+  Choose the livestream folder in its new place (the one with the video and the .srt). Nothing is copied or deleted.`;
+}
+async function relinkProj(out) {
+  say("Choose the livestream folder in its new place (the window may be behind this one)…");
+  const f = (await api("/api/pick", {})).folder; if (!f) return say("No folder chosen.");
+  try { say("Reconnecting…"); const r = await api("/api/relink", {out, folder: f}); location.href = "/?out=" + encodeURIComponent(r.out); }
+  catch (e) { say(e.message); $("#setup").insertAdjacentHTML("beforeend", `<div class="bad">${esc(e.message)}</div>`); }
+}
+async function newProj() {
+  say("Choose the livestream folder in the window that opens (it may be behind this one)…");
+  const f = (await api("/api/pick", {})).folder; if (!f) return say("No folder chosen.");
+  say("Creating the project…"); const r = await api("/api/new", {folder: f}); try { if (r.plan) sessionStorage.setItem("clipAutoCut|" + r.out, r.plan.warnings.length ? "" : "1"); } catch (e) {} location.href = "/?out=" + encodeURIComponent(r.out);
+}
+async function setup() {  // project exists but has no resolved cuts yet: show what is left to do, with the one button that needs a click
+  $("#C").classList.add("setup", "nr"); let s;
+  let last = "", PLANHTML = "";
+  const draw1 = async () => { s = await api("/api/status?out=" + encodeURIComponent(OUT)); if (s.resolved) return location.reload();
+    if (s.plan_error) notify("pe" + s.plan_error, "plan.json has a problem", s.plan_error + ". Claude Code may have stopped early; run the skill again.", true);
+    else if (s.plan) notify("plan", "Plan ready", "Claude wrote plan.json. Click Cut the clips.");
+    else if (s.brief_age > 900) notify("wait", "Still no plan.json", `${Math.round(s.brief_age / 60)} min since the brief. Claude Code may have run out of tokens or lost its connection.`, true);
+    if (s.resolve_failed) notify("rf" + s.log.length, "Resolving failed", "See the log on this page.", true);
+    if (!s.plan && s.plan_file && !AUTOPLAN) { AUTOPLAN = 1; try { const r = await api("/api/adoptplan", {out: OUT}); try { sessionStorage.setItem("clipAutoCut|" + OUT, r.warnings.length ? "" : "1"); } catch (e) {} return planSaved({...r, clips: r.clips}); } catch (e) { say(e.message.replace(/^ValueError: /, "")); } }
+    if (s.plan && !s.running && !s.resolved) { let go = ""; try { go = sessionStorage.getItem("clipAutoCut|" + OUT); sessionStorage.removeItem("clipAutoCut|" + OUT); } catch (e) {} if (go) { say("Using the plan.json found next to the video: cutting the clips…"); startResolve(); } }
+    PROMPT = s.prompt; const sig = JSON.stringify({...s, brief_age: Math.floor(s.brief_age / 60)});
+    if (sig == last) return setTimeout(draw1, 3000); last = sig;
+    $("#setup").innerHTML = `<h2>${esc(D.p.source.split("\\").pop())}</h2><div class="mu">${s.mode == "vertical" ? "Vertical: Shorts" : "Landscape: long clips"}</div><ol>
+    <li class="ok">✓ Project created and the selection brief written.</li>
+    <li>${s.plan_file_error ? `<div class="bad">⚠ A plan file next to the video cannot be used: ${esc(s.plan_file_error)}</div>` : ""}${s.title_clashes && s.title_clashes.length ? `<div class="bad">⚠ These Short titles were already used in another project and cannot be uploaded again: ${s.title_clashes.map(esc).join(" · ")}. Ask Claude Code to write new ones, or rename the clips.</div>` : ""}${s.plan_error ? `<div class="bad">⚠ ${esc(s.plan_error)}. Claude Code may have stopped before finishing (out of tokens or a lost connection). Run the skill again.</div>` : ""}${!s.plan && s.brief_age > 900 ? `<div class="fl">⚠ No plan.json after ${Math.round(s.brief_age / 60)} min. Claude Code may have run out of tokens or lost its connection. Check it, or run the skill again.</div>` : ""}${s.plan ? '<span class="ok">✓ plan.json found.</span>' : `<b>Now ask Claude to pick the clips.</b> Claude Code runs the <i>cut-livestream-reviewstream</i> skill in <code>${esc(s.folder)}</code> and writes the plan:<div class="row">${tip("Open Claude Code in the livestream folder with the instruction already typed (checks Hiddify and sets the proxy first). It uses your Claude Code usage.", "Start planning in Claude Code", "planWithClaude()", "go")}${tip("You already have a timestamp file from another AI (where to cut, what to keep): Claude Code acts as director: it keeps the picks that are good, and changes or replaces the weak ones, using the original .srt", "Convert ChatGPT's file…", "replanFromFile()")}${tip("Copy the instruction for ChatGPT: the rules, the answer format (the plan.json) and, for Shorts, a title for every clip. Paste it into ChatGPT and attach the SRT file.", "Copy ChatGPT instruction", "copyChatGPT()", "go")}${tip("Choose the plan.json file ChatGPT gave you: it is checked and used (Shorts titles are read from it)", "Choose plan.json file…", "choosePlanFile()", "go")}${tip("Paste ChatGPT's answer here instead: it is checked and saved as plan.json", "Paste plan.json…", "pastePlan()")}${tip("Copy the instruction to paste into Claude Code yourself", "Copy instruction", "copyPrompt()")}${tip("Open a PowerShell window in the livestream folder, to run Claude Code yourself", "Open PowerShell here", "openTerminal()")}<button class="qm" title="Step by step: what this is and how to do it" onclick="toggleHelp('plan')">?</button></div>`}<pre>${esc(s.out)}\\plan.json</pre></li>
+    <li>${s.running ? "Finding exact cut points… (a few minutes, this page updates itself)" : tip("Find the exact cut points of every clip in plan.json. No video files are made yet; Export does that.", "Cut the clips", "startResolve()", s.plan ? "go" : "")}<pre>${esc(s.log)}</pre></li>
+    ${s.plan ? `<li><div id="planbox" class="mu">${PLANHTML || "loading the plan…"}</div></li>` : ""}
+    <li>${window.Notification && Notification.permission == "default" ? tip("Show a Windows notification when the plan is ready, or something fails", "Enable notifications", "askNotify()") : ""}<span class="mu"> You also get a beep and a title mark.</span></li>
+    <li class="mu">In the background: review proxy ${s.proxy ? "✓ ready" : "building…"} · word transcript ${s.words ? "✓ ready" : "building… (slow, optional)"}</li></ol>`;
+    if (s.plan && !PLANHTML) api("/api/plan?out=" + encodeURIComponent(OUT)).then(P => { PLANHTML = planHtml(P); const b = $("#planbox"); if (b) b.innerHTML = PLANHTML; });
+    setTimeout(draw1, 3000); };
+  draw1();
+}
+// Claude's plan.json as read-only text, so you can judge the picks before any cutting happens
+const planHtml = P => { const C = P ? (P.clips || P) : {}, mk = t => (t == null ? "" : mt(+t));
+  return Object.entries(C).map(([n, c]) => { c = Array.isArray(c) ? {segments: c} : c; return `<h4 style="color:var(--tx)">${esc(n)} </h4>
+    <div>${esc(c.why || "")} ${c.applied && c.applied.length ? `<span class="mu">· rules ${esc(c.applied.join(", "))}</span>` : ""}</div>
+    ${(c.needs_call || []).map(x => `<div class="fl">⚠ needs your call: ${esc(x)}</div>`).join("")}
+    <table>${(c.segments || []).map((g, i) => `<tr><td>${i + 1}<td>${mk(g[1])}<td>“${esc(g[0])}…”<td>${mk(g[3])}<td>“…${esc(g[2])}”</tr>`).join("")}</table>`; }).join("") +
+    ((P && P.skipped || []).length ? `<h4>Skipped by Claude</h4>${P.skipped.map(x => `<div class="mu">${esc(x.what)}: ${esc(x.reason)}</div>`).join("")}` : ""); };
+async function drawPlan() {
+  $("#setup").innerHTML = `<h2>Claude's plan</h2><div class="row">${tip("Back to the review screen", "← Back to review", "PLANV=false;PANEL=null;draw()")}${tip("Copy the instruction for ChatGPT: the rules, the answer format (the plan.json) and, for Shorts, a title for every clip. Paste it into ChatGPT and attach the SRT file.", "Copy ChatGPT instruction", "copyChatGPT()", "go")}${tip("Choose the plan.json file ChatGPT gave you: it is checked and used (Shorts titles are read from it)", "Choose plan.json file…", "choosePlanFile()", "go")}${tip("Paste ChatGPT's answer here instead: it is checked and saved as plan.json", "Paste plan.json…", "pastePlan()")}${tip("Choose all the clips again: the current plan and edits are backed up first, plan.json is moved away", "↻ Replan", "replanAll()")}${tip("Use the plan.json that is in the folder now (for example one written by Claude Code from another AI's picks). Your current clips and edits are backed up first, then click Cut the clips.", D.plan_newer ? "↻ Use the new plan.json" : "↻ Use this plan.json", "loadPlan()", D.plan_newer ? "go" : "")}</div>${D.plan_newer ? `<div class="fl" style="margin:6px 0">⚠ This plan.json is newer than your clips. It has not been cut yet. Check it below, then click <b>Use the new plan.json</b>.</div>` : ""}<div class="mu">The picks as written, before any fine-tuning. Times are from the transcript and get refined by the audio.</div>` + planHtml(await api("/api/plan?out=" + encodeURIComponent(OUT)));
+}
+let PROMPT = "", AUTOPLAN = 0;
+async function openTerminal() { await api("/api/terminal", {}); say("PowerShell opened in the livestream folder. Type claude and press Enter."); }
+async function replanFromFile() {
+  say("Choose the timestamp file in the window that opens (it may be behind this one)…");
+  const f = (await api("/api/pick", {kind: "any"})).folder; if (!f) return say("No file chosen.");
+  const t = prompt("Which clips should Claude fix (weak start or end, missing setup)?\n\nType their names or numbers from that file, separated by commas.\nType  all  for every clip.\nLeave empty to only convert the file into plan.json (cheapest).");
+  if (t === null) return say("Cancelled.");
+  const fix = t.split(",").map(x => x.trim()).filter(Boolean);
+  askNotify(); await api("/api/claude", {ts: f, fix}); say("Claude Code is opening and will convert " + f.split("\\").pop() + (fix.length ? ", fixing only: " + fix.join(", ") : " without changing any clip") + ". This page notices when plan.json appears.");
+}
+// ChatGPT instead of Claude Code: copy the instruction (attach the SRT in ChatGPT), then paste its JSON answer, which is checked and saved as plan.json
+async function copyChatGPT() {
+  const t = (await api("/api/chatgpt?out=" + encodeURIComponent(OUT))).text;
+  try { await navigator.clipboard.writeText(t); say("Copied. Paste it into ChatGPT and attach the SRT file of this stream."); } catch (e) { pastePlan(t, "Could not copy by itself: select all this text, copy it, and paste it into ChatGPT with the SRT file."); }
+}
+function pastePlan(show, note) {
+  document.getElementById("paste-plan")?.remove();
+  const m = document.createElement("div"); m.id = "paste-plan"; m.dataset.popupContainer = ""; m.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:30";
+  m.innerHTML = `<div data-resizable-card style="background:var(--panel);border-radius:14px;padding:18px;width:min(780px,92vw);box-shadow:var(--sh)"><h2 style="margin:0 0 6px">${show ? "Instruction for ChatGPT" : "Paste ChatGPT's plan.json"}</h2>
+    <div class="mu" style="margin-bottom:8px">${show ? esc(note) : "Paste the whole answer. It is checked first (JSON, segments, and a title for every Short); nothing is saved if something is wrong."}</div>
+    <textarea id="ppt" rows="16" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"></textarea><div id="ppm" class="bad" style="margin:6px 0"></div>
+    <div class="row"><span class="sp"></span>${tip("Close", "Close", "document.getElementById('paste-plan').remove()")}${show ? "" : tip("Check it and save it as plan.json", "Save as plan.json", "savePastedPlan()", "go")}</div></div>`;
+  document.body.appendChild(m); const t = $("#ppt"); if (show) t.value = show; t.focus();
+}
+async function chooseTitlesFile() {
+  say("Choose the titles .json file in the window that opens (it may be behind this one)…");
+  const f = (await api("/api/pick", {kind: "json", start: D ? D.p.source.replace(/[\/][^\/]*$/, "") : ""})).folder; if (!f) return say("No file chosen.");
+  try {
+    const r = await api("/api/settitles", {out: OUT, file: f, dry: true}), n = r.changes.length;
+    if (!n) return say("Nothing to change: every title in that file is already the clip's title.");
+    const list = r.changes.slice(0, 12).map(c => c.old + "  →  " + c.new).join("\n") + (n > 12 ? `\n… and ${n - 12} more` : "");
+    if (!confirm(`Change ${n} title${n == 1 ? "" : "s"}? The cuts stay as they are.\n\n${list}` + (r.warnings.length ? "\n\nNote:\n" + r.warnings.join("\n") : ""))) return say("Titles not changed.");
+    await api("/api/settitles", {out: OUT, file: f});
+    say(`${n} title${n == 1 ? "" : "s"} changed. Export to make the new videos (only the changed clips are re-made).`); setTimeout(() => location.reload(), 400);
+  } catch (e) { alert(e.message.replace(/^ValueError: /, "")); }
+}
+async function choosePlanFile() {
+  say("Choose the plan.json file in the window that opens (it may be behind this one)…");
+  const f = (await api("/api/pick", {kind: "json", start: D ? D.p.source.replace(/[\\/][^\\/]*$/, "") : ""})).folder; if (!f) return say("No file chosen.");
+  try { const r = await api("/api/saveplan", {out: OUT, file: f}); planSaved(r); } catch (e) { alert(e.message.replace(/^ValueError: /, "")); }
+}
+const planSaved = r => { say(`plan.json saved: ${r.clips} clip${r.clips == 1 ? "" : "s"}${r.titles.length ? " with titles" : ""}.` + (r.warnings.length ? " Note: " + r.warnings.join(" ") : "") + " Next: Cut the clips" + (PLANV ? " (use the new plan.json first)." : ".")); if (r.warnings.length) alert(r.warnings.join("\n")); setTimeout(() => location.reload(), 400); };
+async function savePastedPlan() {
+  try { const r = await api("/api/saveplan", {out: OUT, text: $("#ppt").value}); document.getElementById("paste-plan").remove();
+    say(`plan.json saved: ${r.clips} clip${r.clips == 1 ? "" : "s"}${r.titles.length ? " with titles" : ""}.` + (r.warnings.length ? " Note: " + r.warnings.join(" ") : "") + " Next: Cut the clips" + (PLANV ? " (use the new plan.json first)." : "."));
+    if (r.warnings.length) alert(r.warnings.join("\n")); setTimeout(() => location.reload(), 400);
+  } catch (e) { $("#ppm").textContent = e.message.replace(/^ValueError: /, ""); }
+}
+async function planWithClaude() { askNotify(); await api("/api/claude", {}); say("Claude Code is opening in a new window. This page notices when plan.json appears."); }
+async function copyPrompt() { try { await navigator.clipboard.writeText(PROMPT); say("Copied. Paste it into Claude Code in the livestream folder."); } catch (e) { say("Could not copy; select it by hand: " + PROMPT); } }
+async function recutClip() {
+  if (!confirm("Throw away your edits on this clip (nudges, cut-outs, added parts) and find its cut points again from the plan?\nUndo brings them back.")) return;
+  await api("/api/recut", {clip: CUR}); say("Recutting this clip…"); const t0 = Date.now();
+  const wait = async () => { const s = await api("/api/status?out=" + encodeURIComponent(OUT)); if (s.running && Date.now() - t0 < 600000) return setTimeout(wait, 1500); load(await api("/api/project?out=" + encodeURIComponent(OUT))); say(s.log.includes("Traceback") ? "Recut failed; Undo restores the clip." : "Recut done. Undo brings your edits back."); };
+  setTimeout(wait, 1500);
+}
+async function loadPlan() {
+  if (!confirm("Use the plan.json that is in the folder?\nYour current clips, edits and notes are saved first in the Clips\\backups folder. Then click Cut the clips.")) return;
+  const r = await api("/api/loadplan", {}); say("Saved to " + r.backup); location.reload();
+}
+async function replanAll() {
+  if (!confirm("Choose all the clips again?\nThe current plan, clips, edits and notes are saved first in the Clips\\backups folder. Exports you already made stay in History.")) return;
+  const r = await api("/api/replan", {}); say("Saved to " + r.backup); location.reload();
+}
+async function startResolve() { askNotify(); await api("/api/resolve", {}); say("Resolving…"); }
+function load(d) {
+  D = d; document.body.classList.toggle("portrait", d.p.height > d.p.width); if (!Object.keys(D.p.resolved).length) { $("#L").innerHTML = projBar(); setup(); return; } let n = 0; CB = D.cues.map(c => { const b = n; n += c[2].split(/\s+/).filter(Boolean).length; return b; }); if (!CUR || !D.p.resolved[CUR]) { CUR = names()[0]; VIEW = null; }
+  if (!SRCSET) { SRC = D.p.codec !== "hevc" || ["probably", "maybe"].includes(document.createElement("video").canPlayType('video/mp4; codecs="hvc1.1.6.L120.B0"')) || !D.proxy ? "orig" : "proxy"; SRCSET = 1; }
+  draw();
+}
+function draw() {
+  const a = document.activeElement; if (a && (a.tagName == "TEXTAREA" || (a.tagName == "INPUT" && a.type == "text"))) return;
+  drawL(); drawR(); $("#C").classList.toggle("setup", HIST || PLANV || !!PANEL); HIST ? drawHist() : PLANV ? drawPlan() : PANEL ? drawPanel() : drawC();
+}
+function selectClip(c) { CUR = c; MARK = null; SEL = null; CHIP = {reason: null, scope: null}; VIEW = null; PLAY = null; SUMMARY = false; draw(); const k = kept(c)[0]; if (k) V().currentTime = Math.max(0, k.s - 1); }
+
+function toggleTheme() { const t = document.documentElement.dataset.theme == "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("clipTheme", t); } catch (e) {} WAVE = {}; if (CUR && !HIST && !PLANV && !PANEL) drawStrip(); }
+function drawL() {
+  const keep = document.querySelector("#L .clips"), top = keep ? keep.scrollTop : 0;  // redrawing the list must not send you back to the top
+  drawL0(); const k = document.querySelector("#L .clips"); if (k) k.scrollTop = top;
+}
+function drawL0() {
+  const p = D.p, ticked = names().filter(inc), none = !HIST && !PLANV && !PANEL && !SUMMARY;
+  const nav = (label, on, js, t) => `<button class="${on ? "on" : ""}" title="${esc(t)}" onclick="${js}">${label}</button>`;
+  $("#tnav").innerHTML = nav("Review", none, "HIST=false;PLANV=false;PANEL=null;SUMMARY=false;draw()", "Back to reviewing clips")
+  + nav(D.plan_newer ? "Plan •" : "Plan", PLANV, "PLANV=!PLANV;HIST=false;PANEL=null;draw()", "Read what Claude picked and why, before you export")
+  + nav("History", HIST, "HIST=!HIST;PLANV=false;PANEL=null;draw()", "Every export, and whether each file still matches your current cuts")
+  + nav("Find", PANEL == "find", "openView('find')", "Search the whole transcript for a phrase and add that spot to a clip")
+  + nav("Fillers", PANEL == "fill", "openView('fill')", "List ums, uhs, repeated words and long pauses in this clip and cut the ones you tick")
+  + nav("Learn", PANEL == "learn", "openView('learn')", "What the tool learned from your decisions: proposed rule changes for you to approve")
+  + nav("Keys", PANEL == "keys", "openView('keys')", "Choose your own keyboard shortcuts")
+  + nav("Settings", PANEL == "settings", "openView('settings')", "Waveform height, video height")
+  + nav("Summary", SUMMARY, "SUMMARY=true;dTab('txt');drawR()", "Every decision you made on this stream");
+  $("#tmid").innerHTML = `<b>${esc(p.source.split("\\").pop())}</b><span id="msg">${esc(MSG)}</span>`;
+  $("#tright").innerHTML = tip("Undo your last change (Ctrl+Z)", "↶", "undo()") + tip("Redo what you just undid (Ctrl+Y)", "↷", "redo()") + tip("Switch between dark and light", "◐", "toggleTheme()")
+  + tip("Export the ticked clips from the ORIGINAL file: choose quiet mode, GPU, or a start time", `⬆ Export ${ticked.length} clip${ticked.length == 1 ? "" : "s"}`, "openView('export')", "go");
+  $("#L").innerHTML = `<div class="top">${projBar()}<div class="src" title="${esc(p.source)}">${esc(p.source.split("\\").pop())} · ${p.mode}</div></div>
+  <div class="ph"><span>CLIPS</span><span class="k">${names().length}</span><span class="sp"></span>${tip("Make another clip / topic: 30 s starting at the playhead (move the video to where the topic starts first). Then trim it, add parts, or rename it. Keyboard: N (change it in Keys).", "＋ New clip", "findAdd(V().currentTime, true)")}</div>
+  <div class="row" style="padding:2px 14px 4px;margin:0;gap:5px">${tip("Tick every clip in this stream (all will be exported)", "☑ Select all", "setAll(true)")}${tip("Untick every clip in this stream (none will be exported); Undo brings the old ticks back", "☐ Unselect all", "setAll(false)")}<span class="mu" style="margin-left:auto;font-size:11px">${ticked.length}/${names().length} ticked</span></div>
+  <div class="clips">` + names().map(c => {
+      const r = p.resolved[c], fl = [...lenFlags(c), ...segs(c).filter(x => !x.rm && !x.nudged).flatMap(x => x.flags), ...r.needs_call.map(n => "needs your call: " + n)];  // flags go away once you edit that segment
+      return `<div class="clip ${c == CUR ? "sel" : ""}" style="--c:${inc(c) ? color(c) : "transparent"}" onclick="selectClip('${q(c)}')">
+      <input type="checkbox" title="Include this clip in the export" ${inc(c) ? "checked" : ""} onclick="event.stopPropagation()" onchange="decide('${inc(c) ? "exclude" : "include"}',{clip:'${q(c)}'})">
+      <input type="text" title="Click to rename" value="${esc(nm(c))}" onclick="event.stopPropagation()" onchange="decide('${p.mode == "vertical" ? "meta" : "rename"}',{clip:'${q(c)}',${p.mode == "vertical" ? "title" : "value"}:this.value})">
+      <span class="len">${dur(len(c))}</span>
+      <small>${status(c)}${c != CUR ? `<button class="cb" title="${esc("Combine this clip into “" + nm(CUR) + "”: its segments are added to the end of that clip and this clip goes away. Undo (Ctrl+Z) brings it back.")}" onclick="event.stopPropagation();combineInto('${q(c)}')">⧉ Combine</button>` : ""}${fl.length ? `<span class="fl" title="${esc(fl.join("\n"))}">● ${fl.length}</span>` : ""}</small></div>`;
+    }).join("") + `</div>${miniProg()}`;
+}
+function drawC() {
+  NOW = -1;
+  if (!CUR) { $("#head").innerHTML = "No resolved clips. Run <code>clip.py resolve</code>."; return; }
+  const r = D.p.resolved[CUR], S = segs(CUR), v = V(), url = `/video?out=${encodeURIComponent(OUT)}&v=${SRC}`;
+  if (SETSRC != url) { SETSRC = url; v.src = url; v.onerror = vidErr; v.ontimeupdate = tick; v.onplay = () => requestAnimationFrame(frames); v.onloadedmetadata = () => { if (!PLAY) v.currentTime = Math.max(0, (kept(CUR)[0] || {s: 1}).s - 1); }; }
+  $("#head").innerHTML = `<div class="h1" title="${esc(r.why || "")}${r.applied.length ? " · rules " + r.applied.join(", ") : ""}">${esc(nm(CUR))}<span class="sub"><span>${dur(len(CUR))}</span>${status(CUR)}${SRC == "orig" ? "" : '<span class="pill" title="The original cannot play in this browser, so you are watching the smaller review copy. Exports still use the original.">proxy video</span>'}</span></div>`;
+  drawStrip();
+  const sel = [CHIP.reason, CHIP.scope].filter(Boolean).join(" · ");
+  $("#ctrl").innerHTML = `<div class="bar"><div class="ctl">${tip("Play only the selected parts of this clip, skipping every cut, as the export will sound (starts from the playhead if it is inside a part)", "▶ Selected parts", "playSel()", MODE == "sel" ? "on" : "")}
+    ${tip("Play the video straight through from the playhead, ignoring the cuts", "▶ Whole video", "playWhole()", MODE == "whole" ? "on" : "")}${tip("Check the cuts: plays only the 3 seconds before and the 3 seconds after every cut in this clip (end of one part, then the start of the next), so you can hear whether each cut matches", "▶ Around cuts", "playJoins()", MODE == "joins" ? "on" : "")}${tip("Stop playback", "■", "V().pause();PLAY=null")}</div>
+    <span class="sp"></span>${inFilmCraft() ? tip("Open this clip as a sequence on FilmCraft's normal timeline (your cut points are used; this tool keeps its own copy)", "✎ Edit in FilmCraft", "editInFilmCraft()", "go") : ""}${tip("Remove this clip from the export and log it as a rejection", "Reject", "decide('reject',{clip:CUR})", "x")}${tip("Tick this clip and mark it approved", dec(CUR).approved === true ? "✓ Approved" : "Approve", "decide('approve',{clip:CUR})", dec(CUR).approved === true ? "on" : "go")}</div>
+    <div class="bar" style="margin-top:-4px"><span style="flex:1"></span><span class="mu" style="font-size:12px">${visible().indexOf(CUR) + 1} / ${visible().length}</span>
+    <button title="Go to the previous clip" ${visible().indexOf(CUR) <= 0 ? "disabled" : ""} onclick="stepClip(-1)">◀ Previous clip</button><button title="Go to the next clip" ${visible().indexOf(CUR) >= visible().length - 1 ? "disabled" : ""} onclick="stepClip(1)">Next clip ▶</button></div>`;
+  const more = `<details class="more" id="more" ${MOREOPEN ? "open" : ""} ontoggle="MOREOPEN=this.open"><summary>Notes, why, split${sel ? " · " + esc(sel) : ""}</summary><div class="box">${clipTools()}
+    <div class="mu" style="margin-top:8px">Why (optional): saved with your next reject, extend, shorten or remove, then cleared.</div>
+    <div class="row"><span class="mu">Reason</span>${REASONS.map(x => chip("reason", x, "What was wrong or missing, so it can learn your taste")).join("")}</div>
+    <div class="row"><span class="mu">Applies to</span>${SCOPES.map(x => chip("scope", x, {"always": "A rule for every stream", "this stream only": "Only this livestream, not a general rule", "exception": "Goes against a rule it followed"}[x])).join("")}</div></div></details>`;
+  drawCard(); layCard(); drawBlur(); applyVol();
+  $("#tbl").innerHTML = more + markBanner() + S.map(x => `<div class="sg ${x.rm ? "rm" : ""}" data-i="${x.i}"><div class="sgh"><span class="n">${x.i + 1}</span><span class="t">${mt(x.s)}</span><span class="ar">→</span><span class="t">${mt(x.e)}</span><span class="ln">${(x.e - x.s).toFixed(1)} s</span><span class="sp"></span>
+    ${x.rm ? tip("Put this segment back", IC.back, `decide('restore',{seg:${x.i}})`, "ib") :
+      (() => { const up = S.slice(0, x.i).reverse().find(y => !y.rm), dn = S.slice(x.i + 1).find(y => !y.rm);  // the nearest visible neighbours; removed segments are stepped over
+        return tip("Play this segment earlier in the clip (before the one above it)", IC.up, up ? `decide('move',{seg:${x.i},dir:${up.i - x.i}})` : "", up ? "ib" : "ib off") + tip("Play this segment later in the clip (after the one below it)", IC.down, dn ? `decide('move',{seg:${x.i},dir:${dn.i - x.i}})` : "", dn ? "ib" : "ib off"); })()
+      + tip("Pause the video where this segment should START, then click: sets the start to the playhead", IC.start, `setT(${x.i},'s')`, "ib") + tip("Pause the video where this segment should END, then click: sets the end to the playhead", IC.end, `setT(${x.i},'e')`, "ib")
+      + tip(MARK && MARK.kind == "cut" && MARK.seg == x.i ? "Now move the video to the end of the part and click again" : "Cut out a part inside this segment (a stutter, a repeat): click here at the start of the part, move the video to its end, click again", IC.cut, `mark('cut',${x.i})`, MARK && MARK.kind == "cut" && MARK.seg == x.i ? "ib on" : "ib")
+      + tip("Make this segment a clip of its own, with its own title. It leaves this clip.", IC.film, `segToClip(${x.i})`, "ib") + tip("Move or copy this segment to the end of another clip", IC.send, `segTo(${x.i},event)`, "ib") + tip("Drop this segment from the clip", IC.bin, `decide('remove',{seg:${x.i}})`, "ib x")}</div>
+    <div class="sgw"><span>${esc(x.sEd ? words(x).join(" ") : x.first)}</span><span class="dots">…</span><span style="direction:rtl;text-align:left"><bdo dir="ltr">${esc(x.eEd ? words(x).join(" ") : x.last)}</bdo></span></div>
+    </div>${joinRow(S, x)}`).join("") + addBtn();
+}
+function segTo(i, ev) {  // a small list of the other clips: Move or Copy this segment into one of them
+  ev.stopPropagation(); document.querySelector("#segmenu")?.remove(); const m = document.createElement("div"), r = ev.currentTarget.getBoundingClientRect(); m.id = "segmenu";
+  m.style.cssText = `position:fixed;z-index:50;left:${Math.max(8, Math.min(r.left, innerWidth - 300))}px;top:${Math.min(r.bottom + 4, innerHeight - 280)}px;width:290px;max-height:270px;overflow:auto;background:var(--panel);border:1px solid var(--ln);border-radius:10px;padding:6px;box-shadow:0 8px 28px #0008`;
+  m.innerHTML = `<div class="mu" style="padding:2px 6px 6px">Send segment ${i + 1} to the end of:</div>` + names().filter(c => c != CUR).map(c => `<div class="row" style="padding:3px 6px;gap:6px;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(nm(c))}">${esc(nm(c))}</span><button onclick="segSend(${i},'${q(c)}',false)">Move</button><button onclick="segSend(${i},'${q(c)}',true)">Copy</button></div>`).join("");
+  document.body.appendChild(m);
+}
+document.addEventListener("mousedown", e => { if (!e.target.closest("#segmenu")) document.querySelector("#segmenu")?.remove(); });
+async function segSend(i, other, copy) { document.querySelector("#segmenu")?.remove(); try { await decide("segto", {seg: i, other, copy}); say(copy ? "Segment copied to “" + nm(other) + "”" : "Segment moved to “" + nm(other) + "”"); } catch (e) { say(e.message.replace(/^ValueError: /, "")); } }
+async function combineInto(other) { await decide("combine", {other}); }  // `other` joins the selected clip, after its own segments
+async function segToClip(i) { const n = prompt("Title for the new clip made from this segment:"); if (!n) return; await decide("segclip", {seg: i, name: n}); draw(); }
+const chip = (k, x, t) => `<button class="chip ${CHIP[k] == x ? "on" : ""}" title="${esc(t)}" onclick="toggleChip('${k}','${x}')">${x}</button>`;
+function toggleChip(k, x) { CHIP[k] = CHIP[k] == x ? null : x; drawC(); }
+
+// timeline: VIEW = [from, to] seconds; default whole stream
+const STATE = {current: ["✓ up to date", "ok"], changed: ["⚠ cuts changed since export", "fl"], missing: ["✗ file missing", "bad"], gone: ["clip no longer in the project", "mu"]};
+function drawHist() {
+  const H = D.hist, stale = [...new Set(H.runs.flatMap(r => r.clips).filter(c => ["changed", "missing"].includes(c.state) && inc(c.clip)).map(c => c.clip))];
+  const open = p => `<button title="Show in File Explorer" onclick="api('/api/open',{path:'${esc(p).replace(/\\/g, "\\\\")}'})">Show</button>`;
+  $("#setup").innerHTML = `<h2>Export history</h2><div class="row">${tip("Back to the review screen", "← Back to review", "HIST=false;PANEL=null;draw()")}
+    ${tip("Cut again only the ticked clips whose cuts changed (or whose file is gone). Unchanged clips are skipped.", `Re-export changed (${stale.length})`, "exportNames(" + JSON.stringify(stale).replace(/"/g, "&quot;") + ")", stale.length ? "go" : "")}${open(OUT)}</div><div id="msg">${esc(MSG)}</div>` +
+    (H.runs.map(r => `<h4>${r.time} · ${esc(r.settings)}</h4><div class="mu">${esc(r.dest)} ${open(r.dest)}</div><table>${r.clips.map(c => `<tr><td>${esc(c.name)}<td>${c.secs}s<td>${c.srt ? c.srt.cues + " SRT cues" : ""}<td class="${STATE[c.state][1]}">${STATE[c.state][0]}<td>${open(c.file)}</tr>`).join("")}</table>`).join("") || `<span class="mu">Nothing exported yet.</span>`) +
+    (H.xml.length ? `<h4>Premiere XML (from the last export)</h4>${H.xml.map(n => `<div>${esc(n.split("\\").pop())} ${open(n)}</div>`).join("")}` : "");
+}
+
+function drawStrip() {
+  const T = D.p.duration, [a, b] = VIEW || [0, T], f = t => ((t - a) / (b - a) * 100).toFixed(3);
+  $("#strip").innerHTML = names().map(c => segs(c).filter(x => !x.rm && x.e > a && x.s < b).map(x => `<i class="${c == CUR ? "sel" : ""}" onclick="stripClick(event,'${q(c)}')" title="${esc(nm(c))}  ${mt(x.s)} – ${mt(x.e)}${c == CUR ? "  (drag the white edges to trim)" : "  (click to select this clip)"}" style="left:${f(Math.max(x.s, a))}%;width:${f(Math.min(x.e, b)) - f(Math.max(x.s, a))}%;background:${inc(c) ? color(c) : "#666"};--c:${inc(c) ? color(c) : "#666"}">${c == CUR ? (x.s >= a ? `<u class="l" title="Drag to move the start" data-i="${x.i}" data-w="ds"></u>` : "") + (x.e <= b ? `<u class="r" title="Drag to move the end" data-i="${x.i}" data-w="de"></u>` : "") : ""}</i>`).join("")).join("") + joins(a, b, f) + `<div id="ph"></div>`;
+  const ts = $("#tstrip"); if (ts) ts.innerHTML = D.p.mode != "vertical" ? "" : names().filter(c => dec(c).card !== false && inc(c)).map(c => { let first = true; return segs(c).filter(x => !x.rm && x.e > a && x.s < b).map(x => { const lab = first ? esc(nm(c)) : ""; first = false;
+    return `<i class="${c == CUR ? "sel" : ""}" onclick="stripClick(event,'${q(c)}')" title="${esc(nm(c))} (title card)" style="left:${f(Math.max(x.s, a))}%;width:${f(Math.min(x.e, b)) - f(Math.max(x.s, a))}%;background:${color(c)}">${lab}</i>`; }).join(""); }).join("");
+  const th = $("#tlscroll i"); if (th) { th.style.left = (a / T * 100) + "%"; th.style.width = ((b - a) / T * 100) + "%"; $("#tlscroll").style.visibility = VIEW ? "visible" : "hidden"; }
+  $("#ticks").innerHTML = [0, .25, .5, .75, 1].map(k => `<span>${mt(a + (b - a) * k)}</span>`).join("");
+  drawWave(a, b, f);
+}
+function joins(a, b, f) {  // orange tick at every cut of the current clip: where one kept piece ends and the next begins
+  const k = kept(CUR); return k.slice(1).map((y, i) => k[i].e >= a && k[i].e <= b ? `<b style="left:${f(k[i].e)}%" title="Cut: ${mt(k[i].e)} → ${mt(y.s)} (${(y.s - k[i].e).toFixed(1)} s removed)"></b>` : "").join("");
+}
+const joinRow = (S, x) => { const n = x.rm ? null : S.slice(x.i + 1).find(y => !y.rm);
+  return n ? `<div class="join">✂ cut here: ${n.s >= x.e ? (n.s - x.e).toFixed(1) + " s removed" : "pieces overlap"} (${mt(x.e)} → ${mt(n.s)})</div>` : ""; };
+function drawWave(a, b, f) {  // green = kept parts of this clip; the peaks come from the server once per visible range
+  $("#wov").innerHTML = kept(CUR).filter(x => x.e > a && x.s < b).map(x => `<i style="left:${f(Math.max(x.s, a))}%;width:${f(Math.min(x.e, b)) - f(Math.max(x.s, a))}%">${x.s >= a ? `<u class="l" title="Drag to move the start" data-i="${x.i}" data-w="ds"></u>` : ""}${x.e <= b ? `<u class="r" title="Drag to move the end" data-i="${x.i}" data-w="de"></u>` : ""}</i>`).join("");
+  const cv = $("#wavebox canvas"), w = cv.clientWidth, key = `${OUT}|${a}|${b}|${w}`, paint = p => {
+    cv.width = cv.clientWidth; cv.height = cv.clientHeight; const g = cv.getContext("2d"), bw = Math.max(1, cv.width / p.length); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--wave");
+    p.forEach((v, i) => { const h = Math.max(1, v * cv.height); g.fillRect(i * cv.width / p.length, (cv.height - h) / 2, bw, h); }); };
+  if (WAVE.key == key) return WAVE.peaks && paint(WAVE.peaks);
+  WAVE = {key}; fetch(`/api/wave?out=${encodeURIComponent(OUT)}&t0=${a}&t1=${b}&n=${Math.min(w, 1500)}`).then(r => r.json()).then(p => { if (WAVE.key == key && Array.isArray(p)) { WAVE.peaks = p; paint(p); } }).catch(() => {});
+}
+const tlRange = () => { const T = D.p.duration, [a, b] = VIEW || [0, T]; return {T, a, b, w: b - a}; };
+function tlWheel(e) {  // wheel = scroll along the stream, Ctrl + wheel = zoom around the pointer
+  if (!D || !CUR || $("#C").classList.contains("setup")) return;
+  e.preventDefault();
+  const {T, a, w} = tlRange(), box = $("#strip").getBoundingClientRect(), fx = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+  if (e.ctrlKey || e.metaKey) { const nw = Math.min(T, Math.max(2, w * (e.deltaY > 0 ? 1.25 : .8))), s0 = Math.max(0, Math.min(T - nw, a + fx * w - fx * nw)); VIEW = nw >= T ? null : [s0, s0 + nw]; }
+  else { if (w >= T) return; const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / 400 * w, s0 = Math.max(0, Math.min(T - w, a + d)); VIEW = [s0, s0 + w]; }
+  drawStrip();
+}
+function tlPan(e) {  // drag the thumb of the scroll bar, or drag the ruler
+  e.preventDefault(); e.stopPropagation(); const {T, w} = tlRange(); if (w >= T) return;
+  const tr = $("#tlscroll").getBoundingClientRect(), x0 = e.clientX, a0 = VIEW[0];
+  const mv = ev => { const s0 = Math.max(0, Math.min(T - w, a0 + (ev.clientX - x0) / tr.width * T)); VIEW = [s0, s0 + w]; drawStrip(); };
+  const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); };
+  document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+}
+function rulerPan(e) {  // drag the time ruler to scroll
+  const {T, w} = tlRange(); if (w >= T) return; e.preventDefault();
+  const tr = $("#ticks").getBoundingClientRect(), x0 = e.clientX, a0 = VIEW[0];
+  const mv = ev => { const s0 = Math.max(0, Math.min(T - w, a0 - (ev.clientX - x0) / tr.width * w)); VIEW = [s0, s0 + w]; drawStrip(); };
+  const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); };
+  document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+}
+function stripClick(e, c) {  // another clip's block selects that clip; the selected clip's block just moves the playhead
+  e.stopPropagation(); if (DRAGGED) { DRAGGED = false; return; }
+  if (c != CUR) return selectClip(c);
+  const {a, w} = tlRange(), r = $("#strip").getBoundingClientRect(); PLAY = null; V().currentTime = a + (e.clientX - r.left) / r.width * w;
+}
+document.querySelector("#TLP").addEventListener("wheel", tlWheel, {passive: false});
+$("#ticks").addEventListener("mousedown", rulerPan); $("#tlscroll").addEventListener("mousedown", e => { if (e.target.tagName == "I") return; const {T, w} = tlRange(); if (w >= T) return; const r = e.currentTarget.getBoundingClientRect(), s0 = Math.max(0, Math.min(T - w, (e.clientX - r.left) / r.width * T - w / 2)); VIEW = [s0, s0 + w]; drawStrip(); });
+function zoomTo(m) {
+  const T = D.p.duration, [a, b] = VIEW || [0, T], mid = (V().currentTime >= a && V().currentTime <= b) ? V().currentTime : (a + b) / 2, w = b - a;
+  if (m == "all") VIEW = null;
+  else if (m == "head") VIEW = [Math.max(0, mid - 10), Math.min(T, mid + 10)];
+  else if (m == "clip") { const k = kept(CUR); VIEW = [Math.max(0, k[0].s - 20), Math.min(T, k[k.length - 1].e + 20)]; }
+  else { const nw = Math.min(T, Math.max(2, m == "in" ? w / 2 : w * 2)); const s0 = Math.max(0, Math.min(T - nw, mid - nw / 2)); VIEW = nw >= T ? null : [s0, s0 + nw]; }
+  drawStrip();
+}
+function drawR() {
+  if (SUMMARY) {  // everything decided so far on this stream
+    const rows = names().map(c => { const d = dec(c), lg = d.log || [];
+      return `<div class="cut" style="color:var(--tx)"><b>${esc(nm(c))}</b> ${status(c) || '<span class="mu">no verdict</span>'} · ${len(c).toFixed(0)}s · ${inc(c) ? "will export" : "excluded"}</div>` +
+        (lg.map(l => `<div class="mu">${l.time.slice(11)} ${l.action}${l.length_before != null && l.length_after != l.length_before ? ` ${l.length_before}→${l.length_after}s` : ""}${l.reason ? " · " + esc(l.reason) : ""}${l.scope ? " · " + esc(l.scope) : ""}</div>`).join("") || `<div class="mu">no changes</div>`); }).join("");
+    $("#R").innerHTML = `<h4>Your review</h4><div class="ok">Every decision is already saved (project file and editorial/decisions.jsonl). Nothing else to submit.</div>${rows}<div class="row">${tip("Back to the transcript", "Close", "SUMMARY=false;drawR()")}</div>`; return;
+  }
+  if (!CUR) return;
+  if (D.words.length) return drawRW();
+  const K = kept(CUR), P = 8, R = [];  // one continuous text: each kept part with 8 s around it, overlapping ranges merged so nothing repeats
+  K.map(x => [x.s - P, x.e + P]).sort((u, v) => u[0] - v[0]).forEach(r => R.length && r[0] <= R[R.length - 1][1] ? R[R.length - 1][1] = Math.max(R[R.length - 1][1], r[1]) : R.push(r));
+  const line = ([c, ci]) => { const w = c[2].split(/\s+/).filter(Boolean);
+    return `<div class="cue" title="Click to play from here" onclick="V().currentTime=${c[0]};V().play()">${w.map((t, k) => {
+      const m = c[0] + (c[1] - c[0]) * (k + .5) / w.length, g = CB[ci] + k;
+      const ins = K.some(y => (y.sEd ? m >= y.s : g >= y.i0) && (y.eEd ? m <= y.e : g <= y.i1));  // an edge you did not touch keeps the plan's exact word position
+      return `<span class="${ins ? "in" : "out"}">${esc(t)}</span>`; }).join(" ")}</div>`; };
+  $("#R").innerHTML = `<div class="mu">Bold = in the clip, struck through = cut. Word positions inside a subtitle line are estimated.</div>` +
+    R.map(([lo, hi]) => `<div class="cut">${mt(Math.max(0, lo + P))} …</div>` + D.cues.map((c, ci) => [c, ci]).filter(([c]) => c[1] > lo && c[0] < hi).map(line).join("")).join("");
+}
+
+function drawRW() {  // transcript from the whole-stream Whisper words: exact times, click to select, cut by text
+  const K = kept(CUR), P = 8, R = [], W = D.words, lo = SEL && Math.min(SEL.a, SEL.b), hi = SEL && Math.max(SEL.a, SEL.b);
+  K.map(x => [x.s - P, x.e + P]).sort((u, v) => u[0] - v[0]).forEach(r => R.length && r[0] <= R[R.length - 1][1] ? R[R.length - 1][1] = Math.max(R[R.length - 1][1], r[1]) : R.push(r));
+  const bar = SEL ? `<b>${esc(W.slice(lo, hi + 1).map(w => w[0]).join(" ").slice(0, 90))}</b><div class="row">${tip("Cut the selected words out of the clip (Delete key)", "✂ Cut  Del", "cutSel()", "x")}
+    ${tip("Put the selected words back into the clip (Enter key)", "＋ Keep  Enter", "keepSel()")}${tip("Make the part that holds these words start at the first selected word", "⏵ Start here", "edgeSel('s')")}
+    ${tip("Make the part that holds these words end at the last selected word", "⏹ End here", "edgeSel('e')")}${tip("Clear the selection", "Clear", "SEL=null;drawR()")}</div>` :
+    `<span class="mu"><b>Edit by text:</b> drag over words to select them. <kbd>Delete</kbd> cuts them, <kbd>Enter</kbd> puts struck-through words back. Click one word to jump there.</span>`;
+  $("#R").innerHTML = `<div id="selbar">${bar}</div><div class="mu">Bold = in the clip, struck through = cut. Word times come from the audio.</div>` + R.map(([a, b]) => `<div class="cut">${mt(Math.max(0, a + P))} …</div><div class="cue" style="cursor:default">` +
+    W.map((w, i) => [w, i]).filter(([w]) => w[2] > a && w[1] < b).map(([w, i]) => { const m = (w[1] + w[2]) / 2, ins = K.some(y => m >= y.s - .02 && m <= y.e + .02);
+      return `<span class="word ${ins ? "in" : "out"} ${SEL && i >= lo && i <= hi ? "sel" : ""}" data-i="${i}" onmousedown="wordDown(${i},event)" onmouseenter="wordEnter(${i})">${esc(w[0])}</span>`; }).join(" ") + "</div>").join("");
+}
+let DRAGW = null;
+function wordDown(i, e) { e.preventDefault(); if (e.shiftKey && SEL) { SEL = {a: SEL.a, b: i}; return drawR(); } SEL = {a: i, b: i}; DRAGW = i; paintSel(); }
+function wordEnter(i) { if (DRAGW != null) { SEL.b = i; paintSel(); } }
+function paintSel() { const lo = Math.min(SEL.a, SEL.b), hi = Math.max(SEL.a, SEL.b); document.querySelectorAll("#R .word").forEach(w => w.classList.toggle("sel", +w.dataset.i >= lo && +w.dataset.i <= hi)); }
+document.addEventListener("mouseup", () => { if (DRAGW == null) return; const one = SEL.a == SEL.b; if (one) { PLAY = null; V().currentTime = D.words[SEL.a][1]; } DRAGW = null; drawR(); });
+function selTimes() {  // same padding rules as the engine: start a little before the first word, end a little after the last
+  const W = D.words, lo = Math.min(SEL.a, SEL.b), hi = Math.max(SEL.a, SEL.b), g1 = W[lo][1] - (lo ? W[lo - 1][2] : 0), g2 = (hi + 1 < W.length ? W[hi + 1][1] : W[hi][2] + 1) - W[hi][2];
+  return [Math.round((W[lo][1] - Math.min(.12, Math.max(0, g1) / 2)) * 100) / 100, Math.round((W[hi][2] + Math.min(.25, Math.max(0, g2) * .6)) * 100) / 100];
+}
+const segNear = t => { const K = kept(CUR); return K.find(y => t >= y.s && t <= y.e) || K.slice().sort((u, v) => Math.min(Math.abs(u.s - t), Math.abs(u.e - t)) - Math.min(Math.abs(v.s - t), Math.abs(v.e - t)))[0]; };
+async function cutSel() {  // delete the words: works across several parts, and on words that are already cut (nothing happens to those)
+  if (!SEL) return; const [a, b] = selTimes(); SEL = null;
+  await decide("textcut", {ranges: [[a, b]]}); playRanges([[a - 2.5, a], [b, b + 2.5]]);
+}
+async function keepSel() { if (!SEL) return; const [a, b] = selTimes(); SEL = null; await decide("textkeep", {a, b}); playRanges([[a - 1, b + 1]]); }
+async function edgeSel(w) { const [a, b] = selTimes(), y = segNear(w == "s" ? a : b); SEL = null; await decide("set", {seg: y.i, [w]: w == "s" ? a : b}); playRanges(w == "s" ? [[a, a + 2.5]] : [[b - 2.5, b + .5]]); }
+function snapWord(i, w) {  // move this edge to the nearest spoken word, with the engine's padding
+  const x = segs(CUR)[i], t = w == "ds" ? x.s : x.e, W = D.words; let k = 0, best = 1e9;
+  W.forEach((v, j) => { const d = Math.abs(v[w == "ds" ? 1 : 2] - t); if (d < best) { best = d; k = j; } });
+  const gp = Math.max(0, w == "ds" ? W[k][1] - (k ? W[k - 1][2] : 0) : (k + 1 < W.length ? W[k + 1][1] : W[k][2] + 1) - W[k][2]);
+  nudge(i, w, Math.round(((w == "ds" ? W[k][1] - Math.min(.12, gp / 2) : W[k][2] + Math.min(.25, gp * .6)) - t) * 100) / 100);
+}
+
+// ---- playback: segments back to back by seeking
+function playSel() {
+  MODE = "sel"; const k = flow(CUR), t = V().currentTime, i = k.findIndex(x => t >= x.s && t < x.e), v = V();
+  PLAY = {R: k.map(x => [x.s, x.e]), k: Math.max(i, 0)}; if (i < 0) v.currentTime = k[0].s; v.play(); drawC();
+}
+function playWhole() { MODE = "whole"; PLAY = null; V().play(); drawC(); }
+function playJoins() {  // only the 3 s before and after every cut: end of each part, then the start of the next, to check the cuts match
+  const k = flow(CUR); if (k.length < 2) return say("This clip is one piece, so there is no cut to check");
+  const R = [];
+  k.forEach((x, i) => { if (i < k.length - 1) R.push([Math.max(x.s, x.e - 3), x.e]); if (i > 0) { const h = [x.s, Math.min(x.e, x.s + 3)], l = R[R.length - 1]; if (h[0] >= l[0] && h[0] <= l[1]) l[1] = Math.max(l[1], h[1]); else R.push(h); } });
+  MODE = "joins"; PLAY = {R, k: 0}; const v = V(); v.currentTime = R[0][0]; v.play(); drawC();
+}
+function playRanges(R) { PLAY = {R, k: 0}; const v = V(); v.currentTime = Math.max(0, R[0][0]); v.play(); }
+let NOW = -1;
+function markNow(t) {  // highlight the segment under the playhead and keep it in view in the list
+  const y = kept(CUR).find(x => t >= x.s - .03 && t < x.e), i = y ? y.i : -1; if (i == NOW) return; NOW = i;
+  document.querySelectorAll("#tbl .sg.now").forEach(e => e.classList.remove("now"));
+  const el = i >= 0 && document.querySelector(`#tbl .sg[data-i="${i}"]`); if (el) { el.classList.add("now"); if (!V().paused) el.scrollIntoView({block: "nearest", behavior: "smooth"}); }
+}
+function tick() {
+  const v = V(), ph = $("#ph"), [a, b] = VIEW || [0, D.p.duration], t = v.currentTime; syncTC(t);
+  if (ph) ph.style.left = ((t - a) / (b - a) * 100) + "%"; markNow(t);
+  if (BLW.length && BLW.map(x => blurVis(x, t) ? 1 : 0).join("") != BKEY) layBlur();
+  const wp = $("#wph"); if (wp) wp.style.left = ((t - a) / (b - a) * 100) + "%";
+  if (PLAY) { if (t >= PLAY.R[PLAY.k][1]) { if (++PLAY.k < PLAY.R.length) { if (Math.abs(PLAY.R[PLAY.k][0] - v.currentTime) > .15) v.currentTime = PLAY.R[PLAY.k][0]; } else { v.pause(); PLAY = null; } } return; }
+  if (MODE != "sel" || v.paused) return;  // "play selected parts": any time the playhead is inside a cut, jump to the next kept part
+  const k = kept(CUR); if (!k.length || k.some(x => t >= x.s - .03 && t < x.e)) return;
+  const nx = k.filter(x => x.s > t).sort((u, w) => u.s - w.s)[0]; nx ? v.currentTime = nx.s : v.pause();
+}
+const frames = () => { tick(); if (!V().paused) requestAnimationFrame(frames); };
+// transport under the preview: timecode (h:mm:ss:frame), play / pause, frame steps, clip start / end
+const tcf = t => { const fps = Math.round((D && D.p.fps) || 25), s = Math.floor(t), p2 = n => String(n).padStart(2, "0"); return `${p2(Math.floor(s / 3600))}:${p2(Math.floor(s % 3600 / 60))}:${p2(s % 60)}:${p2(Math.min(fps - 1, Math.floor((t - s) * fps)))}`; };
+const syncTC = t => { const a = $("#tc"); if (a) a.textContent = tcf(t); const d = $("#tcd"); if (d && D) d.textContent = "/ " + tcf(D.p.duration); const b = $("#pp"); if (b) b.textContent = V().paused ? "▶" : "⏸"; };
+function togglePlay() { const v = V(); if (v.paused) { PLAY = null; v.play(); } else v.pause(); }
+function stepFrame(n) { const v = V(); v.pause(); v.currentTime = Math.max(0, v.currentTime + n / Math.round(D.p.fps || 25)); }
+function jumpClip(end) { const k = CUR ? kept(CUR) : []; if (!k.length) return; PLAY = null; V().currentTime = end ? k[k.length - 1].e : k[0].s; }
+// volume of the selected clip: up to 100% through the video element, above it through a gain node (the only way to go louder in a browser)
+let AUD = null;
+function setVol(x) {
+  if (x > 1 && !AUD) { const c = new (window.AudioContext || window.webkitAudioContext)(), g = c.createGain(); c.createMediaElementSource(V()).connect(g); g.connect(c.destination); AUD = {c, g}; }
+  if (AUD) { AUD.g.gain.value = x; if (AUD.c.state == "suspended") AUD.c.resume(); V().volume = 1; } else V().volume = x;
+}
+const volLive = v => { setVol(v / 100); $("#volv").textContent = v + "%"; };
+const applyVol = () => { const v = Math.round(((CUR && dec(CUR).vol) ?? 1) * 100), s = $("#vol"); if (s) { s.value = v; $("#volv").textContent = v + "%"; setVol(v / 100); } };
+V().addEventListener("play", () => AUD && AUD.c.state == "suspended" && AUD.c.resume());
+let BLW = [], SELB = {clip: null, i: 0};  // blur squares of the clip on screen (a working copy: sliders and drags change it live, the change is saved when you let go)
+let DTAB = "seg"; try { DTAB = localStorage.getItem("clipDTab") || "seg"; } catch (e) {}
+function dTab(t) { DTAB = t; try { localStorage.setItem("clipDTab", t); } catch (e) {} applyDTab(); if (t == "title" && D && CUR) drawCard(); if (t == "blur" && D && CUR) drawBlurTab(); layBlur(); }
+function applyDTab() { const d = $("#D"); if (!d) return; const t = DTAB == "title" && !(D && D.p.mode == "vertical") ? "seg" : DTAB; d.dataset.tab = t; for (const k of ["seg", "title", "blur", "txt"]) $("#dt-" + k).classList.toggle("on", t == k); }
+applyDTab(); for (const ev of ["play", "pause", "seeked"]) V().addEventListener(ev, () => syncTC(V().currentTime));
+function seekFrac(e) { if (DRAGGED) { DRAGGED = false; return; } const r = e.currentTarget.getBoundingClientRect(), [a, b] = VIEW || [0, D.p.duration]; PLAY = null; V().currentTime = a + (e.clientX - r.left) / r.width * (b - a); }
+function toggleFS() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }  // the whole page, with CSS hiding everything but the preview and a slim timeline
+document.addEventListener("fullscreenchange", () => setTimeout(() => { WAVE = {}; if (D && CUR && !HIST && !PLANV && !PANEL) { drawStrip(); layCard(); layBlur(); } }, 150));
+function vidErr() { if (SRC == "orig" && D.proxy) { SRC = "proxy"; say("Original does not play here; using the review proxy."); draw(); } else say("Video would not load."); }
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (CAPT) { e.preventDefault(); if (e.key == "Escape") CAPT = null; else if (!["Control", "Shift", "Alt", "Meta"].includes(e.key)) { KEYS[CAPT] = ["Backspace", "Delete"].includes(e.key) ? undefined : combo(e); if (!KEYS[CAPT]) delete KEYS[CAPT]; try { localStorage.setItem("clipKeys", JSON.stringify(KEYS)); } catch (x) {} CAPT = null; keyHints(); } return drawPanel(); }
+  const mine = Object.keys(KEYS).find(k => KEYS[k] == combo(e)); if (mine && ACTIONS[mine] && CUR) { e.preventDefault(); ACTIONS[mine][1](); return; }
+  if (e.key == "Escape") { if ($("#help").style.display == "grid") return toggleHelp(); if (HIST || PLANV || PANEL || SUMMARY) return goReview(); if (SEL) { SEL = null; return drawR(); } }
+  if (e.key == "?") return toggleHelp();
+  if (SEL && D && D.words.length && !PANEL && !HIST && !PLANV) { if (e.key == "Delete" || e.key == "Backspace") { e.preventDefault(); return cutSel(); } if (e.key == "Enter") { e.preventDefault(); return keepSel(); } }
+  if (e.ctrlKey && e.key.toLowerCase() == "z" && !e.shiftKey) { e.preventDefault(); undo(); }
+  else if (e.ctrlKey && (e.key.toLowerCase() == "y" || (e.key.toLowerCase() == "z" && e.shiftKey))) { e.preventDefault(); redo(); }
+  else if (e.key == "ArrowLeft" || e.key == "ArrowRight") {  // one frame (Shift: one second); pauses so you can mark the exact frame
+    e.preventDefault(); const v = V(); v.pause(); PLAY = null;
+    v.currentTime = Math.max(0, v.currentTime + (e.key == "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 1 : 1 / (D.p.fps || 25)));
+  }
+  else if (e.code == "Space" && V()) { e.preventDefault(); V().paused ? (MODE == "sel" ? playSel() : V().play()) : (V().pause(), PLAY = null); }
+});
+
+// ---- decisions
+const SAYS = {carddefault: "Default set: all clips use these icon and layout settings", vol: "Volume saved", segclip: "Segment made into its own clip", meta: "Title card saved", textcut: "Words cut out", textkeep: "Words put back", approve: "Approved", reject: "Rejected (unticked)", include: "Included", exclude: "Excluded", includeall: "All clips ticked", excludeall: "All clips unticked", blurs: "Blur saved", blurdefault: "Default set: all blur squares use these settings", rename: "Renamed", remove: "Segment removed", note: "Note saved", move: "Moved", combine: "Clips combined", split: "Clip split", newclip: "New clip made", cutmany: "Cut out", add: "Segment added", cut: "Part cut out", restore: "Segment restored", nudge: "Saved", set: "Saved"};
+async function decide(action, extra) {  // note and move are logged too; chips only attach to real judgements
+  const b = {clip: CUR, action, ...extra, ...(["reject", "extend", "shorten", "nudge", "set", "remove", "approve", "add", "cut", "textcut", "textkeep"].includes(action) ? {reason: CHIP.reason, scope: CHIP.scope} : {})};
+  const t = V().currentTime; CHIP = {reason: null, scope: null};
+  const d = await api("/api/decide", b); if (d.undone && ["split", "newclip", "segclip"].includes(action)) CUR = d.undone;
+  const ae = document.activeElement; if (ae && (ae.tagName == "TEXTAREA" || (ae.tagName == "INPUT" && ae.type == "text"))) ae.blur();  // a focused text box would block the redraw
+  load(d); V().currentTime = t; say(SAYS[action] || "Saved"); return d;
+}
+async function setAll(on) {  // tick or untick every clip in one step (Undo reverses the whole lot)
+  const all = names(); if (!all.length) return say("There are no clips in this project.");
+  if (!all.some(c => inc(c) !== on)) return say(on ? "All clips are already ticked." : "All clips are already unticked.");
+  await decide(on ? "includeall" : "excludeall");
+  say(`${all.length} clip${all.length == 1 ? "" : "s"} ${on ? "ticked" : "unticked"}. Undo brings the old ticks back.`);
+}
+function markBanner() {
+  return MARK ? `<div class="banner">${MARK.kind == "cut" ? `✂ Cutting a part out of segment ${MARK.seg + 1}` : "＋ Adding a segment"}: started at <b>${mt(MARK.t)}</b>.
+    Move the video to the ${MARK.kind == "cut" ? "end of the part to remove" : "end of the new piece"} (click the timeline, or play and pause), then click the same button again. ${tip("Forget the mark", "Cancel", "MARK=null;drawC()")}</div>` : "";
+}
+const addBtn = () => `<div class="row">${tip("Add another piece of the stream to this clip: click at its start, move the video to its end, click again", MARK && MARK.kind == "add" ? "＋ now set END of the new segment" : "＋ Add segment", "mark('add')")}</div>`;
+async function mark(kind, seg) {  // two clicks: first marks the playhead, second takes the playhead as the other end
+  const t = Math.round(V().currentTime * 100) / 100;
+  if (!MARK || MARK.kind != kind || MARK.seg != seg) { MARK = {kind, seg, t}; say("Start marked at " + mt(t)); return drawC(); }
+  const a = Math.min(MARK.t, t), b = Math.max(MARK.t, t); MARK = null; V().pause(); PLAY = null;
+  try { if (kind == "add") await decide("add", {s: a, e: b}); else { await decide("cut", {seg, a, b}); playRanges([[a - 2.5, a], [b, b + 2.5]]); } } catch (e) { drawC(); }
+}
+async function redo() {
+  const d = await api("/api/decide", {action: "redo"}); if (d.undone) CUR = d.undone; load(d); say("Redone");
+}
+async function undo() {
+  const d = await api("/api/decide", {action: "undo"}); if (d.undone) CUR = d.undone; load(d); say("Undone");
+}
+async function setT(i, w) {  // set start or end to where the video is paused
+  const t = Math.round(V().currentTime * 100) / 100; V().pause(); PLAY = null;
+  await decide("set", {seg: i, [w]: t}); const y = segs(CUR)[i]; playRanges(w == "s" ? [[y.s, y.s + 2.5]] : [[y.e - 2.5, y.e + .5]]);
+}
+async function nudge(i, w, d) {
+  await decide("nudge", {seg: i, [w]: d}); const y = segs(CUR)[i]; playRanges(w == "ds" ? [[y.s, y.s + 2.5]] : [[y.e - 2.5, y.e + .5]]);
+}
+function snap(i, w, dir) {  // nearest pause edge within 8 s: start lands just before speech resumes, end just after it stops
+  const x = segs(CUR)[i], cur = w == "ds" ? x.s : x.e;
+  const pts = D.sil.filter(([a, b]) => b - a < 8).map(([a, b]) => w == "ds" ? b - .12 : a + .15).filter(t => dir > 0 ? t > cur + .05 && t < cur + 8 : t < cur - .05 && t > cur - 8);
+  if (!pts.length) return say("No pause within 8 s that way.");
+  nudge(i, w, Math.round(((dir > 0 ? Math.min(...pts) : Math.max(...pts)) - cur) * 100) / 100);
+}
+async function exportNames(c) { await api("/api/export", {clips: c, quiet: true}); say("Export started in the background."); pollExport(); }
+// ---- views: export, find, fillers, keys
+const SET = (() => { try { return {wave: 40, vid: 34, ...JSON.parse(localStorage.getItem("clipSettings") || "{}")}; } catch (e) { return {wave: 40, vid: 34}; } })();
+function applySettings() { document.documentElement.style.setProperty("--wave-h", SET.wave + "px"); document.documentElement.style.setProperty("--vid-h", SET.vid + "vh"); try { localStorage.setItem("clipSettings", JSON.stringify(SET)); } catch (e) {} WAVE = {}; if (CUR && !PANEL && !HIST && !PLANV) drawStrip(); }
+function drawSettings() {
+  $("#setup").innerHTML = `<h2>Settings</h2><div class="mu">Saved in this browser.</div>
+    <label>Waveform height: <b id="sv_w">${SET.wave}</b> px<br><input type="range" min="20" max="100" value="${SET.wave}" style="width:100%" oninput="SET.wave=+this.value;$('#sv_w').textContent=this.value;applySettings()"></label>
+    <label>Video height (at most): <b id="sv_v">${SET.vid}</b> % of the window<br><input type="range" min="15" max="60" value="${SET.vid}" style="width:100%" oninput="SET.vid=+this.value;$('#sv_v').textContent=this.value;applySettings()"></label>
+    <div class="row">${tip("Back to the default sizes", "Reset", "SET.wave=40;SET.vid=34;applySettings();drawSettings()")}</div>`;
+}
+applySettings();
+function openView(n) { HIST = false; PLANV = false; PANEL = PANEL == n ? null : n; draw(); if (n == "export") pollExport(); }
+try { if (!localStorage.getItem("clipKeysSeed15")) { localStorage.setItem("clipKeysSeed15", "1"); if (!KEYS.newclip && !Object.values(KEYS).includes("N")) { KEYS.newclip = "N"; localStorage.setItem("clipKeys", JSON.stringify(KEYS)); } } } catch (e) {}  // New clip starts on N; change it in Keys
+const combo = e => (e.ctrlKey ? "Ctrl+" : "") + (e.shiftKey ? "Shift+" : "") + (e.altKey ? "Alt+" : "") + (e.key.length == 1 ? e.key.toUpperCase() : e.key);
+const cur = () => V().currentTime, here = () => segNear(cur());
+const ACTIONS = {
+  playpause: ["Play / pause", () => V().paused ? (MODE == "sel" ? playSel() : V().play()) : (V().pause(), PLAY = null)],
+  playsel: ["Play selected parts (skip cuts)", () => playSel()], playwhole: ["Play whole video", () => playWhole()],
+  back: ["One frame back", () => step(-1 / (D.p.fps || 25))], fwd: ["One frame forward", () => step(1 / (D.p.fps || 25))],
+  back1: ["One second back", () => step(-1)], fwd1: ["One second forward", () => step(1)],
+  setstart: ["Set start at playhead (part under the playhead)", () => { const y = here(); y && decide("set", {seg: y.i, s: Math.round(cur() * 100) / 100}); }],
+  setend: ["Set end at playhead (part under the playhead)", () => { const y = here(); y && decide("set", {seg: y.i, e: Math.round(cur() * 100) / 100}); }],
+  markcut: ["Cut out a part: press at its start, press again at its end", () => { const y = here(); y && mark("cut", y.i); }],
+  markadd: ["Add a segment: press at its start, press again at its end", () => mark("add")],
+  removeseg: ["Remove the part under the playhead", () => { const y = here(); y && decide("remove", {seg: y.i}); }],
+  cutsel: ["Cut out the selected words (text edit)", () => SEL && cutSel()], keepsel: ["Put the selected words back (text edit)", () => SEL && keepSel()],
+  snapstart: ["Snap start to nearest word", () => { const y = here(); y && D.words.length && snapWord(y.i, "ds"); }],
+  snapend: ["Snap end to nearest word", () => { const y = here(); y && D.words.length && snapWord(y.i, "de"); }],
+  undo: ["Undo", () => undo()], redo: ["Redo", () => redo()], approve: ["Approve clip", () => decide("approve", {clip: CUR})], reject: ["Reject clip", () => decide("reject", {clip: CUR})],
+  newclip: ["New clip at the playhead (＋ New clip)", () => findAdd(V().currentTime, true)],
+  next: ["Next clip", () => stepClip(1)], prev: ["Previous clip", () => stepClip(-1)],
+  zhead: ["Timeline zoom: playhead", () => zoomTo("head")], zclip: ["Timeline zoom: clip", () => zoomTo("clip")], zall: ["Timeline zoom: whole", () => zoomTo("all")],
+};
+function step(dt) { const v = V(); v.pause(); PLAY = null; v.currentTime = Math.max(0, v.currentTime + dt); }
+const visible = () => names();  // the clips shown in the list
+function stepClip(d) { const n = visible(), i = n.indexOf(CUR) + d; if (n[i]) selectClip(n[i]); }
+function drawPanel() {
+  const el = $("#setup");
+  if (PANEL == "keys") {
+    el.innerHTML = `<h2>Keyboard shortcuts</h2><div class="mu">Click a button, then press the key (or Shift+key, Ctrl+key). Backspace clears it. Esc cancels. Kept in this browser. Always on: Space, ← →, Shift+←/→, Ctrl+Z (undo), Ctrl+Y (redo).</div>` +
+      `<table>${Object.entries(ACTIONS).map(([id, [label]]) => `<tr><td>${label}<td><button class="keybtn ${CAPT == id ? "on" : ""}" onclick="CAPT='${id}';drawPanel()">${CAPT == id ? "press a key…" : KEYS[id] || "—"}</button></tr>`).join("")}</table>`;
+  } else if (PANEL == "find") {
+    el.innerHTML = `<h2>Find in transcript</h2><input type="text" id="q" style="width:100%" placeholder="type a phrase, press Enter" value="${esc(FIND)}" onkeydown="if(event.key=='Enter'){FIND=this.value;drawPanel()}"><div id="res"></div>`;
+    if (FIND.trim()) $("#res").innerHTML = findHtml(FIND); else $("#q").focus();
+  } else if (PANEL == "fill") { fillScan(); el.innerHTML = fillHtml(); }
+  else if (PANEL == "settings") drawSettings();
+  else if (PANEL == "export") drawExport();
+  else if (PANEL == "learn") drawLearn();
+}
+function findHtml(q) {
+  const W = D.words.length ? D.words : D.cues.flatMap(c => c[2].split(/\s+/).filter(Boolean).map((t, k, w) => [t, c[0] + (c[1] - c[0]) * k / w.length, c[0] + (c[1] - c[0]) * (k + 1) / w.length]));
+  const nz = t => t.toLowerCase().replace(/[^a-z0-9']/g, ""), Q = q.split(/\s+/).map(nz).filter(Boolean), N = W.map(w => nz(w[0])), hits = [];
+  for (let i = 0; i + Q.length <= N.length && hits.length < 80; i++) if (Q.every((t, k) => N[i + k] == t)) hits.push(i);
+  return `<div class="mu">${hits.length} match${hits.length == 1 ? "" : "es"}${D.words.length ? "" : " (subtitle times, approximate)"}</div>` + hits.map(i => { const t = W[i][1];
+    return `<div class="row" style="border-bottom:1px solid var(--ln);padding:4px 0"><b>${mt(t)}</b><span style="flex:1">${esc(W.slice(Math.max(0, i - 6), i).map(w => w[0]).join(" "))} <b>${esc(W.slice(i, i + Q.length).map(w => w[0]).join(" "))}</b> ${esc(W.slice(i + Q.length, i + Q.length + 8).map(w => w[0]).join(" "))}</span>
+      ${tip("Jump here", "▶", `V().currentTime=${t};V().play()`)}${tip("Add 20 s from here to the current clip as a new segment (then trim it)", "＋ to this clip", `findAdd(${t},false)`)}${tip("Start a new clip with 30 s from here", "New clip", `findAdd(${t},true)`)}</div>`; }).join("");
+}
+async function findAdd(t, isNew) {
+  const s = Math.max(0, Math.round((t - .12) * 100) / 100);
+  if (isNew) { const n = prompt("Name for the new clip:"); if (!n) return; await decide("newclip", {name: n, s, e: Math.min(D.p.duration, s + 30), kind: D.p.mode == "vertical" ? "short" : "long"}); PANEL = null; draw(); }
+  else { await decide("add", {s, e: Math.min(D.p.duration, s + 20)}); PANEL = null; draw(); }
+}
+// fillers, repeated words and long pauses inside the kept parts of this clip (needs the word transcript)
+const FILL_RE = /^(um+|uh+|uhm|er+m?|ah+|hmm+|hm+|mm+|arr+|eh)$/i;
+function fillScan() {
+  const W = D.words, K = kept(CUR), out = [], nz = t => t.toLowerCase().replace(/[^a-z0-9']/g, "");
+  const inK = (a, b) => K.some(y => a >= y.s - .02 && b <= y.e + .02);
+  W.forEach((w, i) => {
+    const pv = W[i - 1], nx = W[i + 1], gB = pv ? Math.max(0, w[1] - pv[2]) : 0, gA = nx ? Math.max(0, nx[1] - w[2]) : 0;
+    const a = w[1] - .02 - .5 * Math.max(0, gB - .2), b = w[2] + .02 + .5 * Math.max(0, gA - .2);
+    if (FILL_RE.test(nz(w[0])) && inK(a, b)) out.push({kind: "filler", a, b, text: w[0], i, on: true});
+    else if (pv && nz(pv[0]) == nz(w[0]) && nz(w[0]).length > 1 && gB < .6 && !FILL_RE.test(nz(w[0])) && inK(pv[1], w[2])) out.push({kind: "repeat", a: pv[1] - .02, b: pv[2] + .02 + .5 * Math.max(0, w[1] - pv[2] - .2), text: pv[0] + " " + w[0], i: i - 1, on: true});
+    if (pv && gB > .9 && inK(pv[2], w[1])) out.push({kind: "pause", a: pv[2] + .35, b: w[1] - .25, text: `${gB.toFixed(1)} s pause`, i, on: false});
+  });
+  FILL = out.sort((u, v) => u.a - v.a);
+  HINTS = D.cues.flatMap(c => { const w = c[2].split(/\s+/).filter(Boolean); return w.flatMap((t, k) => /^(um+|uh+|uhm|er|ah|hmm+|arr+)[,.?!]?$/i.test(t) ? [c[0] + (c[1] - c[0]) * (k + .5) / w.length] : []); })
+    .filter(t => inK(t, t) && !FILL.some(x => x.kind == "filler" && Math.abs((x.a + x.b) / 2 - t) < 2.5));
+}
+let HINTS = [];
+function fillHtml() {
+  if (!D.words.length) return `<h2>Fillers</h2><div class="mu">This needs the word-level transcript, which isn't ready for this project yet.</div>`;
+  const nF = FILL.filter(x => x.kind == "filler").length, on = FILL.filter(x => x.on).length;
+  return `<h2>Fillers, repeats, pauses</h2><div class="mu">In the kept parts of <b>${esc(nm(CUR))}</b>. Tick what to cut; hear each one first with ▶.</div>
+    <div class="row">${tip("Cut every ticked item in one step (Undo reverses it all)", `✂ Cut ${on} selected`, "fillCut()", on ? "go" : "")}${tip("Rebuild the word transcript so Whisper keeps ums and uhs (about 3 minutes on the GPU)", "Rebuild transcript", "api('/api/transcribe',{}).then(()=>say('Rebuilding in the background; reload the page in a few minutes.'))")}</div>
+    ${nF ? "" : `<div class="fl">No ums or uhs in this transcript. Whisper often drops them. Click Rebuild transcript to make one that keeps them.</div>`}
+    ${HINTS.length ? `<h4>The subtitle file hears these, the audio transcript missed them</h4><div class="mu">Listen, then use ✂ Cut out a part (or your shortcut) at the right spot.</div>${HINTS.map(t => `<div class="row"><b>${mt(t)}</b>${tip("Listen around this spot", "▶", `playRanges([[${t - 1.5},${t + 1.5}]])`)}</div>`).join("")}` : ""}
+    <h4>Found in the audio transcript</h4><table>${FILL.map((x, k) => `<tr><td><input type="checkbox" ${x.on ? "checked" : ""} onchange="FILL[${k}].on=this.checked;drawPanel()"><td class="mu">${x.kind}<td><b>${esc(x.text)}</b><td class="mu">${mt(x.a)}<td>${tip("Hear the join with this cut applied", "▶", `playRanges([[${x.a - 2},${x.a}],[${x.b},${x.b + 2}]])`)}</tr>`).join("")}</table>`;
+}
+async function fillCut() { const r = FILL.filter(x => x.on).map(x => [Math.round(x.a * 100) / 100, Math.round(x.b * 100) / 100]); if (!r.length) return; await decide("cutmany", {ranges: r}); PANEL = null; draw(); }
+// clip-level tools
+let CARDOPEN = false;
+const cardTools = () => `<div class="pgrid"><img id="cardimg" src="${cardUrl()}" alt="" style="display:block;width:100%;border-radius:8px;background:#6b7280">
+  <div id="iconbox" class="mu">looking for tool icons…</div></div>
+  <div class="sl"><label>Whole title size<input type="range" id="cs" min="50" max="160" value="${Math.round(cv(CUR, 'cs', 1) * 100)}" oninput="ovScale()" onchange="saveCard()"></label>
+  <label>Icon width<input type="range" id="isx" min="40" max="200" value="${Math.round(cv(CUR, 'isx', 1) * 100)}" oninput="prevCard()" onchange="saveCard()"></label>
+  <label>Icon height<input type="range" id="isy" min="40" max="200" value="${Math.round(cv(CUR, 'isy', 1) * 100)}" oninput="prevCard()" onchange="saveCard()"></label>
+  <label>Icon size<input type="range" id="isize" min="12" max="50" value="${Math.round(cv(CUR, 'isize', .28) * 100)}" oninput="prevCard()" onchange="saveCard()"></label>
+  <label>Left / right<input type="range" id="ix" min="-45" max="45" value="${Math.round(cv(CUR, 'ix', 0) * 100)}" oninput="prevCard()" onchange="saveCard()"></label>
+  <label>Up / down<input type="range" id="iy" min="-6" max="30" value="${Math.round(cv(CUR, 'iy', 0) * 100)}" oninput="prevCard()" onchange="saveCard()"></label>
+  ${tip("Back to the template size and position", "Reset", "resetIcon()")}
+  ${tip("Use these icon and layout settings (whole title size, icon size, width, height, position) for every clip of this stream: other clips are set to them now, and new clips start with them. Undo (Ctrl+Z) brings the old settings back.", "Make default for all clips", "makeCardDefault()", "go")}</div>`;
+function fitPop() {  // the menu always opens under the bar; if the window is short it scrolls inside instead of covering the timeline
+  const pop = document.querySelector(".pop"); if (!pop) return; pop.style.maxHeight = Math.max(110, innerHeight - pop.getBoundingClientRect().top - 12) + "px";
+}
+// the title card over the preview: sits exactly on the picture (inside the black bars), drag to move, burned in at export
+let CARDKEY = "";
+function layCard() {
+  const lay = $("#cardlay"), st = document.querySelector(".stage"), v = V(); if (!lay || !st || !D) return;
+  const on = D.p.mode == "vertical" && CUR && dec(CUR).card !== false && !$("#C").classList.contains("setup");
+  lay.style.display = on ? "block" : "none"; if (!on) return;
+  const sw = st.clientWidth, sh = st.clientHeight, vw = v.videoWidth || D.p.width, vh = v.videoHeight || D.p.height, k = Math.min(sw / vw, sh / vh), w = vw * k, h = vh * k;
+  Object.assign(lay.style, {left: (sw - w) / 2 + "px", top: (sh - h) / 2 + "px", width: w + "px", height: h + "px"});
+  const d = dec(CUR), key = [CUR, d.title, d.icon, cv(CUR, "isize", .28), cv(CUR, "ix", 0), cv(CUR, "iy", 0), cv(CUR, "isx", 1), cv(CUR, "isy", 1), nm(CUR)].join("|");
+  if (key != CARDKEY) { CARDKEY = key; $("#cardov").src = cardUrl().replace("&crop=1", ""); }
+  ovPlace(cv(CUR, "cx", 0), cv(CUR, "cy", 0), cv(CUR, "cs", 1));
+}
+const ovPlace = (cx, cy, cs) => $("#cardov").style.transform = `translate(${cx * 100}%, ${cy * 100}%) scale(${cs})`;  // moved by your drag, scaled from its top centre
+const ovScale = () => ovPlace(cv(CUR, "cx", 0), cv(CUR, "cy", 0), $("#cs").value / 100);  // live while the size slider moves
+new ResizeObserver(() => layCard()).observe(document.querySelector(".stage")); V().addEventListener("loadedmetadata", layCard);
+$("#cardov").addEventListener("mousedown", e => {
+  e.preventDefault(); const lay = $("#cardlay").getBoundingClientRect(), cx0 = cv(CUR, "cx", 0), cy0 = cv(CUR, "cy", 0), x0 = e.clientX, y0 = e.clientY; let cx = cx0, cy = cy0;
+  const mv = ev => { cx = Math.max(-1, Math.min(1, cx0 + (ev.clientX - x0) / lay.width)); cy = Math.max(-1, Math.min(1, cy0 + (ev.clientY - y0) / lay.height)); ovPlace(cx, cy, cv(CUR, "cs", 1)); };
+  const up = async () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); cx = Math.round(cx * 1e4) / 1e4; cy = Math.round(cy * 1e4) / 1e4; if (cx != cx0 || cy != cy0) await decide("meta", {cx, cy}); };
+  document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+});
+// ---- blur squares: hide private details. Shown live over the preview (same strength rule as the export), burned in when you export
+const BL = () => (CUR && dec(CUR).blurs) || [], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const blurSel = () => { if (SELB.clip != CUR) SELB = {clip: CUR, i: 0}; return Math.min(SELB.i, BLW.length - 1); };
+function drawBlur() { BLW = JSON.parse(JSON.stringify(BL())); blurSel(); drawBlurTab(); layBlur(); }
+function layBlur() {
+  const lay = $("#blurlay"), st = document.querySelector(".stage"), v = V(); if (!lay || !st || !D) return;
+  const t = v.currentTime, ok = !!CUR && !$("#C").classList.contains("setup"), on = ok && BLW.some(b => blurVis(b, t));
+  document.body.classList.toggle("blurmode", DTAB == "blur" && ok);  // while the Blur tab is open the squares can be dragged (they sit above the title card)
+  BKEY = BLW.map(b => blurVis(b, t) ? 1 : 0).join("");
+  lay.style.display = on ? "block" : "none"; if (!on) return;
+  const sw = st.clientWidth, sh = st.clientHeight, vw = v.videoWidth || D.p.width, vh = v.videoHeight || D.p.height, k = Math.min(sw / vw, sh / vh), w = vw * k, h = vh * k, bi = blurSel();
+  Object.assign(lay.style, {left: (sw - w) / 2 + "px", top: (sh - h) / 2 + "px", width: w + "px", height: h + "px"});
+  lay.innerHTML = BLW.map((b, i) => { if (!blurVis(b, t)) return ""; const f = `blur(${Math.max(1, b.s / 100 * .04 * h).toFixed(1)}px)`, fe = (b.f || 0) / 100 * Math.min(b.w * w, b.h * h) / 2,
+      g = fe >= 1 ? `linear-gradient(to right,transparent,#000 ${fe}px,#000 calc(100% - ${fe}px),transparent),linear-gradient(to bottom,transparent,#000 ${fe}px,#000 calc(100% - ${fe}px),transparent)` : "", mk = g ? `-webkit-mask-image:${g};mask-image:${g};-webkit-mask-composite:source-in;mask-composite:intersect;` : "";
+    return `<div class="bbox${i == bi ? " sel" : ""}" data-i="${i}" title="Drag to move; drag the corner to resize" style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%"><div class="bf" style="${mk}backdrop-filter:${f};-webkit-backdrop-filter:${f}"></div><span class="bh"></span></div>`; }).join("");
+}
+let BKEY = "";
+const blurVis = (b, t) => b.t0 == null || kept(CUR).some(x => Math.min(x.e, b.t1) - Math.max(x.s, b.t0) > .1 && t >= x.s - .08 && t < x.e + .08);  // a square made on a segment shows over that whole segment (even if trimmed later), plus a small safety margin
+new ResizeObserver(() => layBlur()).observe(document.querySelector(".stage")); V().addEventListener("loadedmetadata", layBlur);
+$("#blurlay").addEventListener("mousedown", e => {
+  const bx = e.target.closest(".bbox"); if (!bx || DTAB != "blur") return;
+  e.preventDefault(); const i = +bx.dataset.i, size = !!e.target.closest(".bh"), r = $("#blurlay").getBoundingClientRect(), b0 = {...BLW[i]}, x0 = e.clientX, y0 = e.clientY; let moved = false;
+  if (SELB.i != i) { SELB = {clip: CUR, i}; drawBlurTab(); layBlur(); }
+  const mv = ev => {
+    moved = true; const dx = (ev.clientX - x0) / r.width, dy = (ev.clientY - y0) / r.height, b = BLW[i];
+    if (size) { b.w = clamp(b0.w + dx, .02, 1 - b0.x); b.h = clamp(b0.h + dy, .02, 1 - b0.y); } else { b.x = clamp(b0.x + dx, 0, 1 - b0.w); b.y = clamp(b0.y + dy, 0, 1 - b0.h); }
+    layBlur(); syncBlurSliders();
+  };
+  const up = async () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); if (moved) await saveBlurs(); };
+  document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+});
+function drawBlurTab() {
+  const el = $("#btab"); if (!el) return; const bi = blurSel(), b = BLW[bi];
+  const sl = (lbl, k, min, max) => `<div class="sl"><label>${lbl}<span id="bv-${k}"></span></label><input type="range" id="bs-${k}" min="${min}" max="${max}" oninput="blurSlide('${k}', this.value)" onchange="saveBlurs()"></div>`;
+  el.innerHTML = `<div class="tsec"><h4>Blur private details</h4>
+    <div class="mu" style="margin-bottom:8px">Add a blur square, drag it over what must not be seen (a name, a key, an email) and drag its corner to resize. It belongs to the segment under the playhead: it only shows and blurs while that segment plays.</div>
+    <div class="row">${tip("Add a blur square in the middle of the picture", "＋ Add blur square", "addBlur()", "go")}</div>
+    ${BLW.length ? `<div class="row">${BLW.map((x, i) => `<button class="${i == bi ? "on" : ""}" onclick="pickBlur(${i})">Blur ${i + 1}${x.t0 != null ? ` · ${mt(x.t0)}` : ""}</button>`).join("")}</div>` : `<div class="mu">No blur squares on this clip yet.</div>`}</div>
+    ${b ? `<div class="tsec"><h4>Blur ${bi + 1}</h4>${sl("Width", "w", 2, 100)}${sl("Height", "h", 2, 100)}${sl("Blur strength", "s", 1, 100)}${sl("Feather (soft edge)", "f", 0, 100)}${sl("Left", "x", 0, 100)}${sl("Top", "y", 0, 100)}
+      <div class="row" style="margin-top:10px">${tip("Remove this blur square", "🗑 Remove", `delBlur(${bi})`, "x")}${tip("Use this square's position, size, blur strength and feather for every blur square of this stream: the existing ones take them now (each keeps its own segment), and new squares start with them. Undo (Ctrl+Z) brings the old settings back.", "Make default for all blurs", `makeBlurDefault(${bi})`, "go")}</div></div>` : ""}`;
+  syncBlurSliders();
+}
+function syncBlurSliders() {
+  const b = BLW[blurSel()]; if (!b) return;
+  for (const k of ["w", "h", "x", "y", "s", "f"]) { const s = $("#bs-" + k), t = $("#bv-" + k); if (!s) continue; const v = k == "s" ? b.s : k == "f" ? (b.f || 0) : Math.round(b[k] * 100); s.value = v; t.textContent = v + (k == "s" || k == "f" ? "" : "%"); }
+}
+function blurSlide(k, val) {  // live while a slider moves; saved on release
+  const b = BLW[blurSel()]; if (!b) return; const v = +val / 100;
+  if (k == "s") b.s = +val; else if (k == "f") b.f = +val; else if (k == "w") b.w = clamp(v, .02, 1 - b.x); else if (k == "h") b.h = clamp(v, .02, 1 - b.y); else if (k == "x") b.x = clamp(v, 0, 1 - b.w); else b.y = clamp(v, 0, 1 - b.h);
+  syncBlurSliders(); layBlur();
+}
+const saveBlurs = () => decide("blurs", {blurs: BLW.map(b => ({...b, x: Math.round(b.x * 1e4) / 1e4, y: Math.round(b.y * 1e4) / 1e4, w: Math.round(b.w * 1e4) / 1e4, h: Math.round(b.h * 1e4) / 1e4}))});
+function addBlur() {  // belongs to the segment under the playhead (else the first kept one), so it only shows and blurs there
+  const t = V().currentTime, k = kept(CUR), sg = k.find(x => t >= x.s && t < x.e) || k[0], b = {...(D.p.blur_default || {x: .3, y: .4, w: .4, h: .1, s: 50, f: 30})};
+  if (sg) { b.t0 = sg.s; b.t1 = sg.e; }
+  BLW.push(b); SELB = {clip: CUR, i: BLW.length - 1}; return saveBlurs();
+}
+function delBlur(i) { BLW.splice(i, 1); SELB = {clip: CUR, i: 0}; return saveBlurs(); }
+async function makeBlurDefault(i) {
+  const n = names().reduce((s, c) => s + (dec(c).blurs || []).length, 0) - 1;
+  if (n > 0 && !confirm(`Use this blur square's position, size, strength and feather for the other ${n} blur square${n == 1 ? "" : "s"} too?\n\nTheir own settings are replaced (each keeps its segment). New squares will start with these settings. Undo (Ctrl+Z) brings it back.`)) return;
+  await decide("blurdefault", {index: i});
+}
+function pickBlur(i) { SELB = {clip: CUR, i}; const b = BLW[i], v = V(); if (b && b.t0 != null && !blurVis(b, v.currentTime)) v.currentTime = b.t0 + .05; drawBlurTab(); layBlur(); }  // jump to the segment it belongs to
+function drawCard() {  // the Title tab (Shorts): what the card says, its icon, and whether and how long it sits on the timeline
+  const el = $("#ttab"); if (!el) return; if (D.p.mode != "vertical") { el.innerHTML = ""; return; }
+  if (DTAB != "title" && !el.innerHTML) { el.innerHTML = ""; return; }
+  if (DTAB != "title") return;
+  const d = dec(CUR), on = d.card !== false;
+  el.innerHTML = `<div class="tsec"><h4>Title card</h4><textarea id="ctitle" rows="2" title="The title on the card. Ctrl+Enter starts a new line. It is also the name of the video file (on one line)." placeholder="Title on the card and the video name" oninput="prevCard()" onkeydown="titleKey(event)" onblur="titleBlur(this)" style="resize:vertical;font-size:14px;line-height:1.35">${esc(rawTitle(CUR))}</textarea>
+    <div class="row" style="margin-top:6px">${tip("Claude reads only this clip and writes one short, eye-catching, simple TikTok-style title into the box above. Takes about 10 to 30 seconds. Undo (Ctrl+Z) brings the old title back.", "✨ Generate a title", "genTitle(this)", "go")}${tip("Same, but written by OpenCode with the Haiku 5.5 model from MixRoute (no VPN needed). Undo (Ctrl+Z) brings the old title back.", "✨ Generate with OpenCode", "genTitle(this, 'opencode')", "go")}${tip("Change only the Short titles from a titles .json file ({\"clip key\": \"new title\"}), for every clip at once. The cuts, icons, blur boxes and everything else stay; no recut.", "New titles file…", "chooseTitlesFile()")}${tip("Copy only this clip's transcript (the kept parts), to paste into ChatGPT", "Copy transcript", "copyClipText(this)")}</div>
+    <div class="mu" style="margin-top:6px">Ctrl+Enter starts a new line, Enter saves. The card is made from your template (<code>title-short-template.html</code>) when you export. The video file is named with the title on one line.</div></div>
+    <div class="tsec"><h4>Icon and layout</h4>${cardTools()}</div>`;
+  loadIconBox(); const im = $("#cardimg"); if (im) im.onload = fitPop;
+}
+document.addEventListener("mousedown", e => { if (CARDOPEN && !e.target.closest(".cardbar")) { CARDOPEN = false; drawCard(); } });
+const iconSel = () => ($("#isel") ? $("#isel").value : dec(CUR).icon || "");
+const cardUrl = (live) => `/api/titlecard?out=${encodeURIComponent(OUT)}&clip=${encodeURIComponent(CUR)}&crop=1&t=${Date.now()}` + (live && $("#isize") ? `&title=${encodeURIComponent($("#ctitle").value)}&icon=${encodeURIComponent(iconSel() || "auto")}&size=${$("#isize").value / 100}&dx=${$("#ix").value / 100}&dy=${$("#iy").value / 100}&isx=${$("#isx").value / 100}&isy=${$("#isy").value / 100}` : "");
+let PREVT; function prevCard() { clearTimeout(PREVT); PREVT = setTimeout(() => { const im = $("#cardimg"); if (im) im.src = cardUrl(true); const ov = $("#cardov"); if (ov && $("#cardimg")) ov.src = cardUrl(true).replace("&crop=1", ""); }, 120); }  // live preview while a slider moves, nothing is saved yet
+async function loadIconBox() {  // which tools speaker names in this clip, and which of them have an icon file
+  const box = $("#iconbox"); if (!box) return; const I = await api(`/api/icons?out=${encodeURIComponent(OUT)}&clip=${encodeURIComponent(CUR)}`), cur = dec(CUR).icon || "", file = f => f.split("\\").pop().replace(/\.[^.]+$/, "");
+  const known = new Set(I.detected.map(d => d.file)), other = cur && cur != "none" && !known.has(cur) ? [`<option value="${esc(cur)}" selected>${esc(file(cur))}</option>`] : [];
+  box.innerHTML = `<div class="row"><span class="mu" style="width:40px">Icon</span><select id="isel" onchange="saveCard()"><option value="" ${cur == "" ? "selected" : ""}>Auto: ${I.auto ? esc(file(I.auto)) : "no tool icon heard"}</option><option value="none" ${cur == "none" ? "selected" : ""}>No icon</option>
+    ${I.detected.map(d => `<option value="${esc(d.file)}" ${cur == d.file ? "selected" : ""}>${esc(d.tool)} (said ${d.count}×)</option>`).join("")}${other.join("")}</select>
+    ${tip("Pick any image file (png, jpg) as the icon", "Other image…", "pickLogo()")}${tip("Look in the Footages folder again, after you added an icon", "Reload icons", "reloadIcons()")}${tip("Open the folder the icons are read from", "Open icons folder", "api('/api/footages',{})")}${tip("Edit what speaker says for each icon (spellings Whisper might use), and the tools to watch for", "Edit names", "api('/api/editaliases',{})")}</div>
+    ${I.folder_ok ? "" : `<div class="fl">The icons folder was not found: ${esc(I.folder)}</div>`}
+    ${I.missing.map(m => `<div class="fl">⚠ “${esc(m.tool)}” is said ${m.count}× but there is no icon for it. Save <b>${esc(m.tool)}.png</b> in the icons folder, then click Reload icons.</div>`).join("")}`;
+}
+async function reloadIcons() { await loadIconBox(); prevCard(); fitPop(); say("Icons reloaded"); }
+function resetIcon() { $("#cs").value = 100; $("#isx").value = 100; $("#isy").value = 100; $("#isize").value = 28; $("#ix").value = 0; $("#iy").value = 0; saveCard(); }
+async function pickLogo() { const f = (await api("/api/pick", {file: true})).folder; if (!f) return; const sel = $("#isel"); sel.insertAdjacentHTML("beforeend", `<option value="${esc(f)}" selected>${esc(f.split("\\").pop())}</option>`); sel.value = f; saveCard(); }
+function titleKey(e) {  // Enter saves; Ctrl+Enter (or Shift+Enter) starts a new line
+  if (e.key != "Enter") return; e.preventDefault(); const t = e.target;
+  if (e.ctrlKey || e.metaKey || e.shiftKey) { document.execCommand("insertText", false, "\n"); prevCard(); } else t.blur();  // insertText counts as typing (undo works)
+}
+function titleBlur(t) { if (t.value.trim() != rawTitle(CUR)) saveCard(); }  // not "change": a line break put in with no typing after it fires no change event
+async function makeCardDefault() {
+  const n = names().length - 1;
+  if (n > 0 && !confirm(`Use this clip's icon and layout settings for the other ${n} clip${n == 1 ? "" : "s"} too?\n\nWhat you set on them one by one is replaced. New clips will start with these settings. Undo (Ctrl+Z) brings it back.`)) return;
+  await decide("carddefault", {});
+}
+async function genTitle(btn, engine = "claude") {
+  const c = CUR, t = btn.textContent, who = engine == "opencode" ? "OpenCode" : "Claude"; btn.disabled = true; btn.textContent = who + " is thinking…";
+  try { const r = await api("/api/gentitle", {clip: c, engine}); if (CUR == c) { await decide("meta", {title: r.title}); say("Title written by " + who + ": “" + r.title + "”"); } }
+  catch (e) { alert("Could not generate a title.\n\n" + e.message.replace(/^ValueError: /, "")); }
+  btn.disabled = false; btn.textContent = t;
+}
+async function copyClipText(btn) {
+  try { const r = await api(`/api/cliptext?out=${encodeURIComponent(OUT)}&clip=${encodeURIComponent(CUR)}`); await navigator.clipboard.writeText(r.text); say("Transcript of this clip copied (" + r.text.split(/\s+/).length + " words)"); }
+  catch (e) { say("Could not copy: " + e.message); }
+}
+async function saveCard() {
+  const b = {title: $("#ctitle").value.replace(/[ \t]*\n[ \t]*/g, "\n")}; if ($("#cardon")) { b.card = $("#cardon").checked; b.cardsec = +$("#cardsec").value || 0; } if ($("#isel")) b.icon = iconSel(); if ($("#cs")) b.cs = $("#cs").value / 100; if ($("#isize")) { b.isize = $("#isize").value / 100; b.isx = $("#isx").value / 100; b.isy = $("#isy").value / 100; b.ix = $("#ix").value / 100; b.iy = $("#iy").value / 100; }
+  await decide("meta", b);
+}
+const inFilmCraft = () => !!(window.ipc && window.ipc.postMessage);  // true only inside FilmCraft's Livestream Clip tab
+async function editInFilmCraft() {
+  try {
+    const r = await (await fetch("/api/editclip?out=" + encodeURIComponent(OUT) + "&clip=" + encodeURIComponent(CUR))).json();
+    if (r.error) return say(r.error);
+    window.ipc.postMessage(JSON.stringify({edit: r})); await markFc(CUR, true); say("Sent to FilmCraft: look for the new sequence in the Edit tab. Export this clip from FilmCraft.");
+  } catch (e) { say("Could not send this clip to FilmCraft: " + e); }
+}
+const clipTools = () => `<div class="row">${tip("Throw away your edits on this clip and find its cut points again from the plan. Undo brings them back.", "↻ Recut from plan", "recutClip()")}${tip("Split this clip in two at the playhead (the playhead must be inside a kept part)", "✂ Split at playhead", "decide('split',{t:Math.round(cur()*100)/100})")}</div>
+  <textarea id="note" rows="2" placeholder="Your note on this clip: why you cut or extended it (saved for learning)" onchange="decide('note',{value:this.value})">${esc(dec(CUR).note || "")}</textarea>`;
+// drag a green edge on the waveform
+function dragEdge(e) {
+  const u = e.target; if (u.tagName != "U") return; e.stopPropagation(); e.preventDefault();
+  const box = $("#strip").getBoundingClientRect(), [a, b] = VIEW || [0, D.p.duration], i = +u.dataset.i, w = u.dataset.w, x = segs(CUR)[i], el = u.parentElement, f = t => (t - a) / (b - a) * 100; let t = w == "ds" ? x.s : x.e;
+  const mv = ev => { t = Math.max(0, Math.min(D.p.duration, a + (ev.clientX - box.left) / box.width * (b - a))); V().currentTime = t;
+    const L = w == "ds" ? t : x.s, R = w == "de" ? t : x.e; el.style.left = f(L) + "%"; el.style.width = (f(R) - f(L)) + "%"; };
+  const up = async () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); DRAGGED = true; setTimeout(() => DRAGGED = false, 50);
+    t = Math.round(t * 100) / 100; try { await decide("set", {seg: i, [w == "ds" ? "s" : "e"]: t}); playRanges(w == "ds" ? [[t, t + 2.5]] : [[t - 2.5, t + .5]]); } catch (er) { draw(); } };
+  document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+}
+// learning: proposals from your decisions; nothing changes until you approve, and every approval can be rolled back
+let LEARN = null;
+async function drawLearn(fresh) {
+  const L = LEARN = await api("/api/learn");
+  const card = (p, i) => `<div style="border:1px solid var(--ln);border-radius:6px;padding:8px;margin:8px 0"><div class="mu">${esc(p.scope)} · ${p.n} decisions in ${p.streams} stream${p.streams == 1 ? "" : "s"} · confidence ${p.confidence}</div>
+    <textarea id="pt${i}" rows="2">${esc(p.text)}</textarea>
+    <div class="mu">${p.examples.map(e => `${esc(e.time.slice(5, 16))} ${esc(e.clip.slice(0, 22))}: ${e.action}${e.reason ? " (" + esc(e.reason) + ")" : ""} ${e.change}`).join("<br>")}</div>
+    ${p.notes.map(n => `<div class="ok">You wrote about “${esc(n.clip.slice(0, 22))}”: ${esc(n.text)}</div>`).join("")}
+    <div class="row">${tip("Add this as a new active preference (you can edit the text first). Claude will follow it from the next selection.", "Approve", `learnAct('${esc(p.id)}',true,${i})`, "go")}${tip("Dismiss it and do not propose it again", "Reject", `learnAct('${esc(p.id)}',false,${i})`, "x")}</div></div>`;
+  $("#setup").innerHTML = `<h2>What the tool learned</h2><div class="mu">From ${L.decisions} logged decisions. Principles (Layer 1) are never changed here; nothing changes until you approve.</div>
+    <div class="row">${tip("Recount your decisions and propose preferences", "Look for patterns", "learnAct()")}</div>
+    ${L.proposals.length ? L.proposals.map(card).join("") : `<div class="mu">No pending proposals. A pattern needs at least 3 similar decisions.</div>`}
+    <h4>Active preferences</h4>${L.preferences.filter(p => p.status == "active").map(p => `<div><b>${esc(p.id)}</b> <span class="k">${esc(p.scope)}</span> ${esc(p.text)}</div>`).join("")}
+    <h4>Versions (restore a previous state of the preferences)</h4>${L.versions.slice().reverse().map(v => `<div class="row"><span>${esc(v.v)} · ${esc(v.time.slice(0, 16))} · ${esc(v.label)}</span>${tip("Restore the preferences as they were in this version (the current state is kept as a new version first)", "Restore", `learnAct('',null,0,'${v.v}')`)}</div>`).join("") || `<span class="mu">No changes yet.</span>`}`;
+}
+async function learnAct(id, approve, i, v) {
+  if (v) { if (!confirm("Restore " + v + "?")) return; await api("/api/rollback", {v}); say("Restored " + v); }
+  else if (id) { await api("/api/proposal", {id, approve, text: approve ? $("#pt" + i).value : null}); say(approve ? "Approved: added to your preferences" : "Rejected"); }
+  else { await api("/api/learn", {}); say("Patterns updated"); }
+  drawLearn();
+}
+// export screen: quiet / GPU / start now or at a time, runs in the background
+const getDest = () => { try { return localStorage.getItem("clipDest|" + OUT) || ""; } catch (e) { return ""; } };
+function setDest(f) { try { localStorage.setItem("clipDest|" + OUT, f); } catch (e) {} drawExport(); }
+const showDest = () => api("/api/opendest", {path: getDest() || D.default_dest}).catch(e => say(e.message));
+async function pickDest() { const f = (await api("/api/pick", {start: getDest() || D.default_dest})).folder; if (f) setDest(f); }
+let XINFO = null;
+function drawExport() {
+  const dest = getDest() || D.default_dest, srcDir = D.p.source.replace(/[\\/][^\\/]*$/, "").toLowerCase(), inside = dest.toLowerCase().replace(/\//g, "\\").startsWith(srcDir), c = names().filter(inc), o = JSON.parse(localStorage.getItem("clipExport2") || '{"quiet":false,"gpu":true,"at":"","fast":false}');
+  $("#setup").innerHTML = `<h2>Export ${c.length} clip${c.length == 1 ? "" : "s"}</h2><div class="mu">${c.map(x => esc(nm(x))).join(" · ") || "No clips ticked."}</div>
+    <div id="fastbox" class="mu" style="margin:10px 0">checking which clips can be copied without re-encoding…</div>
+    <label><input type="checkbox" id="ex_quiet" ${o.quiet ? "checked" : ""}> Quiet mode: slower, 2 CPU threads at low priority, so the fans stay calm while you keep editing (applies to re-encoded clips)</label>
+    <label><input type="checkbox" id="ex_gpu" checked disabled> GPU encoding (NVIDIA NVENC)</label>
+    <div style="border:2px solid ${inside ? "var(--bad)" : "var(--ac)"};border-radius:10px;padding:12px 14px;margin:14px 0">
+      <div><b>The exported videos will be saved here:</b></div>
+      <div style="font-size:15px;margin:8px 0;word-break:break-all"><code>${esc(dest)}</code></div>
+      ${inside ? '<div class="bad" style="margin-bottom:6px">⚠ This is inside the original livestream folder, which is easy to miss when you upload. Press the button below and choose the Youtube Clips folder.</div>' : ""}
+      <div class="row">${tip("Choose another folder for the exported videos, SRT files and Premiere XML", "📁 Change output folder…", "pickDest()", "go")}${getDest() ? tip("Go back to the standard folder: Youtube Clips, named by date", "Use the standard folder", "setDest('')") : ""}${tip("Open this folder in Windows", "Open it", "showDest()")}</div>
+      <div class="mu">Videos (and SRT files) go in that folder, title cards in <b>Title cards</b>, Premiere XML in <b>XML</b>.</div>
+    </div>
+    <label>Start at (leave empty to start now): <input type="time" id="ex_at" value="${o.at}"></label>
+    <div class="row">${tip("Start the export (clips that did not change are skipped)", "Start export", "startExport()", c.length ? "go" : "")}${tip("Stop the export now, or cancel one that is waiting for its start time. A half-written video is deleted.", "Cancel export", "cancelExport()", "x")}</div><div id="exstatus" class="mu"></div>`;
+  loadFast(c); pollExport(true);
+}
+async function loadFast(c) {  // which ticked clips are one piece (no cut, no join) and can be copied as they are
+  const o = JSON.parse(localStorage.getItem("clipExport2") || "{}"); XINFO = await api("/api/exportinfo?out=" + encodeURIComponent(OUT)); const f = XINFO.filter(x => x.fast), box = $("#fastbox"); if (!box) return;
+  const late = f.length ? Math.max(...f.map(x => x.early)) : 0;
+  box.innerHTML = f.length ? `<b>${f.length} of ${XINFO.length}</b> clips are one piece from start to end, so they can be exported fast, without re-encoding: <span style="color:var(--tx)">${f.map(x => esc(x.title) + (x.early > .05 ? ` <span class="fl">(starts ${x.early.toFixed(1)} s early)</span>` : "")).join(" · ")}</span>
+    <div style="margin:6px 0"><label><input type="radio" name="ex_fast" value="0" ${o.fast ? "" : "checked"}> <b>Slow (re-encode)</b>: exact cut points, takes a while</label>
+    <label><input type="radio" name="ex_fast" value="1" ${o.fast ? "checked" : ""}> <b>Fast (no re-encode)</b>: seconds per clip, original quality, but a copy can only start on a keyframe, so each starts up to ${late.toFixed(1)} s earlier than set (the ends are exact)</label></div>
+    <div>The other ${XINFO.length - f.length} clip${XINFO.length - f.length == 1 ? "" : "s"} (with cuts or joins${XINFO.some(x => x.burn) ? ", a title burned in" : ""}${XINFO.some(x => x.vol) ? ", a changed volume" : ""}${XINFO.some(x => x.blur) ? ", a blur box" : ""}) are always re-encoded.</div>` : `None of the ticked clips can be copied without re-encoding (a clip needs to be one piece, with no cut in the middle and nothing joined). All are re-encoded.`;
+}
+async function startExport() { askNotify();
+  const f = document.querySelector('input[name="ex_fast"]:checked'), o = {quiet: $("#ex_quiet").checked, gpu: $("#ex_gpu").checked, at: $("#ex_at").value, fast: !!(f && f.value == "1")};
+  try { localStorage.setItem("clipExport2", JSON.stringify(o)); } catch (e) {}
+  const copy = o.fast && XINFO ? XINFO.filter(x => x.fast).map(x => x.clip) : [];
+  await api("/api/export", {clips: names().filter(inc), quiet: o.quiet, nvenc: o.gpu, at: o.at || null, dest: getDest() || null, copy}); say(o.at ? "Export scheduled for " + o.at : "Export started in the background."); pollExport();
+}
+async function cancelExport() { await api("/api/exportcancel", {}); say("Export cancelled"); pollExport(true); }
+function goReview() { HIST = false; PLANV = false; PANEL = null; SUMMARY = false; draw(); }
+const progBar = s => s.state == "running" ? `<div class="prog"><i style="width:${Math.round(((s.done + s.pct) / Math.max(1, s.total)) * 100)}%"></i></div>` : "";
+const progText = s => s.state == "cancelled" ? "Export cancelled" : s.state == "running" ? `Exporting ${Math.min(s.total, s.done + 1)} of ${s.total}${s.current ? ": " + esc(s.current) + " " + Math.round(s.pct * 100) + "%" : ""}` : s.state == "scheduled" ? `Export scheduled for ${s.at}` : "";
+const exSeen = () => { try { return localStorage.getItem("clipExSeen|" + OUT) == String(EXP.id); } catch (e) { return false; } };
+function dismissEx() { try { localStorage.setItem("clipExSeen|" + OUT, String(EXP.id)); } catch (e) {} const m = $("#exmini"); if (m) m.outerHTML = miniProg(); }
+function miniProg() { if (EXP.state == "done" && EXP.id && !exSeen()) return `<div id="exmini"><span class="ok">✓ Export finished</span> · saved in <code>${esc(EXP.dest.split("\\").pop())}</code><div class="row">${tip("Open the folder with the exported videos", "Show folder", `api('/api/open',{path:'${esc(EXP.dest).replace(/\\/g, "\\\\")}'})`)}${tip("Hide this", "Dismiss", "dismissEx()")}</div></div>`;
+  if (EXP.state == "failed" && EXP.id && !exSeen()) return `<div id="exmini"><span class="bad">⚠ Export failed</span><div class="row">${tip("See the log", "Open export screen", "openView('export')")}${tip("Hide this", "Dismiss", "dismissEx()")}</div></div>`;
+  return EXP.state == "running" || EXP.state == "scheduled" ? `<div id="exmini"><div onclick="openView('export')" style="cursor:pointer">${progText(EXP)}${progBar(EXP)}</div><button class="x" title="Stop this export; a half-written video is deleted" onclick="cancelExport()" style="padding:0 6px;font-size:11px">Cancel export</button></div>` : `<div id="exmini"></div>`; }
+async function pollExport(once) {
+  const s = await api("/api/exportstatus?out=" + encodeURIComponent(OUT)), el = $("#exstatus"), was = EXP.state; EXP = s;
+  const txt = {none: "", scheduled: `Waiting to start at ${s.at}.`, running: "Exporting in the background…", done: "Export finished.", failed: "Export failed.", cancelled: "Export cancelled. Clips already finished are kept."}[s.state];
+  const mini = $("#exmini"); if (mini) mini.outerHTML = miniProg();
+  if (el) el.innerHTML = esc(s.state == "running" ? progText(s) : txt) + progBar(s) + (s.log ? `<pre style="white-space:pre-wrap">${esc(s.log)}</pre>` : "");
+  if (was && was != s.state && s.state == "failed") notify("exf" + Date.now(), "Export failed", "Open the export screen for the log.", true);
+  if (was && was != s.state && s.state == "done") { notify("exd" + Date.now(), "Export finished", `${s.total} clip(s) saved in ${s.dest}`); load(await api("/api/project?out=" + encodeURIComponent(OUT))); say("Export finished (see Export history)."); }
+  if (!once && ["running", "scheduled"].includes(s.state)) setTimeout(() => pollExport(), 3000);
+}
+// help
+const HELP = `<h2 style="margin:0">How to use this tool</h2>
+<h3>The flow</h3><ol><li><b>＋ New project</b>: choose the livestream folder (needs the video and its .srt).</li>
+<li>In Claude Code, run the <i>cut-livestream-reviewstream</i> skill in that folder. It writes <code>plan.json</code> (the clips it picked). The screen tells you when it appears, or if it looks broken.</li>
+<li><b>Cut the clips</b>: finds the exact cut points for every clip in the plan (a few minutes). No video files are made yet. Then the review opens by itself.</li>
+<li><b>Review</b> each clip, approve or reject it. <b>Plan</b> shows what Claude picked and why.</li>
+<li><b>Export</b> (tab, or the button at the bottom left): clips that are one piece can be exported <b>fast without re-encoding</b> (they may start a little early, on a keyframe); the rest are re-encoded. Choose quiet mode, GPU, a folder and a start time. A bar shows progress and <b>Cancel export</b> stops it. Videos go in your folder, title cards in <b>Title cards</b>, Premiere XML in <b>XML</b>. Finished files and their state are under <b>History</b>.</li></ol>
+<h3>Editing a clip</h3><ul><li><b>Play selected parts</b> skips every cut, as the export will sound. <kbd>Space</kbd> play/pause, <kbd>←</kbd><kbd>→</kbd> one frame (Shift: one second).</li>
+<li>Pause where a part should start or end, then <b>Set start</b> / <b>Set end</b>. Or drag the white edges on the waveform. <b>Adjust ▾</b> has small nudges, snap to pause or word, cut out a part, reorder, remove.</li>
+<li><b>Edit by text</b> (right side): drag over words. <kbd>Delete</kbd> cuts them, <kbd>Enter</kbd> puts struck-through words back. Needs the word transcript (builds after Prepare; <b>Fillers → Rebuild transcript</b> if missing).</li>
+<li><b>Fillers</b>: ums, repeats and long pauses. <b>Find</b>: search the whole transcript. <b>Notes, why, combine / split</b>: under the player.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> or <b>↶</b> undoes anything, <kbd>Ctrl</kbd>+<kbd>Y</kbd> or <b>↷</b> redoes it. <b>Keys</b>: set your own shortcuts. <kbd>Esc</kbd> returns to the review screen.</li></ul>
+<h3>Learning</h3><ul><li>Everything you do is logged. <b>Learn</b> proposes preference changes from it; nothing changes until you approve, and you can restore an older version.</li></ul>
+<h3>Good to know</h3><ul><li>Exports are always cut from your original file, never the proxy.</li><li>Everything is saved the moment you do it.</li><li>◐ switches dark and light.</li></ul>
+<div class="row"><span class="sp"></span><button class="go" onclick="toggleHelp()">Got it</button></div>`;
+const HELP_PLAN = `<h2 style="margin:0">Step 2: let Claude choose the clips</h2>
+<h3>What this is</h3><p>The tool has already cut your transcript into a short brief (<code>for_claude.md</code>) that holds your rules. Claude reads it and decides which parts of the stream become clips, then saves them as <code>plan.json</code>. The tool never talks to Claude by itself; you start it here, so it only uses your Claude Code usage when you click.</p>
+<h3>The easy way</h3><ol><li>Click <b>Start planning in Claude Code</b>. A new window opens in the livestream folder. It checks that Hiddify is running, sets the proxy, then starts Claude Code with the instruction already typed. If it says Hiddify is not running, connect Hiddify and click the button again.</li>
+<li>If it asks to trust the folder, choose yes. If the instruction is typed but nothing runs, press <kbd>Enter</kbd>.</li>
+<li>Wait. Claude reads the brief and writes <code>plan.json</code>. It prints a short summary when it is done.</li>
+<li>Leave this page open. It notices the plan by itself (beep, notice, title mark) and shows a <b>Cut the clips</b> button.</li></ol>
+<h3>If another AI already chose the clips</h3><ol><li>Click <b>Replan from a timestamp file…</b> and choose the file the other AI gave you (where to cut and what to keep).</li><li>Claude Code opens with the instruction typed. It treats that file as a first plan and acts as the director: it reads the original .srt, keeps the picks that are good, changes or replaces the weak ones, and writes <code>plan.json</code>. What it kept and what it changed is listed under "needs your call".</li></ol>
+<h3>Doing it by hand</h3><ol><li>Click <b>Open PowerShell here</b>. A PowerShell window opens in the livestream folder. First it checks that Hiddify is running and sets the proxy for you.</li>
+<li>Type <code>claude</code> and press <kbd>Enter</kbd>.</li>
+<li>Back here, click <b>Copy instruction</b>. In PowerShell, right-click to paste, then press <kbd>Enter</kbd>.</li></ol>
+<h3>Then</h3><ul><li><b>See the plan</b> (below) shows what Claude picked and why, before anything is cut.</li><li><b>Cut the clips</b> finds the exact cut points from the audio. It takes a few minutes; the review opens by itself.</li></ul>
+<h3>If something goes wrong</h3><ul><li>No plan after 15 minutes: Claude Code may have run out of usage or lost its connection. This page warns you. Open the Claude window to check, then run it again; a new plan replaces the old one.</li>
+<li>A warning that plan.json is unreadable or empty means Claude stopped while writing it. Run it again.</li></ul>
+<div class="row"><span class="sp"></span><button class="go" onclick="toggleHelp()">Got it</button></div>`;
+function toggleHelp(w) { const h = $("#help"); if (h.style.display == "grid") h.style.display = "none"; else { $("#helpcard").innerHTML = w == "plan" ? HELP_PLAN : HELP; h.style.display = "grid"; } }
+// hover help shows the keyboard shortcut of a button: the one you set under Keys, and the built-in one
+const KEYMAP = [[/playSel\(\)/, "playsel"], [/playWhole\(\)/, "playwhole"], [/^undo\(\)/, "undo"], [/^redo\(\)/, "redo"], [/decide\('approve'/, "approve"], [/decide\('reject'/, "reject"], [/setT\(\d+,'s'\)/, "setstart"],
+  [/setT\(\d+,'e'\)/, "setend"], [/mark\('cut'/, "markcut"], [/mark\('add'/, "markadd"], [/snapWord\(\d+,'ds'\)/, "snapstart"], [/snapWord\(\d+,'de'\)/, "snapend"], [/decide\('remove'/, "removeseg"],
+  [/zoomTo\('head'\)/, "zhead"], [/zoomTo\('clip'\)/, "zclip"], [/zoomTo\('all'\)/, "zall"], [/cutSel\(\)/, "cutsel"], [/keepSel\(\)/, "keepsel"], [/V\(\)\.pause\(\);PLAY=null/, "playpause"],
+  [/^stepClip\(-1\)/, "prev"], [/^stepClip\(1\)/, "next"], [/^goReview\(\)/, "esc"], [/^toggleHelp\(\)/, "help"]];
+const BUILTIN = {playpause: "Space", undo: "Ctrl+Z", redo: "Ctrl+Y", cutsel: "Delete", keepsel: "Enter", esc: "Esc", help: "?"};
+function keyHints() {
+  document.querySelectorAll("button[onclick][title]").forEach(b => {
+    const js = b.getAttribute("onclick"), m = KEYMAP.find(([rx]) => rx.test(js)); if (!m) return;
+    if (b.dataset.t0 === undefined) b.dataset.t0 = b.title;
+    const keys = [KEYS[m[1]], BUILTIN[m[1]]].filter(Boolean);
+    b.title = b.dataset.t0 + "  ·  Shortcut: " + (keys.join(" or ") || "none yet (set one under Keys)");
+  });
+}
+let KH; new MutationObserver(() => { clearTimeout(KH); KH = setTimeout(keyHints, 30); }).observe(document.body, {childList: true, subtree: true}); keyHints();
+init();
+</script></body></html>

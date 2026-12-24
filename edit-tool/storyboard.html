@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard · PT Auto Edit</title><script>try {
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (["light","dark"].includes(theme)) localStorage.setItem("clipTheme",theme);
+  document.documentElement.dataset.theme = localStorage.getItem("clipTheme") || "dark";
+} catch {}</script><link rel="stylesheet" href="style.css"><script defer src="/pt-help.js"></script><link rel="stylesheet" href="/api/ed/ai-broll.css"><script src="/api/ed/ai-broll.js"></script><script defer src="/popup-size.js"></script></head><body data-ai-host="edit">
+<header><button id="back" type="button">← Edit Tool</button><button hidden data-pt-open="batch">Batch Tool</button><strong>Storyboard</strong><span id="source"></span><button id="openKeys" type="button">API settings</button></header>
+<main><nav id="steps" aria-label="Storyboard steps"><button data-step="1">1 <span>Script</span></button><button data-step="2">2 <span>Narration</span></button><button data-step="3">3 <span>Storyboard</span></button><button data-step="4">4 <span>Create video</span></button></nav>
+<p id="status" role="status" aria-live="polite"></p>
+<section data-panel="1"><h1>Start with your script</h1><p class="hint">Paste what the narrator should say. You can edit it here or ask your planner to polish it.</p>
+<label>Script<textarea id="brief" rows="7" placeholder="Paste or write your narration…"></textarea></label>
+<div class="row"><button class="primary" id="toAudio">Continue to narration →</button><button id="polish">Polish script</button><button id="scriptPrompt" hidden>Download script prompt</button></div>
+<details><summary>Planner and project settings</summary><div class="modes" aria-label="Planning mode"><button data-mode="codex">Codex</button><button data-mode="agent">AI Agent API</button><button data-mode="manual">No API</button></div>
+<div class="row"><button onclick="AIStudio.instructions('storyboard')">Scene instructions</button><button onclick="AIStudio.instructions('polish')">Voiceover instructions</button><button onclick="AIStudio.instructions('image')">Image instructions</button></div>
+<p id="modeInfo" class="hint"></p><button type="button" data-settings="agent">Set up AI Agent API</button>
+<label class="inline"><input id="presenterAllowed" type="checkbox">Allow an on-camera presenter for this project</label><label>Reuse collection<input id="scope" value="Personal" maxlength="100"></label><p class="hint">Use the same collection name to reuse footage and approved choices across projects.</p><button id="saveBrief" hidden>Save script</button></details></section>
+<section data-panel="2" hidden><h1>Create your narration</h1><p class="hint">Generate a voiceover or import a recording, then listen before planning scenes.</p>
+<div id="start"><div id="voice"><label>ElevenLabs voice ID<input id="voiceId" placeholder="Paste the ID of a voice you can use"></label>
+<button id="speak" class="primary">Generate narration</button><button type="button" data-settings="elevenlabs">Voice setup help</button></div>
+<div class="row"><button id="audio">Import audio</button><button id="video">Use existing video</button></div>
+<details><summary>Canvas settings</summary><label>Video format<select id="aspect"><option value="landscape">Landscape · 16:9</option><option value="portrait">Portrait · 9:16</option></select></label></details></div>
+<div id="listen" hidden><label>Listen to narration<audio id="narrationPlayer" controls preload="metadata"></audio></label>
+<button class="primary" id="toScenes">Continue to storyboard →</button>
+<details><summary>Narration and transcript settings</summary><span id="timed"></span><div class="row"><button id="replaceAudio">Start a new version with different narration</button><button id="transcribe">Transcribe locally</button><button id="srt">Import SRT</button><input hidden id="srtFile" type="file" accept=".srt"></div></details></div></section>
+<section data-panel="3" hidden><h1>Plan your scenes</h1><p class="hint"><span id="presentationInfo">The narrator stays off camera. The planner pairs each line with a screen recording, B-roll or graphic.</span> Review the scenes from left to right and approve the ones you want to use.</p>
+<div class="row"><button id="draft" class="primary">Generate storyboard</button><button id="terminal">Use my Codex terminal</button><button id="packet">Download review packet</button><button id="import">Import storyboard JSON</button><input type="file" accept=".json" hidden id="jsonFile"></div>
+<p id="timingNotice" role="status" hidden></p><p id="manualHelp" class="hint" hidden>Unzip the review packet and upload its files to your chat. Review the proposed scenes, then import the returned JSON here.</p>
+<details id="assetsPanel" open><summary>Footage and graphics the AI can use <small id="counts"></small></summary><p class="hint">Add your product recordings, photos and motion graphics here. The planner can match them to your narration and reuse them on future videos in this collection.</p><div class="row"><button id="footage">Add footage</button><button id="still">Add image</button><button id="folder">Add folder</button><button id="newGraphic">Create motion graphic</button></div><div id="assets"></div><div id="templates"></div>
+
+<details id="sources" open><summary>Find or generate footage</summary><p id="manualStock" hidden><a href="https://coverr.co" target="_blank" rel="noreferrer">Browse Coverr</a>, then use <strong>Add footage</strong> to import your downloaded B-roll.</p><div id="onlineSources"><div id="stockTarget" class="row" hidden><span></span><button id="libraryOnly">Add to library only</button></div><label>Shot description or search<textarea id="query" rows="2"></textarea></label><div class="row"><label>B-roll provider<select id="stockProvider"><option value="coverr">Coverr</option><option value="pexels">Pexels</option></select></label><button id="stock">Search Coverr</button><button type="button" id="stockSetup">Provider setup</button><a id="stockSite" href="https://coverr.co" target="_blank" rel="noreferrer">Footage by Coverr</a></div><div id="results"></div><div class="row"><label>Image model<input id="imageModel" value="gpt-image-1"></label><button id="generate">Generate image with AI Agent API</button></div><div class="row"><label>Source video URL<input id="link" placeholder="YouTube or Vimeo link you may reuse"></label><button id="downloadLink">Import link</button></div></div></details></details>
+<div id="reviewBar" class="heading" hidden><strong id="approval"></strong><label class="inline"><input type="checkbox" id="attention"> Needs attention</label></div>
+<div id="scenes" aria-label="Scene review"></div>
+<div class="row"><button class="primary" id="toCreate">Continue to create video →</button><button id="preview">Play rough cut</button></div>
+<details><summary>Planner and storyboard options</summary><label>Planner<select id="sceneMode"><option value="codex">Codex</option><option value="agent">AI Agent API</option><option value="manual">No API</option></select></label><button id="reuse">Start from saved choices</button><button id="save">Save scene choices</button></details></section>
+<section data-panel="4" hidden><h1>Create your video</h1><div class="stylebox"><strong>Choose style</strong><p class="hint">Your project’s current look will be used. More styles are coming later.</p></div>
+<p id="exportSummary"></p><button class="create" id="build">Start create the Video</button>
+<p id="exportStatus" role="status"></p><button id="openExport" hidden>Show exported video</button>
+<details><summary>Timeline and plan</summary><button id="openTimeline">Open Edit Tool</button> <a id="final" hidden download="plan.json">Download plan.json</a></details></section></main>
+<dialog id="keysDialog" aria-labelledby="keysTitle"><form id="keyForm">
+<div class="heading"><h2 id="keysTitle">API settings</h2><button id="closeKeys" type="button">Close</button></div>
+<label>Provider<select id="keyProvider"><option value="coverr">Coverr</option><option value="pexels">Pexels</option><option value="agent">AI Agent API</option><option value="codex">Codex CLI</option><option value="elevenlabs">ElevenLabs</option></select></label>
+<div id="agentFields" hidden><label>Base URL<input id="agentBase" type="url" placeholder="https://api.openai.com/v1" autocomplete="off"></label>
+<button id="loadModels" type="button">Load models</button>
+<label id="modelListLabel" hidden>Available models<select id="availableModels" size="5"></select></label>
+<label>Model to use<input id="model" placeholder="Select a model above or type its exact name" autocomplete="off"></label><details><summary>API format</summary><select id="protocol" aria-label="API format"><option value="openai">OpenAI-compatible chat</option><option value="responses">OpenAI Responses</option><option value="anthropic">Anthropic Messages</option></select><label class="inline"><input id="sendImages" type="checkbox" checked>Send footage previews to the model</label><p class="hint">Turn off for text-only models. The planner will use your shot notes and transcript.</p></details></div>
+<details id="setupHelp"><summary>Show how to do it</summary><p id="providerHelp"></p></details>
+<p id="keySource" class="hint" role="status"></p>
+<label id="keyLabel">API key<input id="keyValue" type="password" maxlength="4096" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button id="keySave" class="primary" type="submit">Save settings</button><button type="button" class="primary" id="checkLocal" hidden>Check local setup</button><button type="button" id="testKey">Test connection</button><button type="button" id="forgetKey">Remove saved key</button><a id="coverrSignup" href="https://coverr.co/developers" target="_blank" rel="noreferrer">Get a Coverr key</a></div>
+<p id="keyHint" class="hint"></p><p id="keyError" role="alert"></p></form></dialog>
+<dialog id="terminalDialog"><h2>Use your running Codex</h2><p>Copy this request into the Codex chat that works on your laptop. When it saves the draft, load it here to review the scenes.</p>
+<label>Request for Codex<textarea id="terminalPrompt" rows="5" readonly></textarea></label><div class="row"><button id="copyTerminal">Copy request</button><button class="primary" id="loadTerminal">Load finished draft</button><button id="closeTerminal">Close</button></div><p id="terminalStatus" role="status"></p></dialog>
+<dialog id="player"><button id="closePlayer">Close</button><video controls id="rough"></video></dialog>
+<dialog id="graphicDialog"><form method="dialog"><h2>Create reusable motion graphic</h2><label>Template name<input id="gname" required maxlength="70"></label><label>Text placements, one per line<textarea id="glabels" rows="4" required></textarea></label><label>Entrance<select id="ganim"><option value="rise-blur">Rise and blur</option><option value="pop">Pop</option><option value="slide">Slide</option><option value="fade">Fade</option></select></label><div class="row"><button type="button" id="cancelGraphic">Cancel</button><button class="primary">Save to My Templates</button></div></form></dialog>
+<script src="app.js"></script></body></html>

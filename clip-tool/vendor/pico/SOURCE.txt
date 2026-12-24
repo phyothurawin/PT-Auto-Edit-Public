@@ -1,0 +1,2 @@
+The facefinder classifier is from nenadmarkus/pico, bench/cascades/facefinder.
+https://github.com/nenadmarkus/pico/tree/6ed0feb156a66965b0383fa0e1f5cf2573239567

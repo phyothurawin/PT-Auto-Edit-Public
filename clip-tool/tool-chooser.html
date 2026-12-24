@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT Auto Edit</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("clipTheme") || "dark"; } catch {}</script>
+<style>
+:root{color-scheme:dark;--bg:#151517;--panel:#212123;--line:#38393e;--text:#f5f5f7;--muted:#a1a1aa;--clip:#b8f24a;--edit:#75a6ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f3f4;--panel:#fff;--line:#d9dadc;--text:#1f2023;--muted:#5f626b;--clip:#49720a;--edit:#2864be}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px "Segoe UI",sans-serif}
+main{width:min(920px,100%);padding:32px}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.04em;margin:0}p{color:var(--muted);margin:6px 0 26px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{--accent:var(--clip);font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left;padding:22px;cursor:pointer}
+button[data-pt-open=auto]{--accent:#89c7ab}button[data-pt-open=edit]{--accent:var(--edit)}button:hover,button:focus-visible{border-color:var(--accent);outline:1px solid var(--accent)}
+button:disabled{cursor:progress}svg{width:27px;height:27px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+strong{display:block;font-size:19px;margin:18px 0 5px}small{color:var(--muted);font-size:14px}#pt-status{min-height:22px;margin:12px 0 0}
+@media(max-width:630px){.tools{grid-template-columns:1fr}strong{margin-top:8px}}
+
+body{background:radial-gradient(ellipse at 17% 22%,color-mix(in srgb,var(--clip) 7%,transparent),transparent 50%),var(--bg)}
+main{width:min(1020px,100%)}h1{font-weight:650;letter-spacing:-.055em}main>p{margin-bottom:22px}
+.tools{gap:16px}.tools button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:18px;min-height:182px;transition:transform .16s,border-color .16s}
+.tools button:hover{transform:translateY(-3px)}.tools button:focus-visible{outline-offset:4px}
+.tools button:after{content:"↗";position:absolute;right:17px;bottom:18px;color:var(--accent)}.tools small{padding-right:17px;line-height:1.45}
+.tools button svg{display:block;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 14%,var(--bg)),var(--bg));width:100%;height:106px;padding:8px 10px;border-radius:8px;color:var(--accent);stroke-width:1.4}
+@media(max-width:630px){main{padding:22px}.tools button{min-height:0}.tools button svg{height:78px}strong{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.tools button{transition:none}.tools button:hover{transform:none}}
+.home-head{display:flex;align-items:center;justify-content:space-between}.home-head button{padding:7px 12px;border-radius:7px;font-size:14px}</style><script defer src="/pt-help.js"></script><script defer src="/popup-size.js"></script></head><body><main><header class="home-head"><h1>PT Auto Edit</h1><nav aria-label="Utilities"><button type="button" hidden data-pt-open="sync" title="Check freezes and repair audio in the background">Sync Repair ↗</button> <button type="button" hidden data-pt-settings title="Open application settings">Settings</button></nav></header><p>Choose your workspace.</p>
+<div class="tools">
+<button type="button" data-pt-open="clip"><svg aria-hidden="true" viewBox="0 0 176 84"><rect x="16" y="8" width="135" height="68" rx="6" fill="var(--panel)"/><path d="M26 56h115" opacity=".35"/><g fill="currentColor" stroke="none"><rect x="26" y="61" width="28" height="7" rx="2"/><rect x="58" y="61" width="45" height="7" rx="2" opacity=".65"/><rect x="106" y="61" width="35" height="7" rx="2" opacity=".4"/></g><path d="m30 45 20-17 19 10 13-10 29 17" opacity=".5"/><rect x="117" y="19" width="42" height="27" rx="5" fill="var(--panel)"/><circle cx="138" cy="28" r="4"/><path d="M130 39q8-12 16 0M81 55l4 5 4-5zM85 59v13"/></svg><strong>Clip Tool</strong><small>Find and review cuts in a livestream.</small></button>
+<button type="button" data-pt-open="edit"><svg aria-hidden="true" viewBox="0 0 176 84"><rect x="17" y="8" width="142" height="68" rx="6" fill="var(--panel)"/><g stroke-dasharray="3 4" opacity=".32"><path d="M32 25h111M32 43h111M32 61h111"/></g><path d="M35 59C81 59 68 24 112 24"/><path d="m31 59 4-4 4 4-4 4zM107 24l5-5 5 5-5 5z" fill="currentColor"/><rect x="113" y="38" width="31" height="22" rx="4" opacity=".6"/><path d="M120 46h17m-13 6h10" opacity=".7"/></svg><strong>Edit Tool</strong><small>Edit a timeline and create motion graphics.</small></button>
+<button type="button" data-pt-open="auto"><svg aria-hidden="true" viewBox="0 0 176 84"><path d="M18 59h139M51 59h27m27 0h16" stroke-dasharray="3 3" opacity=".5"/><g fill="var(--panel)"><rect x="10" y="13" width="46" height="39" rx="5"/><rect x="64" y="13" width="46" height="39" rx="5"/><rect x="118" y="13" width="46" height="39" rx="5"/></g><path d="m16 43 12-15 9 8 7-4 6 11zm55-4 8-7 9 5 13-12M126 42l12-9 7 4 11-10" opacity=".75"/><circle cx="41" cy="24" r="3"/><path d="M28 67h16m38 0h16m38 0h16" stroke-width="3" opacity=".55"/></svg><strong>Auto Edit</strong><small>Turn a talking-head recording into an editable Short.</small></button>
+<button type="button" data-pt-open="batch"><svg aria-hidden="true" viewBox="0 0 176 84"><g fill="var(--panel)"><rect x="36" y="12" width="80" height="46" rx="5"/><rect x="47" y="21" width="80" height="46" rx="5"/><rect x="58" y="30" width="80" height="46" rx="5"/></g><path d="m92 43 15 10-15 10z"/></svg><strong>Batch Edit</strong><small>Style finished videos and review them together.</small></button>
+</div><p role="status" id="pt-status"></p></main></body></html>

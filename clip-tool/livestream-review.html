@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/stock-broll.js" defer></script><link rel="stylesheet" href="/stock-broll.css"><title>Livestream Review · Clip Tool</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111416;
+      --panel: #1a1e21;
+      --line: #343b40;
+      --muted: #abb5b8;
+      --ink: #f1f4f1;
+      --mint: #b9e8cc;
+      --amber: #efc887
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, sans-serif
+    }
+
+    header,
+    main {
+      max-width: 1020px;
+      margin: auto;
+      padding: 22px 32px
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    a {
+      color: var(--mint)
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: -.045em;
+      line-height: 1.06;
+      margin: 20px 0 12px
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0 0 10px
+    }
+
+    p {
+      margin: 6px 0 14px;
+      color: var(--muted)
+    }
+
+    button,
+    .button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #282e31;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 7px 12px
+    }
+
+    button,
+    .button,
+    summary {
+      cursor: pointer
+    }
+
+    button:hover,
+    .button:hover {
+      border-color: var(--mint)
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait
+    }
+
+    .primary {
+      background: var(--mint);
+      color: #17251b;
+      border-color: var(--mint);
+      font-weight: 650
+    }
+
+    .button {
+      text-decoration: none;
+      display: inline-block
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px
+    }
+
+    .panel,
+    details.settings {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0
+    }
+
+    .section {
+      margin-top: 30px
+    }
+
+    .item {
+      border-top: 1px solid var(--line);
+      padding: 14px 0
+    }
+
+    .item:last-child {
+      padding-bottom: 0
+    }
+
+    .muted,
+    small {
+      color: var(--muted)
+    }
+
+    .warn {
+      color: var(--amber)
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      margin: 12px 0
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 26px
+    }
+
+    summary {
+      font-weight: 620
+    }
+
+    .row input[type=text] {
+      flex: 1;
+      min-width: 120px
+    }
+
+    .livebar {
+      appearance: none;
+      border: 0;
+      height: 3px;
+      width: 100%;
+      margin: 10px 0;
+      accent-color: var(--mint)
+    }
+
+    #error {
+      white-space: pre-wrap;
+      color: var(--amber)
+    }
+
+    video {
+      display: block;
+      background: #060708;
+      width: 100%;
+      max-height: 42vh;
+      margin: 12px 0
+    }
+
+    dialog {
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      width: min(720px, 95vw);
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    dialog::backdrop {
+      background: #000a
+    }
+
+    label input[type=number] {
+      max-width: 100px
+    }
+
+    input[type=checkbox] {
+      accent-color: var(--mint)
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px
+    }
+
+    #notice:empty,
+    #error:empty {
+      display: none
+    }
+
+    #notice {
+      color: var(--mint)
+    }
+
+    @media(max-width:600px) {
+
+      header,
+      main {
+        padding: 16px
+      }
+
+      .panel {
+        padding: 15px
+      }
+    }
+
+  </style>
+<style>.hook-controls label{display:inline-block;margin:5px 10px 5px 0}</style>
+<script src="/opening-hooks.js"></script><script defer src="/popup-size.js"></script></head>
+
+<body>
+  <header><a href="/">← Clip Tool</a><button hidden data-pt-open="edit">Edit Tool</button><button hidden data-pt-open="batch">Batch Tool</button><span>Livestream workspace</span></header>
+  <main>
+    <h1>Livestream Review</h1>
+    <p>Turn a recording into vertical Shorts and landscape topic clips. Review the cuts that need your ear or eye.</p>
+    <div class="row"><button class="primary" id="add">Add recording</button><button id="autoAdd">Queue automatic edit…</button><button id="watch">Set up watch folder</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="error" role="alert"></div>
+    <details class="settings" id="prefs">
+      <summary>Livestream Review preset</summary>
+      <form id="form">
+        <label class="field">Watch folder <span class="row"><input id="folder" type="text"><button type="button"
+              id="pickWatch">Browse</button></span></label>
+        <label><input type="checkbox" id="watching"> Watch this folder while the Clip Tool is running</label>
+        <div class="cols">
+          <div><label class="field">Selection <select id="planner">
+                <option value="codex">Automatic with Codex</option>
+                <option value="manual">Import ChatGPT plans</option>
+              </select></label>
+            <label class="field">Short framing <select id="frame">
+                <option value="fit">Keep the full picture</option>
+                <option value="center">Crop to center for talking shots</option>
+              </select></label>
+            <label class="field">Desktop background <select id="desktopMode"><option value="off">None</option><option>Horizon</option><option>Coast</option><option>Dusk</option><option>Glacier</option><option>Orchid</option><option id="savedDesktopStyle" value="saved" disabled>Clip Tool style</option></select></label>
+            <button type="button" id="copyDesktop" hidden>Use selected clip’s desktop style</button>
+            <label><input type="checkbox" id="zoom"> Opening zoom on talking shots</label>
+          </div>
+          <div><button type="button" id="copyStyle" hidden>Use current project caption style</button><label
+              class="field">Caption grouping <select id="group">
+                <option value="4">Up to four words</option>
+                <option value="1">One word</option>
+              </select></label>
+            <label class="field"><span><input type="checkbox" id="captions"> Burn in captions</span></label>
+            <label><input type="checkbox" id="motions"> Use emphasis from My Templates</label>
+          </div>
+        </div>
+        <details><summary>B-roll for Shorts</summary>
+          <label><input type="checkbox" id="screen_focus"> Zoom into small controls in software demos</label>
+          <label><input type="checkbox" id="planned_broll"> Add local B-roll to matching spoken moments</label>
+          <div id="stock-prefs" hidden><label><input type="checkbox" id="coverr_broll"> Search Coverr when local footage is missing</label>
+            <button type="button" onclick="StockBroll.open()">Coverr connection</button></div>
+          <p>Codex checks proposed footage against the original shot before placing it in a Short.</p>
+        </details>
+        <label class="field">Background music folder <span class="row"><input id="music" type="text"
+              placeholder="Optional"><button type="button" id="pickMusic">Browse</button></span></label>
+        <label>Music volume <input type="number" min="0" max="40" id="volume"> %</label>
+        <p>Both formats include an SRT. Demo shots keep the full screen. Codex receives transcript text
+          and, for demos, sampled frames. Imported plans also use Codex for the cut check.</p>
+        <button class="primary" type="submit">Save preset for future recordings</button>
+      </form>
+    </details>
+    <section class="panel">
+      <h2>Needs your review</h2>
+      <div id="exceptions"></div>
+    </section>
+    <section class="section">
+      <h2>Activity</h2>
+      <div id="activity"></div>
+    </section>
+    <details class="panel" id="archive">
+      <summary id="archTitle">Ready clips</summary><label class="field">Search titles, recordings or spoken words <input
+          id="search" type="search"></label>
+      <div id="results"></div>
+    </details>
+    <dialog id="dialog">
+      <div id="detail"></div>
+      <p id="dialogError" role="alert" class="warn"></p><button id="close">Close</button>
+    </dialog>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id),
+      esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      } [ch]));
+    let state = null,
+      revision = 0,
+      first = true,
+      captionStyle = {}, desktopStyle = {};
+    const project = new URLSearchParams(location.search).get("project");
+    $("copyStyle").hidden = $("copyDesktop").hidden = !project;
+    const nameOf = s => s.split(/[\\/]/).pop();
+    async function api(url, data) {
+      const res = await fetch(url, data ? {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      } : {});
+      const out = await res.json();
+      if (!res.ok) throw Error(out.error || res.statusText);
+      return out
+    }
+    async function action(action, values = {}) {
+      await api("/api/livestream/action", {
+        action,
+        ...values
+      });
+      await refresh()
+    }
+
+    function report(e) {
+      ($("dialog").open ? $("dialogError") : $("error")).textContent = e.message
+    }
+
+    function handle(fn) {
+      return async e => {
+        try {
+          await fn(e)
+        } catch (err) {
+          report(err)
+        }
+      }
+    }
+
+    $("planned_broll").onchange=()=>{$("stock-prefs").hidden=!$("planned_broll").checked;};
+    let readPresetHook, readClipHook;
+    function reflect(s) {
+      readPresetHook=()=>({style:"off"});
+      $("screen_focus").checked=s.screen_focus!==false;
+      $("planned_broll").checked=s.planned_broll;
+      $("coverr_broll").checked=!!s.coverr_broll;
+      $("stock-prefs").hidden=!s.planned_broll;
+      desktopStyle=s.desktop||{mode:"off"};
+      $("savedDesktopStyle").disabled=desktopStyle.mode==="off";
+      $("desktopMode").value=desktopStyle.mode==="off"?"off":"saved";
+      if(desktopStyle.mode==="wallpaper")$("desktopMode").value=desktopStyle.preset;
+      captionStyle = s.caption_style || {};
+      for (const k of ["watching", "captions", "zoom", "motions"]) $(k).checked = s[k];
+      for (const k of ["planner", "frame", "group", "music", "volume"]) $(k).value = s[k];
+      $("folder").value = s.watch
+    }
+    const btn = (label, cmd, id) => `<button data-cmd="${cmd}" data-id="${id}">${esc(label)}</button>`;
+    const stages = {
+      prepare: "Aligning recording audio with local Whisper",
+      plan: "Selecting topics with Codex",
+      manual: "Waiting for ChatGPT plans",
+      plan_error: "Planning needs attention",
+      prepare_error: "Recording setup needs attention",
+      check: "Checking context, audio and demo endings",
+      export: "Checking B-roll and exporting MP4 and SRT",
+      processed: "Selection complete"
+    };
+    async function refresh() {
+      const rev = ++revision,
+        query = $("archive").open ? "?archive=1&q=" + encodeURIComponent($("search").value) : "";
+      const s = await api("/api/livestream/state" + query);
+      if (rev !== revision) return;
+      state = s;
+      if (first) {
+        reflect(s.settings);
+        first = false
+      }
+      $("watch").textContent = s.settings.watching ? "Watch folder settings" : "Set up watch folder";
+      $("archTitle").textContent = `Ready clips (${s.ready})`;
+      const job = id => s.jobs.find(j => j.id === id);
+      const holds = s.items.filter(c => ["review", "check_error", "export_error"].includes(c.stage));
+      $("exceptions").innerHTML = holds.map(c =>
+        `<div class="item"><strong>${esc(c.name)}</strong> · ${c.mode==="vertical"?"Short":"Topic clip"}<p>${esc(nameOf(job(c.recording).source))}<br>${esc(c.message)}</p><div class="row">${c.stage==="review"?btn("Review cut","review",c.id):""}${btn("Retry","retry",c.id)}${btn("Skip clip","skip",c.id)}</div></div>`
+        ).join("") || '<span class="muted">No cuts waiting for review.</span>';
+      $("activity").innerHTML = (s.watch_error ? `<p class="warn">${esc(s.watch_error)}</p>` : "") + s.jobs.map(j => {
+        const pending = s.items.filter(c => c.recording === j.id && ["check", "export"].includes(c.stage));
+        const active = ["prepare", "plan"].includes(j.stage) || pending.length;
+        return `<div class="item"><b>${esc(nameOf(j.source))}</b><p>${esc(pending.length?(pending[0].message || stages[pending[0].stage])+" · "+pending[0].name+" · "+pending.length+" in queue":stages[j.stage])}${j.message?" · "+esc(j.message):""}</p>${active?'<progress class="livebar" aria-label="Working"></progress>':""}<div class="row">${["manual","plan_error"].includes(j.stage)?btn("Import plans","import",j.id):""}${j.stage.endsWith("_error")?btn("Retry recording","retry-job",j.id):""}${j.stage!=="prepare"&&j.stage!=="prepare_error"?btn("Open project folder","folder",j.id):""}</div></div>`
+      }).join("") || '<p>Add a recording or choose a watch folder to start.</p>';
+      $("results").innerHTML = s.archive.map(c =>
+        `<div class="item"><b>${esc(nameOf(c.file).slice(0,-4))}</b> · ${c.mode==="vertical"?"Short":"Topic clip"}<p>${esc(nameOf(job(c.recording).source))}</p><div class="row"><a class="button" href="/api/livestream/output?id=${c.id}" target="_blank">Play</a><a class="button" href="/api/livestream/output?id=${c.id}&srt=1" download="${esc(nameOf(c.file).slice(0,-4))}.srt">Download SRT</a>${c.mode==="vertical"?btn("B-roll placements","edit-hook",c.id):""}${btn("Open export folder","output-folder",c.id)}</div></div>`
+        ).join("") || "<p>No matching exports.</p>"
+    }
+
+    function show(html) {
+      $("detail").innerHTML = html;
+      $("dialogError").textContent = "";
+      $("dialog").showModal()
+    }
+    $("close").onclick = () => $("dialog").close();
+    $("dialog").onclose = () => {
+      $("detail").innerHTML = ""
+    };
+    document.addEventListener("click", handle(async e => {
+      const el = e.target.closest("[data-cmd]");
+      if (!el) return;
+      const id = Number(el.dataset.id),
+        cmd = el.dataset.cmd;
+      if (cmd === "edit-hook") {
+        const model=await api("/api/livestream/action",{action:"clip-hook",id});
+        show(`<h2>B-roll placements</h2><div id="spotList"></div><button class="primary" data-cmd="save-hook" data-id="${id}">Save and export again</button>`);
+        readClipHook=()=>({style:"off"});
+        if(model.spots.length) $("spotList").innerHTML="<h3>B-roll placements</h3>"+model.spots.map(spot=>
+          `<label class="field"><span><input type="checkbox" data-file="${esc(spot.file)}" ${model.hidden.includes(spot.file)?"":"checked"}> ${esc(spot.file)}</span>
+            <small>${Number(spot.start).toFixed(1)}s in livestream · ${Number(spot.source_start||0).toFixed(2)}s into B-roll · “${esc(spot.anchor)}” · ${esc(spot.why)}</small></label>`).join("");
+        if(model.preserved?.length) $("spotList").insertAdjacentHTML("beforeend","<h3>Kept original footage</h3>"+
+          model.preserved.map(s=>`<p>${esc(s.file)} · ${esc(s.reason)}</p>`).join(""));
+        return;
+      }
+      if (cmd === "save-hook") {
+        await action("save-hook",{id,config:readClipHook(),hidden:[...$("spotList").querySelectorAll("input:not(:checked)")].map(el=>el.dataset.file)});
+        $("dialog").close();
+        return;
+      }
+      if (cmd === "review") {
+        const c = state.items.find(c => c.id === id),
+          cuts = JSON.parse(c.cuts);
+        show(
+          `<h2>${esc(c.name)}</h2><p>${esc(c.message)}</p><video id="player" controls preload="metadata" data-recording="${c.recording}" src="/api/livestream/preview?id=${c.recording}&at=${Math.max(0,cuts[0][0])}"></video><p>Hear each boundary with up to three seconds of source on either side. Enter the original source seconds you want to keep.</p>${[...c.message.matchAll(/Screen focus at ([\d.]+)s:/g)].map(m=>`<button data-preview="focus" data-at="${Number(m[1])}">See screen at ${m[1]}s</button>`).join("")}${cuts.map(([a,b],i)=>`<div class="item row"><label>Start <input type="number" step=".01" class="cutStart" value="${a}"></label><label>End <input type="number" step=".01" class="cutEnd" value="${b}"></label><button data-preview="start" data-row="${i}">Hear start</button><button data-preview="end" data-row="${i}">Hear end</button></div>`).join("")}<button class="primary" data-cmd="approve" data-id="${id}">Approve and export</button>`
+          );
+        return
+      }
+      if (cmd === "approve") {
+        const cuts = [...document.querySelectorAll(".cutStart")].map((n, i) => [n.valueAsNumber, document
+          .querySelectorAll(".cutEnd")[i].valueAsNumber
+        ]);
+        await action(cmd, {
+          id,
+          cuts
+        });
+        $("dialog").close();
+        return
+      }
+      if (cmd === "import") {
+        show(
+          `<h2>Import ChatGPT plans</h2><p>Give ChatGPT the prompt and transcript. Load its two plans below, or use one combined JSON file in the first field.</p><div class="row">${["Planning prompt.txt","Transcript.srt"].map(f=>`<a class="button" href="/api/livestream/packet?id=${id}&file=${encodeURIComponent(f)}" download="${f}">${f}</a>`).join("")}</div><label class="field">Shorts plan or combined plan<input id="shortFile" type="file" accept=".json"></label><label class="field">Landscape clips plan<input id="longFile" type="file" accept=".json"></label><button class="primary" data-cmd="load" data-id="${id}">Check imported cuts</button>`
+          );
+        return
+      }
+      if (cmd === "load") {
+        const a = $("shortFile").files[0],
+          b = $("longFile").files[0];
+        if (!a) throw Error("Select a plan file.");
+        const one = JSON.parse((await a.text()).replace(/^\uFEFF/, ""));
+        const plans = b ? {
+          shorts: one,
+          clips: JSON.parse((await b.text()).replace(/^\uFEFF/, ""))
+        } : one;
+        await action("import", {
+          id,
+          plans
+        });
+        $("dialog").close();
+        return
+      }
+      await action(cmd, {
+        id
+      })
+    }));
+    document.addEventListener("click", handle(async e => {
+      const btn = e.target.closest("[data-preview]");
+      if (!btn) return;
+      const fields = document.querySelectorAll(btn.dataset.preview === "start" ? ".cutStart" : ".cutEnd"),
+        t = btn.dataset.preview === "focus" ? Number(btn.dataset.at) : fields[Number(btn.dataset.row)].valueAsNumber;
+      if (!Number.isFinite(t)) throw Error("Enter a valid time.");
+      const player = $("player");
+      player.src = "/api/livestream/preview?id=" + player.dataset.recording + "&at=" + t;
+      await $("player").play()
+    }));
+    $("add").onclick = handle(async () => {
+      const f=await api("/api/pick",{kind:"video"});
+      if(f.folder){
+        const r=await api("/api/new",{video:f.folder});
+        location.href="/?"+new URLSearchParams({out:r.out,setup:"1"});
+      }
+    });
+    $("autoAdd").onclick = handle(async () => {
+      const f = await api("/api/pick", {
+        kind: "video"
+      });
+      if (f.folder) {
+        await action("add", {
+          source: f.folder
+        });
+        $("notice").textContent = "Recording added to the queue."
+      }
+    });
+    $("watch").onclick = () => {
+      $("prefs").open = true;
+      $("folder").focus()
+    };
+    for (const [button, id, kind] of [
+        ["pickWatch", "folder", ""],
+        ["pickMusic", "music", "music"]
+      ]) $(button).onclick = handle(async () => {
+      const f = await api("/api/pick", {
+        kind
+      });
+      if (f.folder) $(id).value = f.folder
+    });
+    $("copyDesktop").onclick=handle(async()=>{
+      desktopStyle=await api("/api/livestream/action",{action:"project-desktop",project,clip:new URLSearchParams(location.search).get("clip")});
+      $("savedDesktopStyle").disabled=desktopStyle.mode==="off";
+      $("desktopMode").value=desktopStyle.mode==="off"?"off":"saved";
+      $("notice").textContent="Desktop style selected. Save the preset to use it on future recordings.";
+    });
+    $("copyStyle").onclick = handle(async () => {
+      captionStyle = await api("/api/livestream/action", {
+        action: "project-style",
+        project
+      });
+      $("group").value = captionStyle.group;
+      $("captions").checked = captionStyle.enabled;
+      $("copyStyle").textContent = "Project style selected";
+    });
+    $("form").onsubmit = handle(async e => {
+      e.preventDefault();
+      const settings = {
+        desktop: $("desktopMode").value==="off"?{mode:"off"}:$("desktopMode").value==="saved"?desktopStyle:{...desktopStyle,mode:"wallpaper",preset:$("desktopMode").value},
+        opening_hook: readPresetHook(),
+        screen_focus: $("screen_focus").checked,
+        planned_broll: $("planned_broll").checked,
+        coverr_broll: $("planned_broll").checked && $("coverr_broll").checked,
+        caption_style: captionStyle,
+        watch: $("folder").value.trim(),
+        group: Number($("group").value),
+        volume: Number($("volume").value)
+      };
+      for (const k of ["watching", "captions", "zoom", "motions"]) settings[k] = $(k).checked;
+      for (const k of ["planner", "frame", "music"]) settings[k] = $(k).value.trim();
+      await action("settings", {
+        settings
+      });
+      $("prefs").open = false;
+      $("error").textContent = "";
+      $("notice").textContent = "Preset saved for future recordings."
+    });
+    $("archive").ontoggle = () => refresh().catch(report);
+    $("search").oninput = () => refresh().catch(report);
+    refresh().catch(report);
+    setInterval(() => refresh().catch(report), 3000);
+
+  </script>
+</body>
+
+</html>
